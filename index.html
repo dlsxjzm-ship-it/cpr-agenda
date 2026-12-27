@@ -151,7 +151,7 @@
     .brand h1{font-size:17px}
     .agenda-head .nm{font-size:18px}
   }
-</style>
+.logic-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.logic-cell{background:#f7f8fa;border:1px solid #e5e8ee;border-radius:8px;padding:8px 10px;min-width:0}.logic-cell b{display:block;font-size:11px;color:#536173;margin-bottom:4px}.logic-cell span{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}.logic-cell.ott{background:#fff7e8;border-color:#f0ddb8}.logic-cell.avoid{background:#fff1f1;border-color:#f3caca}.dday{display:inline-block;font-weight:700;font-size:11px;border-radius:999px;padding:1px 7px;margin:0 6px 0 0;background:#e8eefc;color:#244a8a;vertical-align:1px;white-space:nowrap}.dday.soon{background:#d92d20;color:#fff}.dday.near{background:#f79009;color:#fff}.dday.est{background:#eceff3;color:#667085}.next-line{margin-top:8px;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}.next-line b{margin-right:6px}li.soon{color:#b42318;font-weight:600}@media(max-width:640px){.logic-strip{grid-template-columns:1fr}.next-line .dday{margin-top:2px}} </style>
 </head>
 <body>
 <header class="top">
@@ -497,7 +497,7 @@
         head.appendChild(h("div", {class:"grow"}, h("div", {class:"nm", style:"font-size:17px"}, a.name), h("div", {class:"full"}, a.full_name || "")));
         head.appendChild(badge(a.status_badge, a.group === "core" ? "acc" : "", a.stage));
         c.appendChild(head);
-        c.appendChild(h("div", {class:"stage-line"}, "단계: ", h("b", null, a.stage || "")));
+        c.appendChild(h("div", {class:"stage-line"}, "단계: ", h("b", null, a.stage || ""))); c.appendChild(logicStrip(a)); var ncl=nextCheckpointLine(a); if(ncl) c.appendChild(ncl);
         if(a.latest_change) c.appendChild(h("div", {class:"stage-detail"}, "최근 변동(" + a.latest_change.date + "): " + a.latest_change.text));
         var row = h("div", {class:"row", style:"margin-top:8px"});
         row.appendChild(h("span", {class:"small muted"}, "누적 기사 " + (a.articles || []).length + "건"));
@@ -517,7 +517,7 @@
     renderPolicySources(root);
   }
 
-  function renderAgendaDetail(root, a){
+  function firstLine(t){ t=String(t||"").trim(); if(!t) return "기존 데이터에 등록된 내용 없음"; var m=t.match(/^[^.!?。]+[.!?。]?/); return (m?m[0]:t).trim(); } function avoidText(a){ var v=a.avoid_expressions||a.avoid_phrases||a.avoid_terms||a.avoid||a.caution_expressions||a.taboo_expressions; if(Array.isArray(v)&&v.length) return v.join(", "); if(typeof v==="string"&&v.trim()) return v; return "기존 데이터에 등록된 피할 표현 없음"; } function logicStrip(a){ return h("div",{class:"logic-strip","aria-label":"관계자 논리와 국내 OTT 방어 논리, 피할 표현"},h("div",{class:"logic-cell"},h("b",null,"관계자 논리 한 줄"),h("span",null,firstLine(a.maker_logic))),h("div",{class:"logic-cell ott"},h("b",null,"국내 OTT 방어 논리 한 줄"),h("span",null,firstLine(a.ott_view))),h("div",{class:"logic-cell avoid"},h("b",null,"피할 표현"),h("span",null,avoidText(a)))); } function checkpointInfo(x){ var w=String((x&&x.when)||""); var m=w.match(/(\d{4})-(\d{1,2})-(\d{1,2})/)||w.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/); var est=/전망|추정|미정|수시|상반기|하반기|연내|목표|예상/.test(w); if(!m||est) return {label:"추정",cls:"est"}; var d=new Date(+m[1],+m[2]-1,+m[3]); var t=new Date(); t.setHours(0,0,0,0); var diff=Math.round((d-t)/86400000); return {label:(diff===0?"오늘 · D-day":diff>0?"D-"+diff+" · "+diff+"일 남음":"D+"+(-diff)+" · 지남"),cls:(diff>=0&&diff<=14?"soon":diff>14&&diff<=30?"near":"")}; } function checkpointBadge(x){ var i=checkpointInfo(x); return h("span",{class:"dday "+i.cls},i.label); } function nextCheckpointLine(a){ var xs=a.next_checkpoints||[]; if(!xs.length) return null; var x=xs[0]; return h("div",{class:"next-line"},h("b",null,"다음 일정"),checkpointBadge(x),h("span",null,((x.when||"")+" — "+(x.what||"")))); } function renderAgendaDetail(root, a){
     var card = h("article", {class:"card"});
     var head = h("div", {class:"agenda-head"});
     head.appendChild(h("div", {class:"grow"}, h("div", {class:"nm"}, a.name), h("div", {class:"full"}, a.full_name || "")));
@@ -531,7 +531,7 @@
     var kv = h("div", {class:"kv"});
     kv.appendChild(h("span", null, h("b", null, "핵심 4대 아젠다 여부: "), a.group === "core" ? "예" : "추가 추적"));
     kv.appendChild(h("span", null, h("b", null, "누적 핵심 기사: "), (a.articles || []).length + "건"));
-    card.appendChild(kv);
+    card.appendChild(kv); card.appendChild(logicStrip(a));
 
     var grid = h("div", {class:"grid", style:"margin-top:12px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"});
     var b1 = h("div", {class:"block"}, h("h4", null, "통과 시 바뀌는 점"));
@@ -549,7 +549,7 @@
     if(a.next_checkpoints && a.next_checkpoints.length){
       var nc = h("div", {class:"block", style:"margin-top:10px"}, h("h4", null, "다음 체크포인트"));
       var ul = h("ul");
-      a.next_checkpoints.forEach(function(x){ ul.appendChild(h("li", null, h("b", null, (x.when || "") + " — "), x.what)); });
+      a.next_checkpoints.forEach(function(x){ ul.appendChild(h("li", {class:checkpointInfo(x).cls}, checkpointBadge(x), h("b", null, (x.when || "") + " — "), x.what)); });
       nc.appendChild(ul);
       card.appendChild(nc);
     }
