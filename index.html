@@ -14,7 +14,7 @@
 -->
 <style>
   :root{
-    /* ---- light palette: slate/off-white canvas, hairline borders, restrained indigo + tving-red accent ---- */
+    /* ---- light palette: slate/off-white canvas, hairline borders, restrained indigo + warm-red accent ---- */
     --bg:#f4f5f8; --bg2:#ffffff; --bg3:#f0f2f6;
     --ink:#0f172a; --ink2:#475467; --ink3:#5f6a79;
     --line:#d5dbe4; --line2:#e6e9ef;
@@ -765,7 +765,7 @@
       bar.appendChild(chip(st, state.statusFilter === st, n, function(){ state.statusFilter = (state.statusFilter === st) ? "all" : st; rerenderKeepScroll(); }));
     });
     root.appendChild(bar);
-    root.appendChild(h("div", {class:"hint"}, "1차 초점: 민관합동조사단(합조단)이 꾸려진 기업 — 선행 4사 + 2026 신규 합조단(LG CNS·LG에너지솔루션·LG전자, 더존비즈온) + 인접 대형 건(GS건설, NHN클라우드·페이코). 기업 카드를 누르면 최신 이슈와 5단계 누적 이력이 열립니다."));
+    root.appendChild(h("div", {class:"hint"}, "1차 초점: 민관합동조사단(합조단)이 꾸려진 기업 — 선행 4사 + OTT·플랫폼 사례(티빙) + 2026 신규 합조단(LG CNS·LG에너지솔루션·LG전자, 더존비즈온) + 인접 대형 건(GS건설, NHN클라우드·페이코). 기업 카드를 누르면 최신 이슈와 5단계 누적 이력이 열립니다."));
 
     // 5-stage matrix
     var matrixCos = companies.filter(function(c){ return c.in_matrix; });
