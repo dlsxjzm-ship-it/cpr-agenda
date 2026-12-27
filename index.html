@@ -231,6 +231,15 @@
     if(!u) return h("span", {class:"muted"}, label || "");
     return h("a", {href:u, target:"_blank", rel:"noopener noreferrer"}, label || u);
   }
+  function rlink(label, href){
+    return h("a", {href:href}, label);
+  }
+  function rerenderKeepScroll(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    renderView();
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(function(){ window.scrollTo(0, y); }); }
+    else { window.scrollTo(0, y); }
+  }
   function links(linksArr){
     if(!linksArr || !linksArr.length) return null;
     var wrap = h("div", {class:"linkrow"});
@@ -310,6 +319,14 @@
   function highlightsFor(companyId){
     return (state.security.notable_pr_highlights || []).filter(function(x){ return x.company_id === companyId; });
   }
+  function stageLabel(id){
+    if(!id) return "";
+    if(id === "incident") return "사고";
+    if(id === "regulator") return "정부·규제";
+    var list = (state.security && state.security.five_stages) || [];
+    for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i].label; }
+    return "";
+  }
 
   // ---------- header / KPI ----------
   function renderMeta(){
@@ -321,8 +338,8 @@
     el.appendChild(h("span", null, "최종 업데이트 ", h("b", null, fmtTs(pm.last_updated))));
     el.appendChild(h("span", null, "수록 보도 기준 ", h("b", null, (pm.data_through || "") + "까지")));
     el.appendChild(h("span", null, "갱신 주기 ", h("b", null, "매일 09:00 KST")));
-    el.appendChild(h("span", null, alink("RULES.md", "./RULES.md")));
-    el.appendChild(h("span", null, alink("1차 소스", "./data/sources.md")));
+    el.appendChild(h("span", null, rlink("RULES.md", "./RULES.md")));
+    el.appendChild(h("span", null, rlink("1차 소스", "./data/sources.md")));
     el.appendChild(h("span", null, alink("저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard")));
   }
   function renderKpis(){
@@ -355,12 +372,17 @@
       });
     }
     if(state.security){
+      // policy.updates에 이미 정리한 보안 변동과 같은 (기업, 날짜)는 타임라인 자동 반영에서 건너뛴다(중복 방지).
+      var seen = {};
+      out.forEach(function(u){
+        if(u.tab === "security"){ (u.company_ids || []).forEach(function(cid){ seen[cid + "|" + u.date] = true; }); }
+      });
       (state.security.companies || []).forEach(function(c){
         (c.timeline || []).forEach(function(t, i){
           // 최근 60일 이내 항목만 자동 피드에 반영(누적 이력은 기업 카드에서 확인)
-          if(daysAgo(t.date) <= 60){
+          if(daysAgo(t.date) <= 60 && !seen[c.id + "|" + t.date]){
             out.push({key:"s-" + c.id + "-" + i, date:t.date, tab:"security", title:"[" + c.name + "] " + t.title, summary:t.detail,
-              agenda_ids:[], company_ids:[c.id], links:(t.url ? [{label:t.url_label || t.url, url:t.url}] : []), tags:[t.type, t.stage]});
+              agenda_ids:[], company_ids:[c.id], links:(t.url ? [{label:t.url_label || t.url, url:t.url}] : []), tags:[t.type, stageLabel(t.stage)].filter(Boolean)});
           }
         });
       });
@@ -406,17 +428,17 @@
   function renderFeed(root){
     var updates = collectUpdates();
     var bar = h("div", {class:"subbar"});
-    bar.appendChild(chip("전체", state.feedType === "all" && state.feedEntity === "all", null, function(){ state.feedType = "all"; state.feedEntity = "all"; renderView(); }));
-    bar.appendChild(chip("정책 PR", state.feedType === "policy" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "policy"; }).length, function(){ state.feedType = "policy"; state.feedEntity = "all"; renderView(); }));
-    bar.appendChild(chip("보안 쇄신 PR", state.feedType === "security" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "security"; }).length, function(){ state.feedType = "security"; state.feedEntity = "all"; renderView(); }));
+    bar.appendChild(chip("전체", state.feedType === "all" && state.feedEntity === "all", null, function(){ state.feedType = "all"; state.feedEntity = "all"; rerenderKeepScroll(); }));
+    bar.appendChild(chip("정책 PR", state.feedType === "policy" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "policy"; }).length, function(){ state.feedType = "policy"; state.feedEntity = "all"; rerenderKeepScroll(); }));
+    bar.appendChild(chip("보안 쇄신 PR", state.feedType === "security" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "security"; }).length, function(){ state.feedType = "security"; state.feedEntity = "all"; rerenderKeepScroll(); }));
     bar.appendChild(h("span", {class:"grouplab"}, "아젠다·기업으로 좁히기"));
     (state.policy.agendas || []).forEach(function(a){
       var on = state.feedEntity === "agenda:" + a.id;
-      bar.appendChild(chip(a.name, on, updates.filter(function(u){ return u.agenda_ids.indexOf(a.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "agenda:" + a.id; state.feedType = "all"; renderView(); }));
+      bar.appendChild(chip(a.name, on, updates.filter(function(u){ return u.agenda_ids.indexOf(a.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "agenda:" + a.id; state.feedType = "all"; rerenderKeepScroll(); }));
     });
     (state.security.companies || []).forEach(function(c){
       var on = state.feedEntity === "company:" + c.id;
-      bar.appendChild(chip(c.name, on, updates.filter(function(u){ return u.company_ids.indexOf(c.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "company:" + c.id; state.feedType = "all"; renderView(); }));
+      bar.appendChild(chip(c.name, on, updates.filter(function(u){ return u.company_ids.indexOf(c.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "company:" + c.id; state.feedType = "all"; rerenderKeepScroll(); }));
     });
     root.appendChild(bar);
 
@@ -602,10 +624,10 @@
     var companies = sec.companies || [];
     var statuses = (sec.meta.joint_team_status_vocab || []).map(function(x){ return x.value; });
     var bar = h("div", {class:"subbar"});
-    bar.appendChild(chip("전체", state.statusFilter === "all", companies.length, function(){ state.statusFilter = "all"; renderView(); }));
+    bar.appendChild(chip("전체", state.statusFilter === "all", companies.length, function(){ state.statusFilter = "all"; rerenderKeepScroll(); }));
     statuses.forEach(function(st){
       var n = companies.filter(function(c){ return c.joint_team_status === st; }).length;
-      bar.appendChild(chip(st, state.statusFilter === st, n, function(){ state.statusFilter = (state.statusFilter === st) ? "all" : st; renderView(); }));
+      bar.appendChild(chip(st, state.statusFilter === st, n, function(){ state.statusFilter = (state.statusFilter === st) ? "all" : st; rerenderKeepScroll(); }));
     });
     root.appendChild(bar);
     root.appendChild(h("div", {class:"hint"}, "1차 초점: 민관합동조사단(합조단)이 꾸려진 기업 — 선행 4사 + 2026 신규 합조단(LG CNS·LG에너지솔루션·LG전자, 더존비즈온) + 인접 대형 건(GS건설, NHN클라우드·페이코). 기업 카드를 누르면 최신 이슈와 5단계 누적 이력이 열립니다."));
@@ -698,7 +720,7 @@
     }
     var hl = highlightsFor(c.id);
     var latest = (c.recent_issues || [])[0];
-    var sum = h("button", {class:"co-sum", type:"button", "aria-expanded": open ? "true" : "false", onclick:function(){ state.expanded[c.id] = !state.expanded[c.id]; renderView(); }},
+    var sum = h("button", {class:"co-sum", type:"button", "aria-expanded": open ? "true" : "false", onclick:function(){ state.expanded[c.id] = !state.expanded[c.id]; rerenderKeepScroll(); }},
       h("span", {class:"nm"}, c.name),
       badge(c.role || "", "acc"),
       badge(c.joint_team_status, statusClass(c.joint_team_status)),
@@ -777,8 +799,7 @@
     var row = h("div", {class:"row"});
     row.appendChild(h("span", {class:"d"}, t.date));
     if(showStage && t.stage){
-      var stObj = (state.security.five_stages || []).filter(function(s){ return s.id === t.stage; })[0];
-      row.appendChild(h("span", {class:"tag"}, stObj ? stObj.label : t.stage));
+      row.appendChild(h("span", {class:"tag"}, stageLabel(t.stage) || t.stage));
     }
     if(t.type) row.appendChild(h("span", {class:"tag"}, t.type));
     if(t.actor) row.appendChild(h("span", {class:"small muted"}, t.actor));
@@ -811,15 +832,15 @@
     root.appendChild(h("h2", {class:"sec"}, "★ 틀을 깬 이례적·귀감 PR 하이라이트", badge("필터 가능", "violet")));
     root.appendChild(h("div", {class:"hint"}, "5단계 틀을 벗어난 행동을 귀감 / 이례 / 주의로 표시합니다. ‘주의’는 반면교사·중립성 리스크 관점의 기록입니다."));
     var bar = h("div", {class:"subbar"});
-    bar.appendChild(chip("전체 유형", state.hlTag === "all", all.length, function(){ state.hlTag = "all"; renderView(); }));
+    bar.appendChild(chip("전체 유형", state.hlTag === "all", all.length, function(){ state.hlTag = "all"; rerenderKeepScroll(); }));
     ["귀감", "이례", "주의"].forEach(function(t){
-      bar.appendChild(chip(t, state.hlTag === t, all.filter(function(x){ return x.tag === t; }).length, function(){ state.hlTag = (state.hlTag === t) ? "all" : t; renderView(); }));
+      bar.appendChild(chip(t, state.hlTag === t, all.filter(function(x){ return x.tag === t; }).length, function(){ state.hlTag = (state.hlTag === t) ? "all" : t; rerenderKeepScroll(); }));
     });
     bar.appendChild(h("span", {class:"grouplab"}, "회사별"));
-    bar.appendChild(chip("전체 회사", state.hlCompany === "all", null, function(){ state.hlCompany = "all"; renderView(); }));
+    bar.appendChild(chip("전체 회사", state.hlCompany === "all", null, function(){ state.hlCompany = "all"; rerenderKeepScroll(); }));
     cos.forEach(function(cid){
       var c = companyById(cid);
-      bar.appendChild(chip(c ? c.name : cid, state.hlCompany === cid, all.filter(function(x){ return x.company_id === cid; }).length, function(){ state.hlCompany = (state.hlCompany === cid) ? "all" : cid; renderView(); }));
+      bar.appendChild(chip(c ? c.name : cid, state.hlCompany === cid, all.filter(function(x){ return x.company_id === cid; }).length, function(){ state.hlCompany = (state.hlCompany === cid) ? "all" : cid; rerenderKeepScroll(); }));
     });
     root.appendChild(bar);
     var list = all.filter(function(x){
@@ -875,10 +896,10 @@
     });
     rules.appendChild(ul);
     var lr = h("div", {class:"linkrow"});
-    lr.appendChild(alink("RULES.md 열기", "./RULES.md"));
-    lr.appendChild(alink("data/sources.md 열기", "./data/sources.md"));
-    lr.appendChild(alink("data/policy.json", "./data/policy.json"));
-    lr.appendChild(alink("data/security.json", "./data/security.json"));
+    lr.appendChild(rlink("RULES.md 열기", "./RULES.md"));
+    lr.appendChild(rlink("data/sources.md 열기", "./data/sources.md"));
+    lr.appendChild(rlink("data/policy.json", "./data/policy.json"));
+    lr.appendChild(rlink("data/security.json", "./data/security.json"));
     lr.appendChild(alink("GitHub 저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard"));
     rules.appendChild(lr);
     root.appendChild(rules);
