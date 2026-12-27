@@ -1,0 +1,2883 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "title": "CPR 아젠다 대시보드 — 보안 쇄신 이행 PR (security.json)",
+    "as_of": "2026-12-27",
+    "last_updated": "2026-12-27T14:45:00+09:00",
+    "data_through": "2026-12-25",
+    "timezone": "Asia/Seoul",
+    "update_cadence": "매일 09:00 KST (신규 변동이 있을 때만 커밋)",
+    "scope": "기업 공식 채널(뉴스룸·블로그·백서)·정부·규제기관 발표·주요 언론 보도의 공개 사실만 수록. '해석' 문구는 같은 항목의 why 필드에 별도 표기.",
+    "rules_doc": "RULES.md",
+    "sources_doc": "data/sources.md",
+    "joint_team_status_vocab": [
+      {
+        "value": "합조단 출범",
+        "meaning": "민관합동조사단이 구성되어 조사가 진행 중인 기업"
+      },
+      {
+        "value": "조사 중",
+        "meaning": "정부·수사기관 조사 또는 제재 절차가 진행 중인 기업"
+      },
+      {
+        "value": "발표 완료",
+        "meaning": "조사·합조단 결과가 공개 발표되어 후속 처분을 기다리는 기업"
+      },
+      {
+        "value": "과징금·이행 중",
+        "meaning": "제재(과징금·시정명령) 이후 이행·소송·후속 PR 단계인 기업"
+      },
+      {
+        "value": "인접 대형 건",
+        "meaning": "합조단 여부는 미확정이나 규모·파급력이 커 함께 추적하는 사건"
+      }
+    ],
+    "highlight_tag_vocab": [
+      "귀감",
+      "이례",
+      "주의"
+    ]
+  },
+  "five_stages": [
+    {
+      "id": "stage1",
+      "order": 1,
+      "label": "① 사과·즉시조치",
+      "summary": "사고 공개·사과, 고객 통지, 보상·요금 혜택, 신고·차단 조치"
+    },
+    {
+      "id": "stage2",
+      "order": 2,
+      "label": "② 자문단·거버넌스",
+      "summary": "외부 자문위원회, CISO 직속·이사회 보고 체계, 사외이사·CPO 분리"
+    },
+    {
+      "id": "stage3",
+      "order": 3,
+      "label": "③ 투자·과제 숫자",
+      "summary": "5년 투자 규모·과제 수·목표를 숫자로 공표"
+    },
+    {
+      "id": "stage4",
+      "order": 4,
+      "label": "④ 이행률·백서",
+      "summary": "이행률·정보보호백서·자율공시로 진행 상황 공개"
+    },
+    {
+      "id": "stage5",
+      "order": 5,
+      "label": "⑤ 포럼·CISO",
+      "summary": "보안 포럼·컨퍼런스 발표, CISO·자문위원장 인터뷰·기고"
+    }
+  ],
+  "companies": [
+    {
+      "id": "skt",
+      "name": "SK텔레콤",
+      "role": "선행 4사",
+      "in_matrix": true,
+      "joint_team_status": "과징금·이행 중",
+      "joint_team_note": "2025-08-27 개인정보위 제재처분 의결 — 이후 이행·소송·후속 PR 단계.",
+      "status_detail": "과징금 1,347억 9,100만 원+과태료 960만 원(2025-08-27). 과징금 취소소송 1심 선고 2027-01-21 예정(2026-12-15 변론 종결).",
+      "incident": {
+        "anchor_date": "2025-04-18",
+        "anchor_label": "사고일(D+0)",
+        "summary": "유심 관련 정보 25종·9.82GB 유출(공개 보도 기준 2,324만 명).",
+        "links": [
+          {
+            "label": "SKT 뉴스룸(사과문)",
+            "url": "https://news.sktelecom.com/212095"
+          },
+          {
+            "label": "정책브리핑(제재 의결)",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156733808"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "최태원 회장 사과(2025-05-07, 사고 19일) → '책임과 약속'(2025-07-04): 유심 무상교체 1,000만 명·위약금 면제·고객 감사 패키지 5,000억 원. 2026-01-07 고객 설문(4,978명) 공개.",
+          "items": [
+            1,
+            13
+          ]
+        },
+        "stage2": {
+          "summary": "SK그룹 정보보호혁신특위(외부 자문위원장 권헌영, 2025-05-14)·고객신뢰위원회(외부 5인, 2025-05-18)·통합보안센터 CISO CEO 직속(2025-08-01)·정보보안 전문 사외이사 이성엽(2026-03-26).",
+          "items": [
+            2,
+            3,
+            8,
+            14,
+            28
+          ]
+        },
+        "stage3": {
+          "summary": "2025-07-04 '책임과 약속' — 5년 7,000억 원·257개 과제, 인력 2배, 3년 국내 최고·5년 글로벌 최고 목표.",
+          "items": [
+            5
+          ]
+        },
+        "stage4": {
+          "summary": "창사 첫 '정보보호백서 2025'(2026-07-01), 이행률 257개 중 171개(66.5%, 2026-06) — 2025년 투자 1,435억 원·526명.",
+          "items": [
+            20,
+            21,
+            26
+          ]
+        },
+        "stage5": {
+          "summary": "자문위원장·위원·사외이사의 인터뷰·칼럼과 NetSec-KR·정보보호의 날 등 무대를 통해 '제3자 검증'을 반복 생산. 2026-10-28 외부 세미나에서 '손실 감수' 평가.",
+          "items": [
+            4,
+            6,
+            7,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25,
+            27,
+            29
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-12-15",
+          "title": "과징금 취소소송 변론 종결 — 1심 선고 2027-01-21 예정",
+          "detail": "2026-01-19 제기된 과징금 1,347억 9,100만 원 취소소송의 변론이 종결됨(보도 기준).",
+          "type": "정부·규제",
+          "url": "https://www.dt.co.kr/article/12100824",
+          "url_label": "디지털타임스"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "권헌영 자문위원장 \"조사 권한을 가진 사람들이 현장에서 싸웁니다\"",
+          "detail": "\"책임 추궁은 나중에 해도 돼요\" — 조사 권한 체계·국가 대응을 앞세운 대담.",
+          "type": "인터뷰·기고",
+          "url": "https://www.dt.co.kr/article/12100094",
+          "url_label": "디지털타임스"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "이성엽 사외이사 더벨 인터뷰 — \"이사회가 직접 정보보호 감독\"",
+          "detail": "통합보안센터 분기 보고·CPO 반기 보고 체계 설명.",
+          "type": "인터뷰·기고",
+          "url": "https://www.thebell.co.kr/front/newsview.asp?key=202611301345472160107152",
+          "url_label": "더벨"
+        },
+        {
+          "date": "2026-10-28",
+          "title": "외부 세미나 평가 — '손실을 직접 떠안은 점이 신뢰 회복의 공통점'",
+          "detail": "한국미디어경영학회 세미나 발언(ZDNet 보도) — KT·LG유플러스와 비교해 상대적으로 적극적이라는 평가.",
+          "type": "보도",
+          "url": "https://zdnet.co.kr/view/?no=20261028123447",
+          "url_label": "ZDNet"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-04-18",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "SK텔레콤",
+          "title": "유심 서버 해킹(사고일·D+0)",
+          "detail": "유심 관련 정보 25종·9.82GB 유출(공개 보도 기준 2,324만 명). 악성코드가 2022년 6월부터 숨어 있었고, 관리 서버 계정 비밀번호가 암호화 없이 저장된 점 등이 원인으로 지목됨.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2025-05-07",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "최태원 회장 사과 — 사고 19일 만",
+          "detail": "SK텔레콤 뉴스룸에 최태원 회장 명의 사과문 게시.",
+          "url": "https://news.sktelecom.com/212095",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-05-14",
+          "stage": "stage2",
+          "type": "공식",
+          "actor": "SK그룹",
+          "title": "SK그룹 정보보호혁신특별위원회 출범 — 외부 자문위원장 권헌영",
+          "detail": "SK그룹 차원의 정보보호혁신특위와 외부 자문단(최경진·이병영·김용대·박세준·박찬암) 출범.",
+          "url": "https://www.etnews.com/20250514000170",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2025-05-18",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "고객신뢰위원회 출범 — 외부 전문가 5인 독립 기구",
+          "detail": "위원장 안완기(전 한국생산성본부 회장), 신종원·손정혜·김난도·김채연. 격주 회의, 자문 결과 대외 공개, 중장기 로드맵까지 위원회 검토를 거쳐 발표하기로 합의.",
+          "url": "https://news.sktelecom.com/212437",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-02",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "권헌영 자문위원장",
+          "title": "한국경제 인터뷰 — '책임과 약속' 발표 이틀 전",
+          "detail": "\"몇 번의 회의를 거치며 회사의 문제 해결 의지와 진정성을 느낄 수 있었다\", \"SK의 대응은 상투적 대응책과 전혀 달랐다\", \"사진 찍기용 위원회였다면 당장 자리를 박차고 나왔을 것\".",
+          "url": "https://www.hankyung.com/article/2025070245301",
+          "url_label": "한국경제",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-04",
+          "stage": "stage3",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "'책임과 약속' 프로그램 — 5년 7,000억 원·257개 과제",
+          "detail": "유심 무상교체 1,000만 명·위약금 면제·고객 감사 패키지 5,000억 원, 8월 요금 50% 할인·매월 데이터 50GB 추가, 정보보호기금 100억 원 출연 등. 5년 7,000억 원·257개 과제, 인력 2배, CISO CEO 직속, 레드팀 신설, 3년 국내 최고·5년 글로벌 최고 목표.",
+          "url": "https://news.sktelecom.com/213571",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-10",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "권헌영 자문위원장",
+          "title": "바이라인네트워크 인터뷰 — '혁신안의 중심에는 자문위원단의 강도 높은 조언'",
+          "detail": "\"7,000억 원 투자는 자문위원단의 강한 권고가 반영된 것\", 사고를 '국가적 보안 위기'로 규정.",
+          "url": "https://byline.network/2025/07/9-327/",
+          "url_label": "바이라인네트워크",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-31",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "안완기 고객신뢰위원장",
+          "title": "SKT 뉴스룸 인터뷰 — '회복을 넘어, 신뢰를 재설계하는 전화위복의 계기로'",
+          "detail": "위원회를 사고 수습의 주체로 내세우고 3단계 플랜을 설명. 외부 매체(아주경제·디지털데일리 등)로 확산.",
+          "url": "https://news.sktelecom.com/214123",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-08-01",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "통합보안센터 출범 — CISO CEO 직속·이사회 보고",
+          "detail": "CISO가 CEO 직속으로 격상된 통합보안센터 출범(2025-08-12 이종현 CISO 뉴스룸 인터뷰, 사고 116일).",
+          "url": "https://news.sktelecom.com/214340",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-08-27",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "과징금 1,347억 9,100만 원+과태료 960만 원 의결",
+          "detail": "개인정보위 제재처분 의결(보도 2025-08-28).",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156733808",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2025-08-27",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "김용대 자문위원",
+          "title": "ZDNet 인터뷰 — 과징금 발표 당일",
+          "detail": "\"이동통신 보안이 한국만의 문제가 아니다… 보안 투자에 더 큰 관심을 가져야 한다\"(KAIST 교수·SK그룹 정보보호혁신특위 외부 자문위원).",
+          "url": "https://zdnet.co.kr/view/?no=20250827232547",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2025-09-30",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "김용대 자문위원",
+          "title": "ZDNet 인터뷰 — '보안 투자, 동기 유발해야… 강요만으로 한계'",
+          "detail": "SKT·KT·롯데카드 사고를 거치며 '보안 투자만 강요할 것이 아니라 구체적 방향 제시'가 필요하다는 발언.",
+          "url": "https://zdnet.co.kr/view/?no=20250930134409",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2025-10-16",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "권헌영 자문위원장",
+          "title": "디지털타임스 대담 — '보안 책임은 CISO에만 있지 않습니다'",
+          "detail": "사고 6개월 후 '문화를 바꾸는 작업'으로 SKT를 소개하며 디지털리스크 담론으로 확장.",
+          "url": "https://www.dt.co.kr/article/12023366",
+          "url_label": "디지털타임스",
+          "highlight": false
+        },
+        {
+          "date": "2026-01-07",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "반년 이상의 고객 신뢰 회복 노력 — 고객 4,978명 설문 공개",
+          "detail": "유심 무료교체 1,000만 명 이상·전 고객 유심보호서비스 가입. 고객 4,978명 설문에서 8월 요금 50% 할인 만족 68.7%·데이터 50GB 추가 만족 68.7% 집계.",
+          "url": "https://news.sktelecom.com/218090",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-26",
+          "stage": "stage2",
+          "type": "공식",
+          "actor": "SK텔레콤",
+          "title": "주총 — 정보보안 전문 사외이사 이성엽 선임",
+          "detail": "고려대 기술경영전문대학원 교수(전 개인정보위 민간위원장)를 독립이사로 선임. 사전 보도(03-24)에서 SKT 관계자는 '보안 전문가 사외이사 영입은 첫 사례'라고 설명.",
+          "url": "https://www.ajunews.com/view/20260323144908495",
+          "url_label": "아주경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-04-16",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "SK텔레콤 황철환 매니저",
+          "title": "NetSec-KR 2026 — 양자 사업·PQC 적용 사례(보도 04-26)",
+          "detail": "\"양자컴퓨터의 위협은 이제 '바이럴' 수준을 넘어 실존하는 문제\" — 양자내성암호 전환 사례 발표.",
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01357926645420056",
+          "url_label": "이데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-04-16",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "신종원 고객신뢰위원",
+          "title": "SKT 뉴스룸 칼럼 — '고객의 목소리, 신뢰를 다시 세우는 출발점'",
+          "detail": "전 소비자분쟁조정위원장이 쓴 기고 — 회사의 고객 중심 경영을 '신뢰 회복의 기반'으로 평가.",
+          "url": "https://news.sktelecom.com/223912",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-05-12",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "차호범 CPO",
+          "title": "고려대 스마트보안학부 특강(보도 05-13)",
+          "detail": "\"개인정보보호는 서비스 기획 단계부터 시작해야\" — AI 시대 경쟁력은 '신뢰 설계'(행사 05-12, 보도 05-13).",
+          "url": "https://www.asiae.co.kr/article/2026051310031969133",
+          "url_label": "아시아경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-05-21",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "안완기 고객신뢰위원장",
+          "title": "1주년 인터뷰 — NCSI 29년 연속 1위를 '객관적 지표'로 제시",
+          "detail": "\"회사가 9,000억 원 규모의 이익 감소를 감수하면서 보상 패키지를 마련\"이라며 실적 수치로 항변. 외부 매체(이투데이 등) 동시 보도.",
+          "url": "https://news.sktelecom.com/225127",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-25",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "손정혜 고객신뢰위원",
+          "title": "SKT 뉴스룸 칼럼 — '이행'과 '검증'의 힘",
+          "detail": "변호사 기고에서 5년 7,000억 원 투자·CISO CEO 직속·사외이사 영입·레드팀 신설을 재확인.",
+          "url": "https://news.sktelecom.com/226997",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-01",
+          "stage": "stage4",
+          "type": "공식 발표",
+          "actor": "SK텔레콤",
+          "title": "창사 첫 '정보보호백서 2025' 발간",
+          "detail": "거버넌스·아키텍처·개인정보보호 3개 파트. 추천사 6인(권헌영·최경진·김용대·박찬암 자문위 + 김승주·이기주) 중 4인이 SK/SKT 자문위.",
+          "url": "https://news.sktelecom.com/227281",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-01",
+          "stage": "stage4",
+          "type": "보도",
+          "actor": "SK텔레콤",
+          "title": "이행률 66.5% — 257개 과제 중 171개 완료(2026-06 기준)",
+          "detail": "2025년 투자 1,435억 원·전담 526명. 최고경영자 직속 통합보안센터, CISO 이사회 직접 보고, 레드팀 상시 운영.",
+          "url": "https://www.mk.co.kr/news/it/12088010",
+          "url_label": "매일경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-08",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "이종현 통합보안센터장",
+          "title": "제15회 정보보호의 날 — 통신 3사 CISO 첫 동반 참석",
+          "detail": "SKT는 AI 특별관에서 보안 인텔리전스 '스캠뱅가드' 부스 운영.",
+          "url": "https://www.ddaily.co.kr/page/view/2026070815265527280",
+          "url_label": "디지털데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-12",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "차호범 CPO",
+          "title": "매일경제 인터뷰 — '사람이 AI를 끝까지 통제할 수 있도록'",
+          "detail": "기업 경쟁력은 신뢰라는 메시지.",
+          "url": "https://www.mk.co.kr/news/it/12096415",
+          "url_label": "매일경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-08-27",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "김난도 고객신뢰위원",
+          "title": "SKT 뉴스룸 인터뷰 — '과정에 진정성이 있다고 느꼈다'",
+          "detail": "외부 인사 정기 참여·쓴소리 조직은 흔치 않다며 위원회를 신뢰 회복의 상징으로 평가.",
+          "url": "https://news.sktelecom.com/229812",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-06",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "김채연 고객신뢰위원",
+          "title": "SKT 뉴스룸 칼럼 — '사람을 이해하는 기술'",
+          "detail": "고려대 심리학부 교수의 자사 채널 기고.",
+          "url": "https://news.sktelecom.com/231630",
+          "url_label": "SKT 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-26",
+          "stage": "stage4",
+          "type": "인터뷰·기고",
+          "actor": "차호범 CPO",
+          "title": "전자신문 — 'AI 개인정보보호 포털' 구축, 사전 관리체계 강화",
+          "detail": "사고 이후 개인정보 사전 관리 체계 소개.",
+          "url": "https://www.etnews.com/20261026000101",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-28",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "외부 전문가 평가",
+          "title": "ZDNet — '위험이나 비용을 직접 떠안은 점이 신뢰 회복의 공통점'",
+          "detail": "한국미디어경영학회 세미나에서 신민수 한양대 교수·방효창 경실련 정책위원장이 SKT의 적극 대응을 상대적으로 평가(백서로 증거를 계속 생산하는 장치를 언급).",
+          "url": "https://zdnet.co.kr/view/?no=20261028123447",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-01",
+          "stage": "stage2",
+          "type": "인터뷰·기고",
+          "actor": "이성엽 사외이사",
+          "title": "더벨 인터뷰 — '이사회가 직접 정보보호 감독'",
+          "detail": "통합보안센터 분기 보고에 더해 CPO도 반기 보고, 이사회의 독립성 강조. 일률적 전문가 이사 의무화에는 신중론.",
+          "url": "https://www.thebell.co.kr/front/newsview.asp?key=202611301345472160107152",
+          "url_label": "더벨",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-10",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "권헌영 자문위원장",
+          "title": "디지털타임스 대담 — '조사 권한을 가진 사람들이 현장에서 싸웁니다'",
+          "detail": "\"책임 추궁은 나중에 해도 돼요\" — 사고 조사 권한 체계·국가 차원 대응을 앞세움.",
+          "url": "https://www.dt.co.kr/article/12100094",
+          "url_label": "디지털타임스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-15",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "법원",
+          "title": "과징금 취소소송 변론 종결 — 1심 선고 2027-01-21 예정",
+          "detail": "2026-01-19 제기된 과징금 1,347억 9,100만 원 취소소송의 변론 종결.",
+          "url": "https://www.dt.co.kr/article/12100824",
+          "url_label": "디지털타임스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "kt",
+      "name": "KT",
+      "role": "선행 4사",
+      "in_matrix": true,
+      "joint_team_status": "과징금·이행 중",
+      "joint_team_note": "2026-07-29 개인정보위 과징금·고발 — 2026-12-08 취소소송을 제기해 이행·소송 단계.",
+      "status_detail": "과징금 539억 7,900만 원·고발(2026-07-29). 2026-12-08 과징금 취소소송 제기(보도 12-09).",
+      "incident": {
+        "anchor_date": "2025-09-08",
+        "anchor_label": "신고일(D+0)",
+        "summary": "불법 초소형 기지국(펨토셀) 내부망 접속 — 2025-12-29 과기정통부 조사 결과 발표.",
+        "links": [
+          {
+            "label": "정책브리핑(조사 결과)",
+            "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156737260"
+          },
+          {
+            "label": "개인정보위(과징금)",
+            "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12349"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "정부 발표 다음 날(2025-12-30) 기자간담회 — 위약금 면제·6개월 매월 100GB·다시보기 6개월·안심보험 2년(4,500억 원).",
+          "items": [
+            3
+          ]
+        },
+        "stage2": {
+          "summary": "보안 혁신 TF(2025-12-31, 60명) → 정보보안실 통합·CPO 분리(2026-05-07) → 개인정보보호 자문위(2026-05-21)·정보보호 자문위(2026-07-10) 이원화.",
+          "items": [
+            4,
+            7,
+            8,
+            9,
+            18
+          ]
+        },
+        "stage3": {
+          "summary": "5년 1조 원+α(2025-12-31) → 3년 12조 원 중 정보보안·IT 4조 원·보안 인력 2배(2026-07-06). 2026-09-28 통신 3사 공동 5년 2조 2,000억 원 투자 발표.",
+          "items": [
+            12,
+            22
+          ]
+        },
+        "stage4": {
+          "summary": "별도 정보보호백서 없음 — 이사회 보고·공시로 검증. 2025년 투자 1,276억 원·전담 317명(내부 164명).",
+          "items": [
+            16
+          ]
+        },
+        "stage5": {
+          "summary": "자문위원장 인터뷰 3종 동시 발행(2026-07-07~08) 등 '자문위원장 입으로 정책 메시지' 전략. 학회·포럼·세미나 무대 5건, CPO 외부 강연 3건.",
+          "items": [
+            1,
+            5,
+            6,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            19,
+            21,
+            23,
+            24
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-12-08",
+          "title": "개인정보위 상대 과징금 539억 7,900만 원 취소소송 제기",
+          "detail": "서울행정법원에 취소소송 제기(보도 12-09) — 관련매출·위반기간 등을 다툼.",
+          "type": "정부·규제",
+          "url": "https://www.etnews.com/20261209000047",
+          "url_label": "전자신문"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "김창오 CPO, AIDC 워크숍서 'Trusted AIDC' 발표(보도 12-04)",
+          "detail": "AI 데이터센터 시대 데이터·인프라 보안 패러다임.",
+          "type": "무대 발표",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=209953",
+          "url_label": "데일리시큐"
+        },
+        {
+          "date": "2026-11-27",
+          "title": "오피스키퍼 보안세미나 — 'AI가 해킹을 보조하는 수준을 넘어 직접 공격'",
+          "detail": "탐지·대응 속도가 경쟁력이라는 발표(보도 12-01).",
+          "type": "무대 발표",
+          "url": "https://news.mtn.co.kr/article/2026120110381368389",
+          "url_label": "MTN"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-09-08",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "KT",
+          "title": "불법 초소형 기지국(펨토셀) 내부망 접속 신고(신고일·D+0)",
+          "detail": "기지국 인증서·공급망 관리 부실, 종단 암호화 미비, 전사 자산·로그 관리 미흡이 원인으로 지목됨.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2025-09-19",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "곽진 교수(위촉 전)",
+          "title": "뉴스핌 긴급진단 — '통신·금융권은 국내에서 상대적으로 높은 보안 수준'",
+          "detail": "\"과태료·과징금 강화는 단기적 효과\" — 10개월 뒤 KT 정보보호 자문위원(쿠팡 자문위원도 겸임).",
+          "url": "https://www.newspim.com/news/view/20250919000852",
+          "url_label": "뉴스핌",
+          "highlight": false
+        },
+        {
+          "date": "2025-12-29",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과학기술정보통신부",
+          "title": "KT/LGU+ 침해사고 조사 결과 브리핑",
+          "detail": "기지국 인증서 관리 부실·평문 노출·거버넌스 미흡 지적과 재발방지 대책. KT 과실을 인정하고 전체 이용자 위약금 면제 사유에 해당한다고 판단.",
+          "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156737260",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2025-12-30",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "기자간담회 — 정부 발표 다음 날, 보상안 4,500억 원",
+          "detail": "위약금 면제·6개월 매월 100GB·다시보기 6개월 이용권·안전·안심보험 2년 무상.",
+          "url": "https://www.yna.co.kr/view/AKR20251230114200017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2025-12-31",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "'정보보안 혁신 TF' 출범 — 전사 조직 참여",
+          "detail": "정부 조사 결과 발표 다음 날 기자간담회 — 기지국 제작·납품·회수 전 과정 관리, 인증서 재발급, 2026년부터 5년 1조 원+α 투자, 이사회 보고 고도화.",
+          "url": "https://www.itdaily.kr/news/articleView.html?idxno=237207",
+          "url_label": "아이티데일리",
+          "highlight": false
+        },
+        {
+          "date": "2025-12-31",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "염흥열(위촉 전)",
+          "title": "한겨레 — '비상시국이라고 생각하고 정부가 적극적으로 개입하는 것도 필요'",
+          "detail": "정부 조사 결과 발표 당일 기사 — 5개월 뒤 KT 개인정보보호 자문위원장으로 위촉.",
+          "url": "https://www.hani.co.kr/arti/economy/it/1237418.html",
+          "url_label": "한겨레",
+          "highlight": false
+        },
+        {
+          "date": "2026-01-19",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "박춘식(위촉 전)",
+          "title": "아주경제 기고 — '질책에 의한 보안보다 기업의 자율과 책임 강화 보안으로'",
+          "detail": "국회·정부 질책을 비효율로 규정하고 기업 자율 강조. 6개월 뒤 KT 정보보호 자문위원으로 위촉.",
+          "url": "https://www.ajunews.com/view/20260118105650480",
+          "url_label": "아주경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-05-07",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "정보보안실 통합 — CISO 이상운·CPO 분리, 외부 자문위원회",
+          "detail": "분산된 보안 기능을 정보보안실로 통합, 책임자 중심 전사 통합 거버넌스, 개인정보보호 책임자 분리, 외부 자문위원회로 객관성 확보.",
+          "url": "https://www.yna.co.kr/view/AKR20260507038100017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-05-21",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "개인정보보호 자문위원회 신설 — 위원장 염흥열",
+          "detail": "염흥열(순천향대 명예교수) 위원장, 이희정·류재철·손기욱·심상현·김경하. 첫 정기회의 7-16.",
+          "url": "https://www.etnews.com/20260521000048",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-07",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "KT",
+          "title": "전사 시스템 제로트러스트 추진 — 행위 기반 탐지·마이크로세그멘테이션",
+          "detail": "네트워크 접근 통제 도입, 시범 적용 후 확대.",
+          "url": "https://zdnet.co.kr/view/?no=20260605173806",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-21",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "정제민 상무",
+          "title": "한국통신학회 하계학술발표회 특별세션 — 'E2E 퀀텀 시큐리티' 공개",
+          "detail": "퀀텀링크·퀀텀노드·퀀텀볼트로 구성된 양자 보안 구상 발표(특별세션 직접 주최).",
+          "url": "https://zdnet.co.kr/view/?no=20260621092655",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-01",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "이상운 CISO",
+          "title": "ZDNet '보안리더' 인터뷰 — 2027년까지 AI 기반 자동 진단체계 목표",
+          "detail": "레드팀을 '국내 최고 수준'으로 소개.",
+          "url": "https://zdnet.co.kr/view/?no=20260701140303",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-06",
+          "stage": "stage3",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "취임 100일 기자간담회 — 3년 12조 원 투자, 정보보안·IT 4조 원",
+          "detail": "과거 3년의 2배, 보안 인력 2배, 개인정보보호 책임자 분리.",
+          "url": "https://www.mk.co.kr/news/it/12091076",
+          "url_label": "매일경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-07",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "염흥열 자문위원장",
+          "title": "디지털타임스 인터뷰 — '사후 대응 아닌 사전 예방 중심 체계 구축해야'",
+          "detail": "CEO·CPO 중심 거버넌스, 프라이버시 내재화, 제로데이 패칭, 폭넓은 암호화.",
+          "url": "https://www.dt.co.kr/article/12071651",
+          "url_label": "디지털타임스",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-07",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "염흥열 자문위원장",
+          "title": "KT 공식 블로그 Q&A — 'AI 시대 개인정보보호, 사후 대응보다 사전 예방이 핵심'",
+          "detail": "자사 채널 Q&A — \"AX 플랫폼 기업 KT\"라는 기업 이미지 문구를 위원장 입으로 반복.",
+          "url": "https://presskt.blogspot.com/2026/07/ai-kt.html",
+          "url_label": "KT 공식 블로그",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-08",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "염흥열 자문위원장",
+          "title": "아이티데일리 Q&A — '고도화된 공격과 관리 소홀로 발생한 사고를 구분해 접근할 필요'",
+          "detail": "\"정부도 모든 사고를 동일한 기준으로 보기보다 적절한 보호조치를 이행했음에도 발생한 고도화된 공격과 관리 소홀로 발생한 사고를 구분해 접근할 필요\" — 제재 기준 이분법을 요청하는 정책 메시지.",
+          "url": "https://www.itdaily.kr/news/articleView.html?idxno=240280",
+          "url_label": "아이티데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-08",
+          "stage": "stage4",
+          "type": "보도",
+          "actor": "KT",
+          "title": "2025년 정보보호 투자 1,276억 원·전담 317명 — 이사회 보고·공시로 검증",
+          "detail": "단일기업 3위·통신사 1위, 내부 인력 164명. 별도 정보보호백서 없음.",
+          "url": "https://www.etnews.com/20260708000060",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-08",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "이상운 정보보안실장",
+          "title": "제15회 정보보호의 날 — 통신 3사 CISO 첫 동반",
+          "detail": "KT 부스 'AI 메일보안·클린존'.",
+          "url": "https://www.ddaily.co.kr/page/view/2026070815265527280",
+          "url_label": "디지털데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-10",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "KT",
+          "title": "정보보호 자문위원회 출범 — 7인(7-12 공표)",
+          "detail": "박춘식·정은수·곽진·윤명근·김홍선·박철준·최광희. '제로 트러스트 기반 선제 예방 체계' 강조.",
+          "url": "https://www.yna.co.kr/view/AKR20260710156400017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-13",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "염흥열 자문위원장",
+          "title": "세이프타임즈 코멘트 — '보안은 조직 전략의 일부'",
+          "detail": "자문기구 운영이 실질적 투자·조직 개선·CISO 권한 부여로 이어져야 한다는 코멘트.",
+          "url": "https://www.safetimes.co.kr/news/articleView.html?idxno=244154",
+          "url_label": "세이프타임즈",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-29",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "과징금 539억 7,900만 원·고발",
+          "detail": "개인정보위 처분(2026-07-29).",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=12349",
+          "url_label": "개인정보보호위원회",
+          "highlight": false
+        },
+        {
+          "date": "2026-08-20",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "김창오 CPO",
+          "title": "KTOA 제11차 AI 미래가치 포럼 — '개인정보보호와 AI 보안: 도전과제와 국제 표준'",
+          "detail": "제11차 AI 미래가치 포럼 연사.",
+          "url": "https://zdnet.co.kr/view/?no=20260820173515",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-28",
+          "stage": "stage3",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회·통신 3사 CEO",
+          "title": "개보위-통신 3사 CEO 회동 — 5년 2조 2,000억 원 투자 발표",
+          "detail": "정부 조사 이후 통신 3사 공동 투자 발표(보도 기준).",
+          "url": "https://www.yna.co.kr/view/AKR20260928053651530",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-27",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "김창오 CPO",
+          "title": "오피스키퍼 보안세미나(보도 12-01) — 'AI가 직접 공격을 수행하는 단계'",
+          "detail": "탐지·대응 속도가 경쟁력이라는 발표.",
+          "url": "https://news.mtn.co.kr/article/2026120110381368389",
+          "url_label": "MTN",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-03",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "김창오 CPO",
+          "title": "AIDC 워크숍(보도 12-04) — 'Trusted AIDC'",
+          "detail": "AI 데이터센터 시대 데이터·인프라 보안 패러다임 발표.",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=209953",
+          "url_label": "데일리시큐",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-08",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "KT",
+          "title": "과징금 539억 7,900만 원 취소소송 제기",
+          "detail": "서울행정법원에 개인정보위 상대 취소소송(보도 12-09) — 관련매출·위반기간 등을 다툼.",
+          "url": "https://www.etnews.com/20261209000047",
+          "url_label": "전자신문",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "lguplus",
+      "name": "LG유플러스",
+      "role": "선행 4사(통신 3사)",
+      "in_matrix": true,
+      "joint_team_status": "과징금·이행 중",
+      "joint_team_note": "2023년 사고 제재(2023-07-12) 이후 3년 연속 정보보호백서·투자 공개. 2025-10 계정정보 유출 정황 신고 건은 조사·수사 진행(공개 보도 기준).",
+      "status_detail": "2023년 사고(과징금 68억 원·과태료 2,700만 원) 이후 연례 백서·5년 7,000억 원 '보안퍼스트' 이행 단계. 2025-10 계정정보 유출 정황 신고 건은 조사 중.",
+      "incident": {
+        "anchor_date": "2023-01",
+        "anchor_label": "사고 시점(2023년 1월)",
+        "summary": "2023년 1월 고객 개인정보 유출 확인·DDoS 접속 장애. 별도로 2025년 10월 계정정보 유출 정황 신고 건은 조사 중.",
+        "links": [
+          {
+            "label": "LG유플러스 뉴스룸(2023-02-17)",
+            "url": "https://news.lguplus.com/12915"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "2023-02-17 기자간담회 — 정보보호 투자 3배(1,000억 원), CISO·CPO CEO 직속, 전 고객 유심 무상교체.",
+          "items": [
+            1
+          ]
+        },
+        "stage2": {
+          "summary": "정보보호자문위원회(2023-05-23, 위원 7인·위원장 이기주), 2026-11-23 협력사 160곳 공급망 보안 점검.",
+          "items": [
+            2,
+            14
+          ]
+        },
+        "stage3": {
+          "summary": "2025-07-29 '보안퍼스트' 5년 7,000억 원(연 1,300~1,500억 원), 2026-07-16 2025년 투자 966억 원·전담 351명, 2026-11-16 U+SASE 정식 출시.",
+          "items": [
+            5,
+            13
+          ]
+        },
+        "stage4": {
+          "summary": "2023 첫 백서(외부 자문위원 6인 추천사) → 2025-07-08 두 번째 백서 → 2026-07-16 세 번째 백서. 통신사 중 유일하게 취약점 신고·공개 제도 시범사업 참여.",
+          "items": [
+            3,
+            8
+          ]
+        },
+        "stage5": {
+          "summary": "2025-07-09 정보보호의 날 제도 개선 제언 → ISEC 2026·KCSCON 2026 키노트, 개인정보 정책포럼 패널, 외부 기고 인용.",
+          "items": [
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-11-23",
+          "title": "협력사 160곳 공급망 보안 점검 완료",
+          "detail": "공급망 보안 점검 결과 공개.",
+          "type": "공식 발표",
+          "url": "https://news.lguplus.com/23387",
+          "url_label": "LG유플러스 뉴스룸"
+        },
+        {
+          "date": "2026-11-16",
+          "title": "'U+SASE' 정식 출시",
+          "detail": "자사 통합 보안 서비스 정식 출시.",
+          "type": "공식 발표",
+          "url": "https://news.lguplus.com/23334",
+          "url_label": "LG유플러스 뉴스룸"
+        },
+        {
+          "date": "2026-11-09",
+          "title": "2026 개인정보 정책포럼 패널 — '점검 횟수보다 실제 제거한 위험을 평가해야'",
+          "detail": "개인정보위·한국CPO협의회 공동주관(엘타워, 450명).",
+          "type": "무대 발표",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=209421",
+          "url_label": "데일리시큐"
+        },
+        {
+          "date": "2026-07-16",
+          "title": "세 번째 정보보호백서 — 2025년 투자 966억 원·전담 351명",
+          "detail": "투자 20%↑, 평균 처리시간 90% 이상 단축, 취약점 신고·공개 제도 시범사업 참여.",
+          "type": "공식 발표",
+          "url": "https://news.lguplus.com/22391",
+          "url_label": "LG유플러스 뉴스룸"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-01",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "LG유플러스",
+          "title": "고객 개인정보 유출 확인·DDoS 접속 장애",
+          "detail": "2018년 인증시스템 해킹을 2023년까지 인지하지 못한 것 등이 원인. 2023-07-12 개인정보위 과징금 68억 45만 원·과태료 2,700만 원·시정명령 의결(공개 보도·결정문 기준).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2023-02-17",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "'보안·품질투자 1천억 원' — 기자간담회",
+          "detail": "연간 정보보호 투자 3배(1,000억 원), CISO·CPO CEO 직속 격상, 외부 전문가 정보보호위원회, 전 고객 유심 무상교체, 연례 '사이버 안전혁신 보고서' 발간 예고.",
+          "url": "https://news.lguplus.com/12915",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2023-05-23",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "정보보호자문위원회 첫 회의 — 위원 7인(위원장 이기주)",
+          "detail": "김진환·김익균·김휘강·최동근·이상민·이상엽. 대표 직접 참석.",
+          "url": "https://www.itbiznews.com/news/articleView.html?idxno=100010",
+          "url_label": "IT비즈뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-08",
+          "stage": "stage4",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "두 번째 정보보호백서 — 2024년 투자 828억 원·전담 293명",
+          "detail": "전년 대비 투자 31%↑, 인력 1.86배. 자문위원회 분기 1회 이상 운영.",
+          "url": "https://news.lguplus.com/19729",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-09",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "홍관희 CISO",
+          "title": "제14회 정보보호의 날 기념 컨퍼런스 — '기업의 보안 거버넌스 및 대응체계'",
+          "detail": "책임자 겸직 제한·이사회 보고 의무화·보안 지표를 경영성과 평가에 포함하는 제도 개선 제언(보도 2025-07-11).",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=167843",
+          "url_label": "데일리시큐",
+          "highlight": false
+        },
+        {
+          "date": "2025-07-29",
+          "stage": "stage3",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "'보안퍼스트' 전략 — 5년 7,000억 원(연 1,300~1,500억 원)",
+          "detail": "거버넌스·예방·대응 3축, 2027년까지 자사 특화 구조 완성, 역대 최장 블랙박스 모의해킹, 민관협동 정보보안 협의체 제안.",
+          "url": "https://news.lguplus.com/19851",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-08-25",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "홍관희 정보보안센터장",
+          "title": "아시아경제 인터뷰 — '보안 1등 회사'",
+          "detail": "사고 이후 보안 거버넌스·투자 성과를 설명.",
+          "url": "https://www.asiae.co.kr/article/2025082208443897427",
+          "url_label": "아시아경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-08",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "홍관희 CISO",
+          "title": "제15회 정보보호의 날 — 통신 3사 CISO 첫 동반",
+          "detail": "통신 3사 정보보호 최고책임자 첫 동반 참석.",
+          "url": "https://www.ddaily.co.kr/page/view/2026070815265527280",
+          "url_label": "디지털데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-16",
+          "stage": "stage4",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "세 번째 정보보호백서 — 2025년 투자 966억 원·전담 351명",
+          "detail": "투자 20%↑, 통합 보안관제 20만 건 이상 대응·평균 처리시간 90% 이상 단축, 취약점 점검 15만 건·30일 내 조치, 통신사 중 유일하게 취약점 신고·공개 제도 시범사업 참여(게시 07-21).",
+          "url": "https://news.lguplus.com/22391",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-08-12",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "최종보 보안사업담당",
+          "title": "ISEC 2026 키노트 — 통신사 네이티브 보안 서비스 전략",
+          "detail": "ISEC 2026 키노트 발표(사전 보도 2026-08-07).",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=145056",
+          "url_label": "보안뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-08",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "최종보 보안사업담당",
+          "title": "KCSCON 2026 키노트 — '통신망과 보안을 하나로'",
+          "detail": "아이덴티티·통합 보안 플랫폼·생성형 AI 보안·관리형 탐지대응 4개 축과 3단계 고도화 로드맵을 표로 제시(보도 09-13).",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=208412",
+          "url_label": "데일리시큐",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-09",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "홍관희 CISO·CPO",
+          "title": "2026 개인정보 정책포럼 패널 — '점검 횟수보다 실제 제거한 위험을 평가해야'",
+          "detail": "개인정보위·한국CPO협의회 공동주관(엘타워, 450명).",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=209421",
+          "url_label": "데일리시큐",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-12",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "윤수영(한국CPO협의회 사무총장)",
+          "title": "디지털데일리 전문가기고 — 홍관희 센터장 발언 인용",
+          "detail": "'책임을 묻는 데 그치지 않고 현업의 실행력을 높이며 보호조치가 얼마나 신속·효과적으로 작동하는지를 평가하는 방향으로 전환해야' — 업계 대표 기고가 사고 기업 논리를 대신 전달.",
+          "url": "https://www.ddaily.co.kr/page/view/2026111213484594213",
+          "url_label": "디지털데일리",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-16",
+          "stage": "stage3",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "'U+SASE' 정식 출시",
+          "detail": "자사 통합 보안 서비스 정식 출시.",
+          "url": "https://news.lguplus.com/23334",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-23",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "LG유플러스",
+          "title": "협력사 160곳 공급망 보안 점검 완료",
+          "detail": "공급망 보안 점검 결과 공개.",
+          "url": "https://news.lguplus.com/23387",
+          "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "lottecard",
+      "name": "롯데카드",
+      "role": "선행 4사",
+      "in_matrix": true,
+      "joint_team_status": "과징금·이행 중",
+      "joint_team_note": "2026-03-11 개보위 과징금, 2026-07-31 금융위 제재 — 현직 CISO가 정직 처분 취소소송을 제기하고 집행정지 인용(2026-10-21 보도).",
+      "status_detail": "개보위 과징금 96억 2,000만 원+과태료 480만 원(2026-03-11), 금융위 기관 제재 정지 1.5개월·과태료 50억 원(2026-07-31). 현직 CISO 취소소송·집행정지 인용.",
+      "incident": {
+        "anchor_date": "2025-08-12",
+        "anchor_label": "침입일(D+0)",
+        "summary": "침입 2025-08-12, 유출 8-14~8-27, 신고 9-01 — 약 297만 명(공개 보도 기준).",
+        "links": [
+          {
+            "label": "연합뉴스(기자회견)",
+            "url": "https://www.yna.co.kr/view/AKR20250918105200002"
+          },
+          {
+            "label": "정책브리핑(과징금)",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156748531"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "2025-09-18 대표 기자회견 — 인지 23일·신고 17일 후. 무이자 10개월 할부·알림 무료·연회비 면제.",
+          "items": [
+            1
+          ]
+        },
+        "stage2": {
+          "summary": "본부장 4명 교체·정보보호센터 CEO 직속(2025-11-07), 신임 대표 선임(2026-03-12), 소비자보호 성격 '신뢰경영 소비자위원회'(2026-03-18)·이사회 금융소비자보호위원회(2026-05-26) — 별도 외부 보안 자문위원회는 없음.",
+          "items": [
+            4,
+            8,
+            9,
+            12
+          ]
+        },
+        "stage3": {
+          "summary": "5년 1,100억 원·IT 예산 15%(2025-09-18) → 1,200억 원 증액(2026-03) → '정보보호 비전 2030' 5년 1,206억 원(2026-06).",
+          "items": [
+            3
+          ]
+        },
+        "stage4": {
+          "summary": "2026-06-25 사고 후 첫 자율 공시·지속가능경영보고서 — 2025년 투자 125억 원(IT의 9.8%)·전담 36.5명. 이행률(%) 공표는 없음.",
+          "items": [
+            14
+          ]
+        },
+        "stage5": {
+          "summary": "자문위원회 대신 '무대·패널'로 제3자 평가를 만들었다 — SECON CPO 워크숍 CISO 성찰 발표(2026-03-20), PIS FAIR 토크콘서트에서 법조인의 '모범사례' 발언(2026-06-23)이 기사화. 우호적 기자수첩·칼럼도 병행.",
+          "items": [
+            2,
+            5,
+            6,
+            10,
+            11,
+            13,
+            15
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-10-21",
+          "title": "현직 CISO, '정직' 처분 취소 행정소송 제기·집행정지 인용",
+          "detail": "3개월 정직·4년간 금융권 취업 제한 처분에 대해 행정소송을 제기하고 가처분이 인용됨(보도 10-21).",
+          "type": "정부·규제",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=146555",
+          "url_label": "보안뉴스"
+        },
+        {
+          "date": "2026-07-31",
+          "title": "금융위, 기관 제재 정지 1.5개월·과태료 50억 원 의결",
+          "detail": "개보위 과징금(3-11)에 이어 금융위 제재 확정.",
+          "type": "정부·규제",
+          "url": "https://www.fsc.go.kr/no010101/87455",
+          "url_label": "금융위원회"
+        },
+        {
+          "date": "2026-06-25",
+          "title": "사고 후 첫 자율 공시·지속가능경영보고서",
+          "detail": "2025년 투자 125억 원·전담 36.5명, '정보보호 비전 2030' 5년 1,206억 원.",
+          "type": "공식 발표",
+          "url": "https://www.etnews.com/20260625000277",
+          "url_label": "전자신문"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-08-12",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "롯데카드",
+          "title": "침입(사고일·D+0) — 유출 8-14~8-27, 신고 9-01",
+          "detail": "약 297만 명 정보 유출(공개 보도 기준).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2025-09-18",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "롯데카드",
+          "title": "대표 기자회견 — 인지 23일·신고 17일 후",
+          "detail": "웹로직 1개 패치 누락 인정 — 무이자 10개월 할부·알림 무료(297만 명)·연회비 면제(28만 명).",
+          "url": "https://www.yna.co.kr/view/AKR20250918105200002",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2025-09-18",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "SBS 8뉴스",
+          "title": "기자회견 답변 인용 비판 리포트",
+          "detail": "단독 인터뷰가 아니라 기자회견 답변을 인용한 비판 리포트.",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008263244",
+          "url_label": "SBS",
+          "highlight": false
+        },
+        {
+          "date": "2025-09-18",
+          "stage": "stage3",
+          "type": "공식 발표",
+          "actor": "롯데카드",
+          "title": "5년 1,100억 원·IT 예산 대비 15% 약속",
+          "detail": "기자회견에서 투자 계획 발표(2026-03 1,200억 원으로 증액).",
+          "url": "https://www.fnnews.com/news/202509181356055206",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2025-11-07",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "롯데카드",
+          "title": "본부장 4명 교체·정보보호센터 CEO 직속",
+          "detail": "사고 후 인사·조직 개편.",
+          "url": "https://www.newsis.com/view/NISX20251107_0003394097",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2025-11-21",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "블로터",
+          "title": "'타사 꼼수 대응과 대비…기준점은 일관성·투명성' — '사실상 모범사례'",
+          "detail": "실명 없는 '전문가·금융권 관계자' 인용으로 첫 '모범사례' 프레임 형성.",
+          "url": "https://www.bloter.net/news/articleView.html?idxno=647985",
+          "url_label": "블로터",
+          "highlight": false
+        },
+        {
+          "date": "2026-01-26",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "한국금융신문",
+          "title": "기자수첩 — '해킹 예방만큼 중요한 사후 대응'",
+          "detail": "'해킹을 당했다는 사실만으로 같은 잣대로 처벌한다면…' — 신고 유인·중징계 반대 논리 확산.",
+          "url": "https://www.fntimes.com/html/view.php?ud=202601252110436192dd55077bc2_18",
+          "url_label": "한국금융신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-11",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "과징금 96억 2,000만 원+과태료 480만 원 의결(보도 03-12)",
+          "detail": "개인정보위 제4회 전체회의 의결 — 시정명령·공표명령 포함.",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156748531",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-12",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "롯데카드",
+          "title": "정상호 대표 선임",
+          "detail": "신임 대표 체제 출범.",
+          "url": "https://www.yna.co.kr/view/AKR20260312070600002",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-18",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "롯데카드",
+          "title": "'신뢰경영 소비자위원회' 출범 — 소비자보호 성격(보안 자문 아님)",
+          "detail": "시민 15명 참여. 별도의 외부 보안 자문위원회는 없음(2026-05 이사회 금융소비자보호위원회도 소비자보호 성격).",
+          "url": "https://www.ajunews.com/view/20260319090011950",
+          "url_label": "아주경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-20",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "최용혁 CISO",
+          "title": "SECON·eGISEC CPO 워크숍(약 2,700명) — '사고는 기술을 비켜간다'",
+          "detail": "은폐보다 투명 소통을 선택, 5년 1,200억 원·IT 예산 대비 15% 투자. '보안 모범생의 뼈아픈 성찰'로 보도(03-22).",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=142751",
+          "url_label": "보안뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-04-27",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "파이낸셜뉴스",
+          "title": "윤경현 금융부장 칼럼 — '강력 처벌이 정답은 아니다'",
+          "detail": "'A사는 롯데카드' — 외부 해킹에 대한 중징계는 되레 비효율적이라는 논지.",
+          "url": "https://www.fnnews.com/news/202604271840080769",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-05-26",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "롯데카드",
+          "title": "이사회 '금융소비자보호위원회' — 사외이사 위원장",
+          "detail": "보안 자문 기능·외부 인터뷰는 확인되지 않음.",
+          "url": "https://www.thebell.co.kr/front/newsview.asp?key=202605261742118280103960",
+          "url_label": "더벨",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-23",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "최용혁 CISO·법조계 패널",
+          "title": "PIS FAIR 2026 토크콘서트 — '롯데카드는 성공적으로 대응한 모범사례'",
+          "detail": "김앤장 강한철 변호사가 '롯데카드는 성공적으로 대응한 모범사례'라고 발언, 보안뉴스 제목·부제로 채택. 세종 안정호 변호사·KISA 문홍식 팀장과 동석. 강한철·안정호 변호사는 2026-09-15 쿠팡 정보보호 자문위원으로 위촉.",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=144291",
+          "url_label": "보안뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-25",
+          "stage": "stage4",
+          "type": "공식 발표",
+          "actor": "롯데카드",
+          "title": "사고 후 첫 자율 공시·지속가능경영보고서",
+          "detail": "2025년 투자 125억 원(IT의 9.8%)·전담 36.5명. '정보보호 비전 2030' 5년 1,206억 원(2025-09 약속 1,100억 원에서 106억 원 증액).",
+          "url": "https://www.etnews.com/20260625000277",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-30",
+          "stage": "stage5",
+          "type": "보도",
+          "actor": "IT동아(동아일보)",
+          "title": "'개인정보 유출사고, 기업은 어떻게 대응해야 할까 (feat. 롯데카드)'",
+          "detail": "PIS FAIR 토크콘서트를 '교과서적 대응 사례'로 사례 연구 기사화.",
+          "url": "https://it.donga.com/109110/",
+          "url_label": "IT동아",
+          "highlight": false
+        },
+        {
+          "date": "2026-07-31",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "금융위원회",
+          "title": "기관 제재 정지 1.5개월·과태료 50억 원",
+          "detail": "2026-03-11 개보위 과징금에 이어 금융위 제재 확정.",
+          "url": "https://www.fsc.go.kr/no010101/87455",
+          "url_label": "금융위원회",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-21",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "롯데카드 현직 CISO",
+          "title": "'정직' 처분 취소 행정소송 제기·집행정지 인용",
+          "detail": "금융당국의 3개월 정직·4년간 금융권 취업 제한 처분에 대해 현직 CISO가 행정소송을 제기하고 가처분이 인용됨(보도 2026-10-21).",
+          "url": "https://www.boannews.com/news/articleView.html?idxno=146555",
+          "url_label": "보안뉴스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "coupang",
+      "name": "쿠팡",
+      "role": "선행 4사",
+      "in_matrix": true,
+      "joint_team_status": "과징금·이행 중",
+      "joint_team_note": "2026-06-10 과징금 6,246억 8,100만 원 — 취소소송·집행정지(일부 인용)와 자문위·포럼 활동 병행.",
+      "status_detail": "과징금 6,246억 8,100만 원+과태료 1,680만 원(2026-06-10). 취소소송 집행정지 11-05 유출 건 기각·11-06 활동기록 건 인용. 대표 사과(2025-11-30)→사임(12-10)→의장 사과문(12-28).",
+      "incident": {
+        "anchor_date": "2025-11-18",
+        "anchor_label": "인지일(D+0)",
+        "summary": "2025-11-18 인지 → 11-19 신고 → 11-29 공개 — 약 3,755만 명(공개 보도 기준).",
+        "links": [
+          {
+            "label": "쿠팡 뉴스룸(의장 사과문)",
+            "url": "https://news.coupang.com/archives/58952/"
+          },
+          {
+            "label": "정책브리핑(과징금)",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766176"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "대표 사과(2025-11-30)→대표 사임(12-10)→의장 사과문(12-28), 1인 5만 원 이용권(총 1조 6,850억 원, 12-29).",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "stage2": {
+          "summary": "CEO 직속 정보보안실 격상(2026-04-13), 정보보호 자문위원회 출범(2026-09-15, 외부 7명·공동위원장 허성욱·브렛 매티스) — 사고 9.5개월 만, 자문 결과 비공개.",
+          "items": [
+            4,
+            6,
+            7
+          ]
+        },
+        "stage3": {
+          "summary": "KISA 공시 2025년 1,349억 원(+51.6%)·370명은 사고 이전 실적. 사고 후 하드웨어 키 관리·패스키 도입(2026-10-06), 12-14 CEO 간담회에서 1,350억·370명 재강조. 장기 목표 미공개.",
+          "items": []
+        },
+        "stage4": {
+          "summary": "KISA 공시·ISMS-P(~2027.3)·ISO 27001·27701. 백서·이행률 공표 없음.",
+          "items": []
+        },
+        "stage5": {
+          "summary": "국정감사 CISO 직접 출석(2026-10-06), 자문위원 장항배 코멘트(10-07), 개보위 CEO 간담회 임시대표(12-14). 대외 보안 포럼 키노트 실적은 확인되지 않음.",
+          "items": [
+            3,
+            8,
+            9,
+            12
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-12-14",
+          "title": "개보위 플랫폼 CEO 간담회 — 임시대표, 투자 약 1,350억·전담 370명 공개",
+          "detail": "2025년 투자 약 1,350억 원(전년비 50%↑)·전담 370명, '정부와 협력' 강조.",
+          "type": "무대 발표",
+          "url": "https://www.mk.co.kr/news/it/12233784",
+          "url_label": "매일경제"
+        },
+        {
+          "date": "2026-11-18",
+          "title": "과징금 취소소송 집행정지 — 11-05 유출 건 기각, 11-06 활동기록 건 인용",
+          "detail": "유출 건(4,235억 7,500만 원)은 기각, 활동기록 건(2,011억 600만 원)은 인용.",
+          "type": "정부·규제",
+          "url": "https://www.etoday.co.kr/news/view/2645086",
+          "url_label": "이투데이"
+        },
+        {
+          "date": "2026-10-07",
+          "title": "자문위원 장항배 \"고의적인 은폐 여부와 자료 보존 의무 위반은 구분해 따져야\"",
+          "detail": "조선비즈 보도 — '고의 은폐' 프레임을 한 단계 낮추는 해석론.",
+          "type": "인터뷰·기고",
+          "url": "https://biz.chosun.com/it-science/ict/2026/10/07/WJNBDKZQJFARBMEOMO3OYJFNEQ/",
+          "url_label": "조선비즈"
+        },
+        {
+          "date": "2026-10-06",
+          "title": "국회 과방위 국정감사 — CISO 직접 출석해 재차 사과·하드웨어 키 관리 도입 발표",
+          "detail": "'다시 한번 깊은 사과' — 하드웨어 기반 키 생성 시스템 도입, 키 관리·모니터링 강화.",
+          "type": "무대 발표",
+          "url": "https://www.newspim.com/news/view/20261006001345",
+          "url_label": "뉴스핌"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-11-18",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "쿠팡",
+          "title": "인지(사고일·D+0) → 11-19 신고 → 11-29 공개",
+          "detail": "약 3,755만 명(공개 보도 기준).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2025-11-30",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "쿠팡",
+          "title": "대표 사과(11-30) → 대표 사임(12-10) → 의장 사과문(12-28)",
+          "detail": "창업자·이사회 의장이 직접 사과문 — \"제 사과가 늦었습니다\", \"사고 초기부터 명확하고 직접적으로 소통하지 못한 점\". 유출 정보 100% 회수 주장·정부 협력 강조.",
+          "url": "https://news.coupang.com/archives/58952/",
+          "url_label": "쿠팡 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2025-12-29",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "쿠팡",
+          "title": "1인 5만 원 이용권 — 총 1조 6,850억 원",
+          "detail": "트래블·알럭스 80% 할인 등 보상 패키지.",
+          "url": "https://news.coupang.com/archives/58960/",
+          "url_label": "쿠팡 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-03-01",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "허성욱(위촉 전)",
+          "title": "ZDNet — 한국CPO포럼 새 회장 '개인정보 보호는 공통의 리스크'",
+          "detail": "6개월 뒤 쿠팡 정보보호 자문위 공동위원장으로 위촉.",
+          "url": "https://zdnet.co.kr/view/?no=20260301140952",
+          "url_label": "ZDNet",
+          "highlight": false
+        },
+        {
+          "date": "2026-04-13",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "쿠팡",
+          "title": "정보보안 조직 격상 — CTO 산하 정보보안단 → CEO 직속 정보보안실",
+          "detail": "CEO 직속 정보보안실 격상 발표.",
+          "url": "https://www.etnews.com/20260413000297",
+          "url_label": "전자신문",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-10",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "과징금 6,246억 8,100만 원+과태료 1,680만 원 의결(보도 06-11)",
+          "detail": "개인정보위 제11회 전체회의 의결 — 13시간 넘는 사업자 의견 진술 후 의결.",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156766176",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-15",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "쿠팡",
+          "title": "정보보호 자문위원회 출범 — 외부 7명(공동위원장 허성욱·브렛 매티스)",
+          "detail": "사고 9.5개월 만, 10월 국정감사 약 3주 전. 외부 위원 6명(강유민·곽진·김현경·안정호·양제열·장항배), 분기 1회 회의, 자문 결과 비공개.",
+          "url": "https://www.mk.co.kr/news/business/12153090",
+          "url_label": "매일경제",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-15",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "아시아투데이",
+          "title": "'10월 국정감사를 앞두고… 자문 결과가 외부에 공개되지 않는 만큼'",
+          "detail": "국감 대비 성격과 비공개 원칙을 지적. 2025년 정보보호 투자 1,349억 원(전년비 51.6%↑)·전담 370.1명은 사고 이전 집행분이라는 점도 짚음.",
+          "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260916010005881",
+          "url_label": "아시아투데이",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-06",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "브렛 매티스 CISO",
+          "title": "국회 과방위 국정감사 — '다시 한번 깊은 사과'",
+          "detail": "하드웨어 기반 키 생성 시스템 도입, 키 관리·모니터링 강화 발표.",
+          "url": "https://www.newspim.com/news/view/20261006001345",
+          "url_label": "뉴스핌",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-07",
+          "stage": "stage5",
+          "type": "인터뷰·기고",
+          "actor": "장항배 자문위원",
+          "title": "조선비즈 — '고의적인 은폐 여부와 자료 보존 의무 위반은 구분해 따져야'",
+          "detail": "자문위원이 '고의 은폐' 프레임을 한 단계 낮추는 해석론 제시.",
+          "url": "https://biz.chosun.com/it-science/ict/2026/10/07/WJNBDKZQJFARBMEOMO3OYJFNEQ/",
+          "url_label": "조선비즈",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-07",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "쿠팡",
+          "title": "과징금 취소소송 2건 제기",
+          "detail": "유출 건(4,235억 7,500만 원)·활동기록 건(2,011억 600만 원) 취소소송.",
+          "url": "https://www.etoday.co.kr/news/view/2645086",
+          "url_label": "이투데이",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-13",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "쿠팡",
+          "title": "11-05 유출 건 집행정지 기각·11-06 활동기록 건 인용",
+          "detail": "두 건의 집행정지 결과가 엇갈림.",
+          "url": "https://www.etoday.co.kr/news/view/2645086",
+          "url_label": "이투데이",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-14",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "해롤드 로저스 임시대표",
+          "title": "개보위 플랫폼 CEO 간담회 — 투자 약 1,350억·전담 370명 공개",
+          "detail": "'정부와 협력' 강조. 2025년 투자 약 1,350억 원(전년비 50%↑)·전담 370명.",
+          "url": "https://www.mk.co.kr/news/it/12233784",
+          "url_label": "매일경제",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "tving",
+      "name": "티빙",
+      "role": "공개 기준(자사)",
+      "in_matrix": true,
+      "joint_team_status": "발표 완료",
+      "joint_team_note": "과기정통부 민관합동조사단 조사결과 발표(2026-09-04) 완료 — 개인정보위 과징금 처분은 2027년 1분기 전체회의 예정(공개 보도 기준).",
+      "status_detail": "민관합동조사단 조사결과 발표(2026-09-04). 개인정보위 조사 완료·사전통지 단계, 과징금 미확정 — 2027년 1분기 전체회의 논의 예정(공개 보도 기준). ※ 공개된 발표·보도 사실만 수록.",
+      "incident": {
+        "anchor_date": "2026-05-29",
+        "anchor_label": "접속키 탈취(사고 시작)",
+        "summary": "2026-05-29 접속키 탈취 → 5-31 10:10 인지·6-01 15:08 신고(24시간 초과) — 3,954만 계정(자체 중복제거 신고 1,953만 명).",
+        "links": [
+          {
+            "label": "정책브리핑(합조단 조사결과)",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156780195"
+          },
+          {
+            "label": "티빙 공지(1차 사과문)",
+            "url": "https://www.tving.com/help/notice/143772"
+          }
+        ]
+      },
+      "stages": {
+        "stage1": {
+          "summary": "1차 사과문(2026-06-03, 사고 5일) → 공식 설명회·사과(2026-09-03, 97일). 안심보험(최대 300만 원)·프리미엄·포인트·웨이브/CGV 택1 — 직접 금전 보상 없음, 1차 신청률 14.1%.",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "stage2": {
+          "summary": "CEO 아래 CISO·CPO 체계, CEO 직속 정보보호혁신 자문위 출범(2026-09-03), 외부 자문위원 3인 위촉(09-07, 101일), CISO 선임(10-06, 130일).",
+          "items": [
+            4,
+            7
+          ]
+        },
+        "stage3": {
+          "summary": "KISA 공시 2025년 투자 24.8억 원(IT의 8.5%)·전담 9.4명(보도 기준). 2030년까지 투자 직전 5년 대비 약 4배·전문인력 5년 3배 목표(2026-09-03 설명회).",
+          "items": []
+        },
+        "stage4": {
+          "summary": "KISA 정보보호 공시만 — 정식 백서·자율 공시 없음. ISMS-P 취득 준비(2026-09-10 보도).",
+          "items": [
+            5
+          ]
+        },
+        "stage5": {
+          "summary": "대외 보안 포럼 키노트·패널 실적 없음. 국회 과방위·상임위 국정감사 출석(2026-10-06·10-07). CISO·자문위원장 언론 단독 인터뷰·기고 실적 없음(공개 기준).",
+          "items": [
+            6,
+            8
+          ]
+        }
+      },
+      "recent_issues": [
+        {
+          "date": "2026-12-23",
+          "title": "개인정보위, 제재를 2027년 1분기 전체회의 안건으로 이월(보도)",
+          "detail": "뉴데일리 보도 — 당초 연내에서 2027년 1분기로 넘김.",
+          "type": "정부·규제",
+          "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/23/2026122350145.html",
+          "url_label": "뉴데일리"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "개인정보위 위원장 — '1분기 내 다른 처분 일정과 맞춰 전체회의에서 논의'",
+          "detail": "조사 완료·사전통지 단계, 과징금 미확정.",
+          "type": "정부·규제",
+          "url": "https://www.yna.co.kr/view/AKR20261207113400530",
+          "url_label": "연합뉴스"
+        },
+        {
+          "date": "2026-10-06",
+          "title": "CISO 선임(사고 130일) 보도",
+          "detail": "CISO 선임 보도(2026-10-14 기사).",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/view/AKR20261014161300017",
+          "url_label": "연합뉴스"
+        },
+        {
+          "date": "2026-10-06",
+          "title": "국회 과방위 국정감사 출석",
+          "detail": "국정감사에 출석해 사고 경위·대응을 보고.",
+          "type": "무대 발표",
+          "url": "https://www.yna.co.kr/view/AKR20261006139451017",
+          "url_label": "연합뉴스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-05-29",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "티빙",
+          "title": "접속키 탈취 → 5-31 인지·6-01 15:08 KISA 신고(24시간 초과)",
+          "detail": "3,954만 계정(자체 중복제거 신고 1,953만 명) 유출 — 공개 발표 기준.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-06-03",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "티빙",
+          "title": "1차 사과문(사고 5일)",
+          "detail": "티빙 고객센터 공지로 1차 사과문 게시.",
+          "url": "https://www.tving.com/help/notice/143772",
+          "url_label": "티빙 공지",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-03",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "티빙",
+          "title": "공식 설명회·사과(97일)",
+          "detail": "안심보험(최대 300만 원)·프리미엄·포인트·웨이브/CGV 택1 — 직접 금전 보상 없음, 1차 신청률 14.1%. 2030년까지 투자 직전 5년 대비 약 4배·전문인력 5년 3배 목표 제시.",
+          "url": "https://www.yna.co.kr/view/AKR20260903106051017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-04",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과학기술정보통신부 민관합동조사단",
+          "title": "티빙 민관합동조사단 조사결과 발표",
+          "detail": "정책브리핑 부처 브리핑 — 티빙 민관합동조사단 조사 결과 주요 내용 공개.",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156780195",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-03",
+          "stage": "stage2",
+          "type": "공식 발표",
+          "actor": "티빙",
+          "title": "'CEO 아래 CISO·CPO' 체계·CEO 직속 정보보호혁신 자문위 출범",
+          "detail": "2026-09-07 외부 자문위원 3인 위촉(사고 101일) — 안정민·조경식·장대희.",
+          "url": "https://www.fnnews.com/news/202609070601582535",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-09-10",
+          "stage": "stage4",
+          "type": "보도",
+          "actor": "티빙",
+          "title": "ISMS-P 취득 준비(9-10)",
+          "detail": "KISA 정보보호 공시 외에 정식 백서·자율 공시는 없음.",
+          "url": "https://www.donga.com/news/Economy/article/all/20260910/134641733/2",
+          "url_label": "동아일보",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-06",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "티빙",
+          "title": "국회 과방위 국정감사 출석",
+          "detail": "국정감사에 출석해 사고 경위·대응을 보고.",
+          "url": "https://www.yna.co.kr/view/AKR20261006139451017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-06",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "티빙",
+          "title": "CISO 선임(사고 130일)",
+          "detail": "CISO 선임 보도(2026-10-14 기사 기준).",
+          "url": "https://www.yna.co.kr/view/AKR20261014161300017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-07",
+          "stage": "stage5",
+          "type": "무대 발표",
+          "actor": "티빙",
+          "title": "국회 상임위(정무위) 출석",
+          "detail": "10월 국정감사 기간 국회 출석 — 추가 설명.",
+          "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=706885",
+          "url_label": "디지털투데이",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-07",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "송경희 위원장 — '1분기 내 다른 처분 일정과 맞춰 전체회의에서 논의'",
+          "detail": "조사 완료·사전통지 단계, 과징금 미확정.",
+          "url": "https://www.yna.co.kr/view/AKR20261207113400530",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-23",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "제재를 2027년 1분기 전체회의 안건으로 이월(보도)",
+          "detail": "뉴데일리 보도 기준.",
+          "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/23/2026122350145.html",
+          "url_label": "뉴데일리",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "lg-group",
+      "name": "LG CNS·LG에너지솔루션·LG전자",
+      "role": "2026 신규 합조단",
+      "in_matrix": false,
+      "joint_team_status": "합조단 출범",
+      "joint_team_note": "과기정통부 민관합동조사단 구성·조사 착수(2026-12-11).",
+      "status_detail": "2026-12-10 과기정통부 침해사고 조사 심의위원회가 '중대한 사고'로 판단 → 12-11 민관합동조사단 구성·조사 착수. 3사 사고 관련성 파악.",
+      "incident": {
+        "anchor_date": "2026-12-06",
+        "anchor_label": "신고 시작(LG CNS·LG에너지솔루션 12-06, LG전자 12-08)",
+        "summary": "LG CNS 클라우드PC(VDI) 관리 서버 침해 정황, LG에너지솔루션 랜섬웨어 추정 공격(15개 생산거점 가동 중단→87시간 만에 재개), LG전자 12-08 신고.",
+        "links": [
+          {
+            "label": "과기정통부(정책브리핑)",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793276"
+          },
+          {
+            "label": "연합뉴스",
+            "url": "https://www.yna.co.kr/view/AKR20261210188800017"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "신규 합조단 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-11",
+          "title": "과기정통부, 민관합동조사단 구성·조사 착수",
+          "detail": "3사 사고의 관련성을 확인하고 중대한 사고로 판단해 조사단 구성.",
+          "type": "정부·규제",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793276",
+          "url_label": "정책브리핑"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-06",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "LG CNS·LG에너지솔루션",
+          "title": "침해사고 신고(12-06) — LG전자는 12-08 신고",
+          "detail": "LG CNS 클라우드PC(VDI) 관리 서버 침해 정황, LG에너지솔루션 랜섬웨어 추정 공격(국내외 15개 생산거점 가동 중단 후 약 87시간 만에 재개).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-10",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과학기술정보통신부",
+          "title": "침해사고 조사 심의위원회 긴급 개최 — 3사 사고 관련성 파악, '중대한 사고' 판단",
+          "detail": "2026-10-01 시행 개정 정보통신망법으로 신설된 법정 위원회.",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793276",
+          "url_label": "정책브리핑",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-11",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과기정통부·산업부·KISA·민간 전문가",
+          "title": "민관합동조사단 구성·조사 착수",
+          "detail": "단장: 과기정통부 정보보호네트워크정책관. 포렌식·악성코드·클라우드 분야 민간 전문가 참여, 결과 공개 예정.",
+          "url": "https://www.yna.co.kr/view/AKR20261210188800017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-11",
+          "stage": "stage2",
+          "type": "보도",
+          "actor": "파이낸셜뉴스·뉴시스",
+          "title": "같은 클라우드 침해인데 LG 먼저 합조단 — NHN클라우드·페이코는 '예의주시'",
+          "detail": "LG는 국가기반산업 생산 차질로 이어진 전산망 침해를 중시한 반면, 같은 날 신고된 NHN클라우드·페이코(약 600만 명)는 합조단 미구성.",
+          "url": "https://www.fnnews.com/news/202612111704558013",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "douzone",
+      "name": "더존비즈온",
+      "role": "2026 신규 합조단",
+      "in_matrix": false,
+      "joint_team_status": "합조단 출범",
+      "joint_team_note": "과기정통부 민관합동조사단 구성·조사 착수(2026-10-25).",
+      "status_detail": "2026-10-16·10-21 두 차례 침해사고 신고 후 10-25 민관합동조사단 구성. 결과 공개는 아직 확인되지 않음.",
+      "incident": {
+        "anchor_date": "2026-10-16",
+        "anchor_label": "1차 신고일",
+        "summary": "기업용 소프트웨어(ERP·그룹웨어 등) 기업 — 개발 서버 외부 불법 접근, 백업 솔루션 제로데이 취약점 악용 추정. 고객사 피해 확산 우려.",
+        "links": [
+          {
+            "label": "과기정통부",
+            "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3187887"
+          },
+          {
+            "label": "전자신문",
+            "url": "https://www.etnews.com/20261026000051"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "신규 합조단 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-10-26",
+          "title": "과기정통부, 민관합동조사단 구성·조사 착수",
+          "detail": "10-25 심의위원회가 중대한 사고로 판단.",
+          "type": "정부·규제",
+          "url": "https://www.etnews.com/20261026000051",
+          "url_label": "전자신문"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10-16",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "더존비즈온",
+          "title": "침해사고 1차 신고(10-16) → 2차 신고(10-21)",
+          "detail": "개발 서버 외부 불법 접근 확인·고객사 정보 유출 가능성. 백업 솔루션 제로데이 취약점 악용 추정(자체 조사 기준).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-25",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과학기술정보통신부",
+          "title": "민관합동조사단 구성(10-25)",
+          "detail": "10-25 침해사고 조사 심의위원회가 '중대한 사고'로 판단 — 고객사로의 피해 확산 가능성을 고려.",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3187887",
+          "url_label": "과학기술정보통신부",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-26",
+          "stage": "regulator",
+          "type": "보도",
+          "actor": "전자신문",
+          "title": "더존비즈온 \"심려를 끼쳐드린 점 진심으로 송구… 투명하게 공유\"",
+          "detail": "전담 상담 창구 운영·정보 유출 영향 가능성 고객사 개별 안내.",
+          "url": "https://www.etnews.com/20261026000051",
+          "url_label": "전자신문",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "gs",
+      "name": "GS건설",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "직권조사 착수(2026-11-11) — 중대한 사고 판단 시 합조단 구성 검토. 합조단 구성 여부는 공개 확인 안 됨.",
+      "status_detail": "2026-10-29 신고 → 11-11 과기정통부 직권조사 착수(개정 정보통신망법 시행 후 심의위 첫 직권조사 사례).",
+      "incident": {
+        "anchor_date": "2026-10-29",
+        "anchor_label": "신고일",
+        "summary": "아파트 커뮤니티 시설 예약·관리 시스템 침해 — 입주민 이름·별명·생년월일·휴대전화번호 등 유출 우려.",
+        "links": [
+          {
+            "label": "과기정통부",
+            "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=94&nttSeqNo=3187955&sCode=user"
+          },
+          {
+            "label": "전자신문",
+            "url": "https://www.etnews.com/20261111000447"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "직권조사 단계 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-11-11",
+          "title": "과기정통부, 침해사고 직권조사 착수",
+          "detail": "개정 정보통신망법 시행 후 심의위원회 직권조사 첫 사례.",
+          "type": "정부·규제",
+          "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=94&nttSeqNo=3187955&sCode=user",
+          "url_label": "과기정통부"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10-29",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "GS건설",
+          "title": "침해사고 신고(10-29)",
+          "detail": "'자이' 아파트 커뮤니티 시설 예약·관리 시스템 외부 비인가 접근 — 입주민 이름·연락처·거주 유형 등 유출 우려.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-10-29",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "GS건설",
+          "title": "자체 원인분석을 이유로 KISA 조사 미동의",
+          "detail": "이후 '기술지원에 미동의한 것일 뿐 KISA 조사에는 협조'라고 해명(11-11 보도).",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-11",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "과학기술정보통신부",
+          "title": "직권조사 착수 — 개정 정보통신망법 시행 후 심의위 첫 직권조사 사례",
+          "detail": "유출 규모·정보 민감성을 고려해 직권조사 결정. 중대한 사고로 판단되면 민관합동조사단 구성을 검토.",
+          "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=94&nttSeqNo=3187955&sCode=user",
+          "url_label": "과학기술정보통신부",
+          "highlight": false
+        },
+        {
+          "date": "2026-11-11",
+          "stage": "regulator",
+          "type": "보도",
+          "actor": "전자신문",
+          "title": "과기정통부, '입주민 정보유출' GS건설 직권조사 착수",
+          "detail": "'조사 과정에서 중대한 사고에 해당된다고 판단되면 심의위원회를 거쳐 민관합동조사단 구성을 검토'.",
+          "url": "https://www.etnews.com/20261111000447",
+          "url_label": "전자신문",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "nhn-payco",
+      "name": "NHN클라우드·NHN페이코",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "합조단 구성 여부는 공개 확인 안 됨(2026-12-11 보도 기준 과기정통부 '예의주시'). 금감원 현장점검·경찰 수사 진행.",
+      "status_detail": "2026-11-29 공격 시작 → 12-05 유출 → 12-06 인지·신고 → 12-08 공개. 개인회원 약 570만·가맹점 약 36만(약 606만 명). 금감원 현장점검(12-08~14)·경찰 수사.",
+      "incident": {
+        "anchor_date": "2026-11-29",
+        "anchor_label": "공격 시작일",
+        "summary": "NHN클라우드 광주 데이터센터 침해 → NHN페이코 약 606만 명 정보 유출(개인회원 약 570만·가맹점회원 약 36만).",
+        "links": [
+          {
+            "label": "뉴시스",
+            "url": "https://www.newsis.com/view/NISX20261208_0003900749"
+          },
+          {
+            "label": "뉴스1",
+            "url": "https://www.news1.kr/it-science/internet-platform/6379840"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-11",
+          "title": "과기정통부 '예의주시' — 합조단 구성은 공개 확인 안 됨",
+          "detail": "LG 계열사와 같은 날 신고됐지만 합조단은 미구성(보도 기준).",
+          "type": "정부·규제",
+          "url": "https://www.fnnews.com/news/202612111704558013",
+          "url_label": "파이낸셜뉴스"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "NHN페이코 약 606만 명 정보 유출 공개 — 대표 사과문·금감원 현장점검",
+          "detail": "개인회원 약 570만·가맹점회원 약 36만. 금감원 12-08 현장점검, 경찰 수사 착수.",
+          "type": "정부·규제",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900749",
+          "url_label": "뉴시스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-29",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "NHN클라우드·NHN페이코",
+          "title": "공격 시작(11-29) → 12-05 유출 → 12-06 인지·신고",
+          "detail": "NHN클라우드 광주 데이터센터 침해(외부 비인가 접근·악성코드) → 고객사 NHN페이코 개인회원 약 570만 명·가맹점회원 약 36만 명(약 606만 명) 정보 유출. 로그인 비밀번호·결제 비밀번호·카드 정보는 유출되지 않음.",
+          "url": "https://www.news1.kr/it-science/internet-platform/6379840",
+          "url_label": "뉴스1",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-08",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "NHN페이코",
+          "title": "대표 사과문 — '필요한 모든 지원과 보상 절차를 진행'",
+          "detail": "유출 대상 회원에게 문자 안내, 홈페이지·앱에서 유출 여부 조회, 전담 상담센터 운영.",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900749",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-08",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "금융감독원",
+          "title": "현장점검 착수(12-08~14)",
+          "detail": "금융권 최대 규모 유출로 즉시 현장점검 — 법규 위반 확인 시 정식 검사 전환 방침.",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900749",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-08",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "서울경찰청 사이버수사대",
+          "title": "경찰 수사 착수",
+          "detail": "서울경찰청 사이버수사대가 NHN페이코 개인정보 유출 사건 수사에 착수(12-08).",
+          "url": "https://www.fnnews.com/news/202612082015166359",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-11",
+          "stage": "regulator",
+          "type": "보도",
+          "actor": "파이낸셜뉴스·뉴시스",
+          "title": "과기정통부 '예의주시' — 합조단 구성은 공개 확인 안 됨",
+          "detail": "같은 날 신고된 LG 계열사는 합조단이 구성됐지만, 피해 규모가 600만 명에 육박하는 NHN클라우드 건은 '예의주시' 단계로 보도됨.",
+          "url": "https://www.fnnews.com/news/202612111704558013",
+          "url_label": "파이낸셜뉴스",
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "notable_pr_highlights": [
+    {
+      "id": "skt-pre-interview",
+      "company_id": "skt",
+      "company_name": "SK텔레콤",
+      "date": "2025-07-02",
+      "tag": "이례",
+      "title": "발표 이틀 전 자문위원장 인터뷰 — '사진 찍기용 위원회였으면 나왔을 것'",
+      "what": "한국경제 권헌영 자문위원장 인터뷰가 2025-07-04 '책임과 약속' 발표 이틀 전(07-02) 보도됐다. \"상투적 대응책과 전혀 달랐다\", \"회사의 문제 해결 의지와 진정성을 느꼈다\".",
+      "why": "발표 전 제3자 보증으로 여론을 '수습'이 아니라 '전사 혁신'으로 프레이밍한 사례로 평가됨(해석).",
+      "url": "https://www.hankyung.com/article/2025070245301",
+      "url_label": "한국경제",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "skt-7000-257",
+      "company_id": "skt",
+      "company_name": "SK텔레콤",
+      "date": "2025-07-04",
+      "tag": "귀감",
+      "title": "'책임과 약속' — 고객 감사 패키지 5,000억 원 + 5년 7,000억 원·257개 과제",
+      "what": "유심 무상교체 1,000만 명·위약금 면제·고객 감사 패키지 5,000억 원을 발표하고, 5년 7,000억 원·257개 과제·인력 2배·3년 국내 최고/5년 글로벌 최고 목표를 숫자로 못 박음.",
+      "why": "사과를 넘어 비용을 먼저 부담하고 과제 수까지 공개한 '숫자 약속' 모델(해석).",
+      "url": "https://news.sktelecom.com/213571",
+      "url_label": "SKT 뉴스룸",
+      "stage": "③ 투자·과제 숫자"
+    },
+    {
+      "id": "skt-whitepaper-endorsements",
+      "company_id": "skt",
+      "company_name": "SK텔레콤",
+      "date": "2026-07-01",
+      "tag": "이례",
+      "title": "창사 첫 정보보호백서 — 추천사 6인 중 4인이 SK/SKT 자문위",
+      "what": "2026-07-01 '정보보호백서 2025' 추천사 6명 중 권헌영·최경진·김용대·박찬암 4명이 SK그룹·SKT 자문위원. 권헌영 추천사: '책임 있는 기업이 취할 수 있는 가장 성숙한 대응'.",
+      "why": "자문단 보증이 '외부 인증'처럼 읽힐 수 있어, 제3자(법조·KISA·소비자단체) 비중을 과반으로 두는 편이 안전하다는 시사점(해석).",
+      "url": "https://news.sktelecom.com/227281",
+      "url_label": "SKT 뉴스룸",
+      "stage": "④ 이행률·백서"
+    },
+    {
+      "id": "skt-third-party-eval",
+      "company_id": "skt",
+      "company_name": "SK텔레콤",
+      "date": "2026-10-28",
+      "tag": "귀감",
+      "title": "외부 학계·시민단체 세미나에서 '손실 감수'·'상대적으로 적극적' 평가",
+      "what": "한국미디어경영학회 세미나에서 신민수 한양대 교수 '위험이나 비용을 직접 떠안은 점이 신뢰 회복의 공통점', 방효창 경실련 정책위원장 'KT·LG유플러스와 비교해 상대적으로 적극적으로 대응했다'는 발언이 보도됨.",
+      "why": "자사 발표가 아닌 제3자 무대에서 비교 우위 평가가 나온 드문 사례(해석).",
+      "url": "https://zdnet.co.kr/view/?no=20261028123447",
+      "url_label": "ZDNet",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "skt-customer-council",
+      "company_id": "skt",
+      "company_name": "SK텔레콤",
+      "date": "2025-07-31",
+      "tag": "이례",
+      "title": "고객신뢰위원회 5인이 뉴스룸 인터뷰·칼럼으로 '제3자 검증'을 반복 생산",
+      "what": "외부 5인 위원회가 2025-05-18 출범 후 위원장·위원 명의 인터뷰·칼럼이 자사 뉴스룸에 연속 게재(2025-07-31·2026-04-16·05-21·06-25·08-27·10-06)되고 외부 매체로 확산.",
+      "why": "위원회의 독립성과 PR 활용도가 함께 커지는 구조 — 실행 이력은 풍부하지만 '보여주기' 비판 관리가 과제(해석).",
+      "url": "https://news.sktelecom.com/225127",
+      "url_label": "SKT 뉴스룸",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "kt-next-day-briefing",
+      "company_id": "kt",
+      "company_name": "KT",
+      "date": "2025-12-30",
+      "tag": "귀감",
+      "title": "정부 발표 다음 날 기자간담회 — 위약금 면제·월 100GB·안심보험 2년(4,500억 원)",
+      "what": "정부 조사 결과 발표(12-29) 다음 날 기자간담회를 열어 위약금 면제·6개월 매월 100GB·다시보기 6개월·안전·안심보험 2년 무상(4,500억 원)을 발표.",
+      "why": "지적을 받은 다음 날 바로 보상안과 설명의 자리를 가진 속도감(해석).",
+      "url": "https://www.yna.co.kr/view/AKR20251230114200017",
+      "url_label": "연합뉴스",
+      "stage": "① 사과·즉시조치"
+    },
+    {
+      "id": "kt-two-committees",
+      "company_id": "kt",
+      "company_name": "KT",
+      "date": "2026-07-07",
+      "tag": "이례",
+      "title": "자문위 2개 이원화 + 위원장 인터뷰 3종 동시 발행",
+      "what": "2026-05-21 개인정보보호 자문위(위원장 염흥열) → 2026-07-10 정보보호 자문위(7인) 출범. 같은 주 염흥열 위원장 인터뷰가 디지털타임스(07-07)·KT 공식 블로그(07-07)·아이티데일리(07-08)로 연속 게재.",
+      "why": "자문위 출범을 '정책 메시지' 발신 기회로 설계 — 다만 과밀 노출은 피로감 위험이라는 시사점(해석).",
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=240280",
+      "url_label": "아이티데일리",
+      "stage": "② 자문단·거버넌스"
+    },
+    {
+      "id": "kt-policy-voice",
+      "company_id": "kt",
+      "company_name": "KT",
+      "date": "2026-07-08",
+      "tag": "이례",
+      "title": "자문위원장 입으로 '관리 소홀과 고도화된 공격은 구분해 달라'",
+      "what": "아이티데일리 Q&A에서 염흥열 위원장이 \"적절한 보호조치를 이행했음에도 발생한 고도화된 공격과 관리 소홀로 발생한 사고를 구분해 접근할 필요\"라고 발언.",
+      "why": "제재 기준을 둘로 나눠 달라는 정책 메시지를 외부 자문위원장 입으로 낸 사례(해석).",
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=240280",
+      "url_label": "아이티데일리",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "kt-lawsuit",
+      "company_id": "kt",
+      "company_name": "KT",
+      "date": "2026-12-08",
+      "tag": "이례",
+      "title": "과징금 539억 7,900만 원 취소소송 제기",
+      "what": "2026-12-08 서울행정법원에 개인정보위 상대 취소소송 제기(보도 12-09) — 관련매출·위반기간 등을 다툼.",
+      "why": "제재 불복이 '쇄신' 서사와 충돌할 수 있는 지점 — 2027년 소송 일정과 메시지 정합성 추적 필요(해석).",
+      "url": "https://www.etnews.com/20261209000047",
+      "url_label": "전자신문",
+      "stage": "정부·규제"
+    },
+    {
+      "id": "lgu-annual-whitepaper",
+      "company_id": "lguplus",
+      "company_name": "LG유플러스",
+      "date": "2026-07-16",
+      "tag": "귀감",
+      "title": "통신 3사 중 유일하게 사고 후 3년 연속 정보보호백서",
+      "what": "2023년 사고 이후 세 차례 백서 발간(2023·2025-07-08·2026-07-16). 2025년 투자 966억 원·전담 351명(20%↑), 통신사 중 유일하게 취약점 신고·공개 제도 시범사업 참여.",
+      "why": "사고가 오래됐어도 매년 숫자로 재확인하는 '연례 공시' 모델(해석).",
+      "url": "https://news.lguplus.com/22391",
+      "url_label": "LG유플러스 뉴스룸",
+      "stage": "④ 이행률·백서"
+    },
+    {
+      "id": "lgu-5year-7000",
+      "company_id": "lguplus",
+      "company_name": "LG유플러스",
+      "date": "2025-07-29",
+      "tag": "귀감",
+      "title": "'보안퍼스트' 전략 — 5년 7,000억 원·2027년까지 제로트러스트 구조 완성",
+      "what": "'보안퍼스트' 전략 간담회에서 5년 7,000억 원(연 1,300~1,500억 원) 투자, 역대 최장 블랙박스 모의해킹, 민관협동 정보보안 협의체 제안.",
+      "why": "사고 2년 뒤 다시 전략을 공개 발표한 '장기 약속' 사례(해석).",
+      "url": "https://news.lguplus.com/19851",
+      "url_label": "LG유플러스 뉴스룸",
+      "stage": "③ 투자·과제 숫자"
+    },
+    {
+      "id": "lgu-ciso-policy-proposal",
+      "company_id": "lguplus",
+      "company_name": "LG유플러스",
+      "date": "2025-07-09",
+      "tag": "귀감",
+      "title": "CISO가 정보보호의 날 무대에서 제도 개선 제언",
+      "what": "제14회 정보보호의 날 기념 컨퍼런스에서 홍관희 CISO가 '책임자 겸직 제한·이사회 보고 의무화·보안 지표 경영성과 포함'을 제안(보도 07-11).",
+      "why": "사고 기업이 자기 변호가 아니라 업계 제도 개선 목소리를 낸 사례(해석).",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=167843",
+      "url_label": "데일리시큐",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "lotte-cpo-workshop",
+      "company_id": "lottecard",
+      "company_name": "롯데카드",
+      "date": "2026-03-20",
+      "tag": "귀감",
+      "title": "사고 기업 CISO가 전국 CPO 워크숍(약 2,700명)에 직접 나서 '성찰' 발표",
+      "what": "SECON·eGISEC CPO 워크숍에서 최용혁 CISO가 은폐보다 투명 소통을 선택한 경험, 5년 1,200억 원·IT 예산 대비 15% 투자를 발표. '보안 모범생의 뼈아픈 성찰'로 보도(03-22).",
+      "why": "사고 경험을 업계 학습 자산으로 바꿔 '성찰' 서사로 보도된 사례(해석).",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=142751",
+      "url_label": "보안뉴스",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "lotte-borrowed-verdict",
+      "company_id": "lottecard",
+      "company_name": "롯데카드",
+      "date": "2026-06-23",
+      "tag": "주의",
+      "title": "'모범사례'는 법조계 패널 발언 — 3개월 뒤 그 변호사가 쿠팡 자문위원으로",
+      "what": "PIS FAIR 2026 토크콘서트에서 김앤장 강한철 변호사가 '롯데카드는 성공적으로 대응한 모범사례'라고 발언, 보안뉴스·동아일보 등으로 확산. 강한철·안정호 변호사는 2026-09-15 쿠팡 정보보호 자문위원으로 위촉.",
+      "why": "제3자 평가 활용의 정점이자 중립성 리스크 — 자문 인물의 중복 위촉 여부를 미리 확인해야 한다는 시사점(해석).",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=144291",
+      "url_label": "보안뉴스",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "lotte-ciso-lawsuit",
+      "company_id": "lottecard",
+      "company_name": "롯데카드",
+      "date": "2026-10-21",
+      "tag": "이례",
+      "title": "현직 CISO가 '정직' 처분 취소소송 — 집행정지 인용",
+      "what": "금융당국의 3개월 정직·4년간 금융권 취업 제한 처분에 대해 현직 CISO가 행정소송을 제기하고 가처분이 인용됨(보도 10-21).",
+      "why": "'처벌 만능주의' 논쟁을 키운 사건 — 개인 징벌과 기업 쇄신 서사의 충돌 지점(해석).",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=146555",
+      "url_label": "보안뉴스",
+      "stage": "정부·규제"
+    },
+    {
+      "id": "coupang-chair-apology",
+      "company_id": "coupang",
+      "company_name": "쿠팡",
+      "date": "2025-12-28",
+      "tag": "이례",
+      "title": "대표 사과(11-30) → 대표 사임(12-10) → 의장 사과문(12-28)",
+      "what": "사고 후 대표가 사과하고 사임했으며, 창업자·이사회 의장이 직접 사과문을 발표('제 사과가 늦었습니다', '사고 초기부터 명확하고 직접적으로 소통하지 못한 점').",
+      "why": "책임자 교체까지 간 강도 높은 책임 경영이지만, 사과까지 한 달이 걸린 점이 비판 대상이 됨(해석).",
+      "url": "https://news.coupang.com/archives/58952/",
+      "url_label": "쿠팡 뉴스룸",
+      "stage": "① 사과·즉시조치"
+    },
+    {
+      "id": "coupang-late-committee",
+      "company_id": "coupang",
+      "company_name": "쿠팡",
+      "date": "2026-09-15",
+      "tag": "주의",
+      "title": "사고 9.5개월 만·국감 3주 전 자문위 출범, 결과 비공개",
+      "what": "2026-09-15 정보보호 자문위원회 출범(외부 7명·공동위원장 허성욱). 10월 국정감사를 앞둔 시점이며 자문 결과는 외부에 공개되지 않는다고 보도됨.",
+      "why": "뒤늦은 출범과 비공개는 '국감 대비용' 해석을 낳을 수 있다는 반면교사(해석).",
+      "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260916010005881",
+      "url_label": "아시아투데이",
+      "stage": "② 자문단·거버넌스"
+    },
+    {
+      "id": "coupang-ciso-apology",
+      "company_id": "coupang",
+      "company_name": "쿠팡",
+      "date": "2026-10-06",
+      "tag": "귀감",
+      "title": "국정감사에 CISO 직접 출석해 재차 사과 — 하드웨어 키 관리 도입 발표",
+      "what": "국회 과방위 국정감사에서 브렛 매티스 CISO가 '다시 한번 깊은 사과'를 하고 하드웨어 기반 키 생성 시스템 도입·키 관리/모니터링 강화를 발표.",
+      "why": "경영진 대신 CISO가 기술 대안을 들고 직접 나선 사례(해석).",
+      "url": "https://www.newspim.com/news/view/20261006001345",
+      "url_label": "뉴스핌",
+      "stage": "⑤ 포럼·CISO"
+    },
+    {
+      "id": "coupang-govt-coop",
+      "company_id": "coupang",
+      "company_name": "쿠팡",
+      "date": "2026-12-14",
+      "tag": "귀감",
+      "title": "개보위 CEO 간담회 — 임시대표가 투자 1,350억·전담 370명과 '정부와 협력' 강조",
+      "what": "개인정보위 플랫폼 CEO 간담회에서 해롤드 로저스 임시대표가 2025년 투자 약 1,350억 원(전년비 50%↑)·전담 370명을 밝히고 정부와 협력 의지를 강조.",
+      "why": "합조단·국감 이후 정부 채널에서 투자·인력 숫자를 재확인한 '정책 접점' 무대(해석).",
+      "url": "https://www.mk.co.kr/news/it/12233784",
+      "url_label": "매일경제",
+      "stage": "⑤ 포럼·CISO"
+    }
+  ],
+  "upcoming_forums": [
+    {
+      "date": "2027-02-26",
+      "date_label": "2/26(금)",
+      "name": "제15회 ISDP 2027 (정보보호&데이터 보안 컨퍼런스)",
+      "host": "데일리시큐(개보위·KISA·KISIA 후원)",
+      "venue": "코엑스 3층 컨퍼런스룸 E",
+      "scale": "2027 약 1,200명",
+      "status": "확정",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=209600",
+      "why": "1분기 첫 무대 — 사고 기업 발표 전례가 아직 없는 자리(선점 기회).",
+      "stage": "1분기"
+    },
+    {
+      "date": "2027-03-17",
+      "date_label": "3/17(수)~19(금)",
+      "name": "SECON 2027 & eGISEC 2027",
+      "host": "과기정통부(SECON)·행정안전부(eGISEC)",
+      "venue": "킨텍스 제1전시장 3~5홀",
+      "scale": "2026년 26,389명·32트랙 159세션",
+      "status": "확정",
+      "url": "https://www.seconexpo.com/2027/kor/main.asp",
+      "why": "참관·전시 동선 — 3월 CPO 워크숍과 같은 기간.",
+      "stage": "1분기"
+    },
+    {
+      "date": "2027-03-17",
+      "date_label": "3/17~19 기간 중",
+      "name": "CPO 워크숍 2027 (제1차)",
+      "host": "개보위 후원·CPO 워크숍 운영사무국",
+      "venue": "킨텍스 그랜드볼룸(2026년)",
+      "scale": "2026년 제1차 약 2,700명",
+      "status": "동시개최 예정·세부 일 미공고",
+      "url": "https://www.egisec.org/2027/eng/intro01.html",
+      "why": "롯데카드 CISO가 2026년 발표한 자리 — 1분기 핵심 발표처.",
+      "stage": "1분기"
+    },
+    {
+      "date": "2027-04-28",
+      "date_label": "4/28(수)",
+      "name": "제14회 K-CTI 2027 (사이버위협 인텔리전스)",
+      "host": "데일리시큐(KISA·KISIA 후원)",
+      "venue": "코엑스 컨퍼런스룸 E",
+      "scale": "2027 약 800~1,000명",
+      "status": "확정",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=209793",
+      "why": "기술·대응 세션 — 보안 실무 청중.",
+      "stage": "2분기"
+    },
+    {
+      "date": "2027-06-02",
+      "date_label": "6/2(수)~4(금)",
+      "name": "STK 2027·시큐테크쇼 2027",
+      "host": "스마트테크쇼·시큐테크쇼 조직위·엑스포럼",
+      "venue": "코엑스 A·B·C홀",
+      "scale": "2026년 56,138명(전시 전체)",
+      "status": "확정",
+      "url": "https://smarttechkorea.com/Exhibition",
+      "why": "전시 참관.",
+      "stage": "2분기"
+    },
+    {
+      "date": "2027-06-15",
+      "date_label": "6/15(화)",
+      "name": "제로트러스트&사이버회복력 컨퍼런스(ZTR 2027)",
+      "host": "데일리시큐",
+      "venue": "한국과학기술회관 국제회의실",
+      "scale": "약 700명",
+      "status": "확정",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=209600",
+      "why": "제로트러스트·회복력 세션.",
+      "stage": "2분기"
+    },
+    {
+      "date": "2027-06-17",
+      "date_label": "6/17(목)",
+      "name": "Global Security Symposium(GSS 2027) 제6회",
+      "host": "전자신문",
+      "venue": "웨스틴 서울 파르나스",
+      "scale": "2026년 CIO/CISO 100여 명(유료)",
+      "status": "확정",
+      "url": "https://www.sek.co.kr/pages/page_26.php?act_module=board_board_2&act_type=read&sn=5135",
+      "why": "패널 토의 — 의사결정권자 대상.",
+      "stage": "2분기"
+    },
+    {
+      "date": "2027-06",
+      "date_label": "6월(정례)",
+      "name": "PIS FAIR 2027 (제16회 개인정보보호페어 & CPO 워크숍)",
+      "host": "개보위·PIS FAIR 조직위",
+      "venue": "코엑스 그랜드볼룸(2026년)",
+      "scale": "2026년 약 4,000명·89개 기관",
+      "status": "정례·미공고",
+      "url": "https://www.pisfair.org/2026/intro01.html?kind=1",
+      "why": "제3자 평가가 기사로 남는 자리 — 2026년 롯데카드 '모범사례' 발언의 무대.",
+      "stage": "2분기"
+    },
+    {
+      "date": "2027-07-14",
+      "date_label": "7/14(수)",
+      "name": "제16회 정보보호의 날 기념식",
+      "host": "과기정통부·국가정보원·행정안전부(KISA·KISIA 주관)",
+      "venue": "2026년 서울 신라호텔(기념식 미공고)",
+      "scale": "2026년 유공자 35명 포상",
+      "status": "법정 기념일 확정·기념식 미공고",
+      "url": "https://www.kisia.or.kr/ks/kboard_view.php?PN=56&no=168&page=2",
+      "why": "'누가 나왔는가'가 기사가 되는 자리 — 2026년 통신 3사 CISO 첫 동반.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-08-25",
+      "date_label": "8/25(수)~26(목)",
+      "name": "제21회 ISEC 2027",
+      "host": "ISEC 2027 조직위원회(KISA·한국CISO협의회 주관)",
+      "venue": "킨텍스 제1전시장 2홀",
+      "scale": "2026년 8,192명·24트랙 124세션",
+      "status": "확정",
+      "url": "https://www.isecconference.org/2027/kor/intro01.html",
+      "why": "연간 최대 무대 — 키노트·CISO 워크숍·제3차 CPO 워크숍 연계.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-09-28",
+      "date_label": "9/28(화)",
+      "name": "제16회 KCSCON 2027",
+      "host": "데일리시큐(과기정통부·KISA·KISIA 후원)",
+      "venue": "세종대 컨벤션센터",
+      "scale": "2027 약 1,400명",
+      "status": "확정",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=209600",
+      "why": "키노트가 단일 매체 심층 기사로 남는 자리.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-09-30",
+      "date_label": "9/30(목)",
+      "name": "제7회 개인정보 보호의 날 기념식",
+      "host": "개인정보보호위원회",
+      "venue": "2026년 엘타워(기념식 미공고)",
+      "scale": "2026년 350여 명",
+      "status": "법정 기념일 확정·기념식 미공고",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12537",
+      "why": "정부 기념식 — 정책 접점.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-11-17",
+      "date_label": "11/17(수)",
+      "name": "제7회 AIS 2027 (인공지능 보안 컨퍼런스)",
+      "host": "데일리시큐(KISA·KISIA 후원)",
+      "venue": "한국과학기술회관 국제회의실",
+      "scale": "약 700명",
+      "status": "확정",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=209600",
+      "why": "AI·개인정보 세션.",
+      "stage": "4분기"
+    },
+    {
+      "date": "2027-09",
+      "date_label": "9월(도시 확정·날짜 미공고)",
+      "name": "Cyber Summit Korea 2027",
+      "host": "국가정보원·국가보안기술연구소",
+      "venue": "수원컨벤션센터",
+      "scale": "2026년 3,000여 명·31개국",
+      "status": "개최 도시 확정·날짜 미공고",
+      "url": "https://news-s.kr/articles/318360",
+      "why": "국제·정책 청중 패널.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-07",
+      "date_label": "7월 초(정례·미공고)",
+      "name": "CISO KOREA 2027",
+      "host": "한국CISO협의회",
+      "venue": "2026년 용산 피스앤파크 컨벤션",
+      "scale": "2026년 753명",
+      "status": "정례·미공고",
+      "url": "https://www.cisokorea.org/ck/2026/",
+      "why": "현직 CISO 세션 — 2026년 LG유플러스·KT클라우드·카카오엔터 CISO 발표.",
+      "stage": "3분기"
+    },
+    {
+      "date": "2027-12",
+      "date_label": "12월 초(정례·미공고)",
+      "name": "제31회 해킹방지워크샵",
+      "host": "한국침해사고대응팀협의회(CONCERT)",
+      "venue": "2026년 전경련회관",
+      "scale": "2026년 1,200명·10트랙",
+      "status": "정례·미공고",
+      "url": "https://concert.or.kr/suf2026/program/program.php",
+      "why": "실무 세션(실패·교훈 트랙) — 2026년 롯데카드·쿠팡·KT 발표.",
+      "stage": "4분기"
+    }
+  ],
+  "sources": [
+    {
+      "id": "skt-news",
+      "name": "SK텔레콤 뉴스룸",
+      "org": "SK텔레콤",
+      "category": "기업 공식",
+      "url": "https://news.sktelecom.com/",
+      "note": "보도자료·위원회 인터뷰·칼럼·백서.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "skt-whitepaper",
+      "name": "SK텔레콤 정보보호백서 2025 (PDF)",
+      "org": "SK텔레콤",
+      "category": "기업 공식",
+      "url": "https://www.sktelecom.com/img/pds/persist_biz/2026/SKT_%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B0%B1%EC%84%9C_2025.pdf",
+      "note": "창사 첫 정보보호백서 — 추천사 6인.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "kt-blog",
+      "name": "KT 공식 블로그(케이티뷰 포커스)",
+      "org": "KT",
+      "category": "기업 공식",
+      "url": "https://presskt.blogspot.com/",
+      "note": "자문위원장 Q&A 등.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "lgu-news",
+      "name": "LG유플러스 뉴스룸",
+      "org": "LG유플러스",
+      "category": "기업 공식",
+      "url": "https://news.lguplus.com/",
+      "note": "정보보호백서·보안퍼스트·U+SASE.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "coupang-news",
+      "name": "쿠팡 뉴스룸",
+      "org": "쿠팡",
+      "category": "기업 공식",
+      "url": "https://news.coupang.com/",
+      "note": "대표·의장 사과문·보상안(일부 네트워크에서 403).",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "coupang-security",
+      "name": "쿠팡 개인정보·보안 현황",
+      "org": "쿠팡",
+      "category": "기업 공식",
+      "url": "https://privacy.coupang.com/ko/security/status/",
+      "note": "ISMS-P·ISO 27001·27701 인증 현황.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "tving",
+      "name": "티빙 공지(고객센터)",
+      "org": "티빙",
+      "category": "기업 공식",
+      "url": "https://www.tving.com/",
+      "note": "공지사항·사고 관련 공식 안내.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "msit",
+      "name": "과학기술정보통신부",
+      "org": "과학기술정보통신부",
+      "category": "정부",
+      "url": "https://www.msit.go.kr/",
+      "note": "침해사고 조사·합동조사단·직권조사 보도자료.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "pipc",
+      "name": "개인정보보호위원회",
+      "org": "개인정보보호위원회",
+      "category": "정부",
+      "url": "https://pipc.go.kr/",
+      "note": "전체회의 결과·과징금·시정명령.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "kisa",
+      "name": "한국인터넷진흥원",
+      "org": "한국인터넷진흥원",
+      "category": "정부",
+      "url": "https://www.kisa.or.kr/",
+      "note": "침해사고 대응·정보보호 공시.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "korea",
+      "name": "대한민국 정책브리핑",
+      "org": "정부",
+      "category": "정부",
+      "url": "https://www.korea.kr/",
+      "note": "부처 보도자료·브리핑 원문.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "kisia",
+      "name": "한국정보보호산업협회",
+      "org": "KISIA",
+      "category": "기업·협회",
+      "url": "https://www.kisia.or.kr/",
+      "note": "정보보호의 날·산업인의 밤 공지.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "isec",
+      "name": "ISEC 2027 공식",
+      "org": "ISEC 조직위원회",
+      "category": "포럼·컨퍼런스",
+      "url": "https://www.isecconference.org/2027/kor/intro01.html",
+      "note": "2027-08-25~26, 킨텍스.",
+      "status": "HTTPS 인증서 체인 이슈로 curl 실패, web_fetch로 내용 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "pisfair",
+      "name": "PIS FAIR 2026 공식",
+      "org": "PIS FAIR 조직위원회",
+      "category": "포럼·컨퍼런스",
+      "url": "https://www.pisfair.org/2026/intro01.html?kind=1",
+      "note": "2026-06-22~23. 2027년 정례·미공고.",
+      "status": "HTTPS 인증서 체인 이슈로 curl 실패, 2026-12-22 조사에서 원문 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "secon",
+      "name": "SECON 2027 공식",
+      "org": "SECON·eGISEC",
+      "category": "포럼·컨퍼런스",
+      "url": "https://www.seconexpo.com/2027/kor/main.asp",
+      "note": "2027-03-17~19, 킨텍스.",
+      "status": "HTTPS 인증서 체인 이슈로 curl 실패, 2026-12-22 조사에서 원문 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "cisokorea",
+      "name": "CISO KOREA 2026 공식",
+      "org": "한국CISO협의회",
+      "category": "포럼·컨퍼런스",
+      "url": "https://www.cisokorea.org/ck/2026/",
+      "note": "2026년 753명. 2027년 정례·미공고.",
+      "status": "HTTPS 인증서 체인 이슈로 curl 실패, 2026-12-22 조사에서 원문 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "dailysecu",
+      "name": "데일리시큐",
+      "org": "데일리시큐",
+      "category": "보안 전문지",
+      "url": "https://www.dailysecu.com/",
+      "note": "보안 컨퍼런스 일정·발표 보도.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "boannews",
+      "name": "보안뉴스",
+      "org": "보안뉴스",
+      "category": "보안 전문지",
+      "url": "https://www.boannews.com/",
+      "note": "CPO 워크숍·PIS FAIR·CISO 인터뷰.",
+      "status": "HTTP 200 확인",
+      "last_checked": "2026-12-27"
+    }
+  ]
+}

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CPR 아젠다 대시보드</title>
+<meta name="description" content="공개 1차 원문 기반 정책·국회 PR / 보안 쇄신 이행 PR 추적 대시보드 (v1)">
+<!--
+  CPR 아젠다 대시보드 (v1, 2026-12-27)
+  - 정적 HTML 1개 + data/policy.json + data/security.json
+  - 외부 CDN 의존성 없음. 갱신 규칙은 RULES.md, 1차 소스 목록은 data/sources.md 참고.
+  - 공개 저장소이므로 회사 내부 정보·개인 이메일·내부 문서 링크는 포함하지 않는다.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --bg2:#ffffff; --bg3:#eef1f5; --ink:#14181d; --ink2:#4a5563; --ink3:#76808c;
+    --line:#d9dee6; --line2:#e6e9ef; --acc:#1f5fd1; --acc-soft:#e5efff; --warn:#b4590a; --warn-soft:#fff2df;
+    --good:#126b46; --good-soft:#e2f4ec; --bad:#a4271f; --bad-soft:#fbe9e7; --violet:#5a3fa8; --violet-soft:#efeaff;
+    --chip:#e9edf3; --chip-on:#1f5fd1; --chip-on-ink:#ffffff; --shadow:0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.05);
+    --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116; --bg2:#161b22; --bg3:#1d232c; --ink:#e8edf3; --ink2:#aab4c0; --ink3:#7f8a97;
+      --line:#2b333e; --line2:#222932; --acc:#6ea8ff; --acc-soft:#1a2a44; --warn:#f0a24b; --warn-soft:#33260f;
+      --good:#5dd39e; --good-soft:#12301f; --bad:#ff8a80; --bad-soft:#3a1713; --violet:#b7a1ff; --violet-soft:#261c44;
+      --chip:#222a35; --chip-on:#6ea8ff; --chip-on-ink:#0e1116; --shadow:0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere;}
+  a{color:var(--acc); text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit; color:inherit; cursor:pointer}
+  .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 60px}
+  header.top{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .top-inner{max-width:1180px; margin:0 auto; padding:12px 16px 10px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center;}
+  .brand{display:flex; flex-direction:column; gap:2px; min-width:220px; flex:1 1 240px}
+  .brand h1{margin:0; font-size:19px; letter-spacing:-.02em; line-height:1.25}
+  .brand .sub{font-size:12px; color:var(--ink2)}
+  .searchbox{flex:1 1 260px; max-width:420px; display:flex; align-items:center; gap:8px; background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:6px 12px;}
+  .searchbox input{flex:1; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:14px; min-width:0}
+  .searchbox .clear{border:0; background:var(--chip); border-radius:999px; padding:2px 9px; font-size:12px; color:var(--ink2)}
+  .meta-line{font-size:12px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center}
+  .meta-line b{color:var(--ink); font-weight:600}
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:14px}
+  .kpi{background:var(--bg2); border:1px solid var(--line2); border-radius:var(--radius); padding:11px 13px; box-shadow:var(--shadow)}
+  .kpi .lab{font-size:12px; color:var(--ink2)}
+  .kpi .num{font-size:24px; font-weight:750; letter-spacing:-.02em; line-height:1.2; margin-top:2px}
+  .kpi .note{font-size:11.5px; color:var(--ink3)}
+  nav.tabs{display:flex; gap:6px; overflow-x:auto; margin:16px 0 12px; padding-bottom:4px; scrollbar-width:thin}
+  nav.tabs button{white-space:nowrap; border:1px solid var(--line); background:var(--bg2); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600; color:var(--ink2)}
+  nav.tabs button[aria-selected="true"]{background:var(--chip-on); border-color:var(--chip-on); color:var(--chip-on-ink)}
+  .subbar{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px; align-items:center}
+  .subbar .grouplab{font-size:11.5px; color:var(--ink3); margin:6px 4px 0 0; width:100%}
+  .chip{border:1px solid var(--line); background:var(--bg2); border-radius:999px; padding:5px 11px; font-size:13px; color:var(--ink2); display:inline-flex; align-items:center; gap:5px}
+  .chip .cnt{font-size:11px; color:var(--ink3)}
+  .chip[aria-pressed="true"]{background:var(--chip-on); border-color:var(--chip-on); color:var(--chip-on-ink)}
+  .chip[aria-pressed="true"] .cnt{color:inherit; opacity:.8}
+  .card{background:var(--bg2); border:1px solid var(--line2); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .card + .card{margin-top:10px}
+  .grid{display:grid; gap:10px}
+  .grid.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+  .grid.three{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .badge{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:650; padding:2px 8px; border-radius:999px; border:1px solid var(--line); background:var(--bg3); color:var(--ink2); white-space:nowrap}
+  .badge.acc{background:var(--acc-soft); border-color:transparent; color:var(--acc)}
+  .badge.good{background:var(--good-soft); border-color:transparent; color:var(--good)}
+  .badge.warn{background:var(--warn-soft); border-color:transparent; color:var(--warn)}
+  .badge.bad{background:var(--bad-soft); border-color:transparent; color:var(--bad)}
+  .badge.violet{background:var(--violet-soft); border-color:transparent; color:var(--violet)}
+  .muted{color:var(--ink3)}
+  .small{font-size:12px}
+  .sep{height:1px; background:var(--line2); margin:10px 0}
+  h2.sec{font-size:16px; margin:22px 0 8px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  h3{font-size:14.5px; margin:0 0 6px}
+  .hint{font-size:12px; color:var(--ink3); margin:2px 0 10px}
+  .list{list-style:none; margin:0; padding:0}
+  .list li{padding:8px 0; border-top:1px dashed var(--line2)}
+  .list li:first-child{border-top:0; padding-top:2px}
+  .row{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center}
+  .grow{flex:1 1 auto; min-width:0}
+  .tit{font-weight:650; letter-spacing:-.005em}
+  .linkrow{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:6px; font-size:12.5px}
+  .linkrow a::before{content:"↗ "; font-size:11px; opacity:.7}
+  .url{font-family:var(--mono); font-size:11px; color:var(--ink3)}
+  .reason{background:var(--acc-soft); border-left:3px solid var(--acc); border-radius:6px; padding:6px 9px; font-size:12.5px; color:var(--ink); margin-top:5px}
+  .reason b{font-weight:700; color:var(--acc)}
+  .why{background:var(--violet-soft); border-left:3px solid var(--violet); border-radius:6px; padding:6px 9px; font-size:12.5px; margin-top:5px}
+  .why b{color:var(--violet)}
+  .block{background:var(--bg3); border-radius:10px; padding:10px 12px}
+  .block h4{margin:0 0 5px; font-size:12.5px; color:var(--ink2); letter-spacing:.01em}
+  .block.ott{background:var(--violet-soft)}
+  .block.ott h4{color:var(--violet)}
+  .block ul{margin:0; padding-left:18px}
+  .block li{margin:3px 0}
+  .kv{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:var(--ink2); margin-top:6px}
+  .kv span b{color:var(--ink); font-weight:600}
+  .agenda-head{display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px 12px}
+  .agenda-head .nm{font-size:20px; font-weight:750; letter-spacing:-.02em; line-height:1.25}
+  .agenda-head .full{font-size:12.5px; color:var(--ink2); margin-top:2px}
+  .stage-line{margin-top:8px; font-size:13px; color:var(--ink2)}
+  .stage-line b{color:var(--ink)}
+  .stage-detail{font-size:13px; margin-top:4px; color:var(--ink2)}
+  .art{border-top:1px solid var(--line2); padding:10px 0}
+  .art:first-child{border-top:0; padding-top:2px}
+  .art .date{font-family:var(--mono); font-size:12px; color:var(--ink2)}
+  table.tbl{width:100%; border-collapse:collapse; font-size:12.5px}
+  table.tbl th, table.tbl td{border-bottom:1px solid var(--line2); padding:7px 8px; text-align:left; vertical-align:top}
+  table.tbl th{font-size:11.5px; color:var(--ink2); font-weight:650; background:var(--bg3); position:sticky; top:0}
+  .scroll-x{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line2); border-radius:12px; background:var(--bg2)}
+  .scroll-x table.tbl th:first-child, .scroll-x table.tbl td:first-child{position:sticky; left:0; background:var(--bg2); min-width:118px; z-index:1}
+  .scroll-x table.tbl th:first-child{background:var(--bg3); z-index:2}
+  table.matrix{min-width:980px}
+  table.matrix td{min-width:150px; font-size:12px; line-height:1.45}
+  table.matrix td .m-sum{color:var(--ink2)}
+  table.matrix td .m-latest{display:block; margin-top:4px; font-size:11.5px}
+  .co-card{padding:0; overflow:hidden}
+  .co-sum{padding:13px 15px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; cursor:pointer; background:transparent; border:0; width:100%; text-align:left}
+  .co-sum:hover{background:var(--bg3)}
+  .co-sum .nm{font-size:15.5px; font-weight:700}
+  .co-sum .caret{margin-left:auto; color:var(--ink3); font-size:12px}
+  .co-body{padding:0 15px 14px; border-top:1px solid var(--line2)}
+  .stage-strip{display:flex; gap:4px; margin-top:6px; width:100%}
+  .stage-strip span{flex:1; height:6px; border-radius:3px; background:var(--line)}
+  .stage-strip span.on{background:var(--acc)}
+  .tl-item{border-top:1px dashed var(--line2); padding:8px 0}
+  .tl-item:first-child{border-top:0}
+  .tl-item .d{font-family:var(--mono); font-size:11.5px; color:var(--ink2)}
+  .tl-item .t{font-weight:600; font-size:13.5px}
+  .tl-item .x{font-size:12.5px; color:var(--ink2)}
+  .tag{font-size:11px; padding:1px 6px; border-radius:4px; background:var(--chip); color:var(--ink2)}
+  .hl-card .tag{font-weight:700}
+  .hl-card .tag.귀감{background:var(--good-soft); color:var(--good)}
+  .hl-card .tag.이례{background:var(--warn-soft); color:var(--warn)}
+  .hl-card .tag.주의{background:var(--bad-soft); color:var(--bad)}
+  .empty{padding:22px; text-align:center; color:var(--ink3); font-size:13px}
+  .searchnote{font-size:12px; color:var(--ink2); margin:0 0 10px}
+  .btn{display:inline-block; border:1px solid var(--line); background:var(--bg2); border-radius:8px; padding:5px 10px; font-size:12.5px; color:var(--ink)}
+  .btn:hover{text-decoration:none; border-color:var(--acc)}
+  details.more{margin-top:8px}
+  details.more summary{cursor:pointer; font-size:12.5px; color:var(--acc); font-weight:600}
+  .src-cat{font-size:11px; color:var(--ink3); margin-right:4px}
+  footer.foot{margin-top:30px; font-size:11.5px; color:var(--ink3); border-top:1px solid var(--line2); padding-top:12px}
+  @media (max-width:640px){
+    body{font-size:14.5px}
+    .wrap{padding:12px 12px 50px}
+    .kpi .num{font-size:21px}
+    .brand h1{font-size:17px}
+    .agenda-head .nm{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>CPR 아젠다 대시보드</h1>
+      <div class="sub">공개 1차 원문 기반 · 정책·국회 PR / 보안 쇄신 이행 PR</div>
+    </div>
+    <div class="searchbox" role="search">
+      <span aria-hidden="true">🔎</span>
+      <input id="q" type="search" placeholder="통합 검색 (아젠다·기업·기사·하이라이트)" aria-label="통합 검색" autocomplete="off">
+      <button class="clear" id="qClear" type="button" hidden>지우기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="meta-line" id="meta"></div>
+  <section class="kpis" id="kpis" aria-label="요약 지표"></section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="대시보드 탭"></nav>
+  <div id="view" aria-live="polite"></div>
+  <footer class="foot">
+    <div>CPR 아젠다 대시보드 v1 · 공개 저장소(github.com/dlsxjzm-ship-it/cpr-agenda-dashboard) · 갱신 규칙 <a href="./RULES.md">RULES.md</a> · 1차 소스 <a href="./data/sources.md">data/sources.md</a> · 데이터 <a href="./data/policy.json">policy.json</a> · <a href="./data/security.json">security.json</a></div>
+    <div style="margin-top:4px">수록 내용은 국회·정부·기업 공식 채널과 주요 언론 보도의 공개 사실이며, ‘해석’으로 표시한 문구는 작성자 판단입니다. 회사 내부 정보·개인 정보·내부 문서 링크는 포함하지 않습니다.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- state ----------
+  var state = {
+    policy: null, security: null,
+    tab: "feed",
+    agendaId: "all",
+    statusFilter: "all",
+    expanded: {},
+    hlTag: "all",
+    hlCompany: "all",
+    feedType: "all",   // all | policy | security
+    feedEntity: "all", // all | agenda:<id> | company:<id>
+    q: ""
+  };
+
+  // ---------- tiny DOM helpers (textContent only; no innerHTML with data) ----------
+  function h(tag, props){
+    var e = document.createElement(tag);
+    if(props){
+      Object.keys(props).forEach(function(k){
+        var v = props[k];
+        if(v === null || v === undefined || v === false) return;
+        if(k === "class"){ e.className = v; }
+        else if(k === "text"){ e.textContent = String(v); }
+        else if(k === "onclick"){ e.addEventListener("click", v); }
+        else if(v === true){ e.setAttribute(k, ""); }
+        else { e.setAttribute(k, String(v)); }
+      });
+    }
+    for(var i = 2; i < arguments.length; i++){
+      var kid = arguments[i];
+      if(kid === null || kid === undefined || kid === false) continue;
+      if(Array.isArray(kid)){
+        kid.forEach(function(x){ if(x !== null && x !== undefined && x !== false) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+      } else if(typeof kid === "string" || typeof kid === "number"){
+        e.appendChild(document.createTextNode(String(kid)));
+      } else {
+        e.appendChild(kid);
+      }
+    }
+    return e;
+  }
+  function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
+  function safeUrl(u){ return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : ""; }
+  function alink(label, url){
+    var u = safeUrl(url);
+    if(!u) return h("span", {class:"muted"}, label || "");
+    return h("a", {href:u, target:"_blank", rel:"noopener noreferrer"}, label || u);
+  }
+  function links(linksArr){
+    if(!linksArr || !linksArr.length) return null;
+    var wrap = h("div", {class:"linkrow"});
+    linksArr.forEach(function(l){
+      if(!l) return;
+      var u = safeUrl(l.url || l.href);
+      if(u) wrap.appendChild(alink(l.label || l.url_label || u, u));
+      else if(l.label) wrap.appendChild(h("span", {class:"muted small"}, l.label));
+    });
+    return wrap.childNodes.length ? wrap : null;
+  }
+  function badge(text, cls, title){
+    return h("span", {class:"badge" + (cls ? " " + cls : ""), title:title || null}, text);
+  }
+  function chip(label, active, count, onClick){
+    return h("button", {class:"chip", type:"button", "aria-pressed": active ? "true" : "false", onclick:onClick},
+      label, (count !== null && count !== undefined) ? h("span", {class:"cnt"}, String(count)) : null);
+  }
+  function norm(s){ return (s === null || s === undefined) ? "" : String(s).toLowerCase(); }
+  function hit(){
+    var q = state.q;
+    if(!q) return true;
+    for(var i = 0; i < arguments.length; i++){
+      if(norm(arguments[i]).indexOf(q) !== -1) return true;
+    }
+    return false;
+  }
+  function objText(){
+    var out = [];
+    for(var i = 0; i < arguments.length; i++){
+      var v = arguments[i];
+      if(v === null || v === undefined) continue;
+      if(Array.isArray(v)){ out.push(v.join(" ")); }
+      else if(typeof v === "object"){ out.push(Object.keys(v).map(function(k){ return norm(v[k]); }).join(" ")); }
+      else { out.push(norm(v)); }
+    }
+    return out.join(" ");
+  }
+  function hitAny(texts){ if(!state.q) return true; return texts.join(" ").toLowerCase().indexOf(state.q) !== -1; }
+  function fmtTs(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    try{
+      var p = new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false}).formatToParts(d);
+      var m = {}; p.forEach(function(x){ m[x.type] = x.value; });
+      return m.year + "-" + m.month + "-" + m.day + " " + m.hour + ":" + m.minute + " KST";
+    }catch(e){ return iso; }
+  }
+  function daysAgo(dateStr){
+    if(!dateStr || !state.policy) return 99999;
+    var a = new Date(dateStr + "T00:00:00+09:00").getTime();
+    var b = new Date(state.policy.meta.as_of + "T00:00:00+09:00").getTime();
+    if(isNaN(a) || isNaN(b)) return 99999;
+    return Math.round((b - a) / 86400000);
+  }
+
+  // ---------- lookups ----------
+  function agendaById(id){
+    var found = null;
+    (state.policy.agendas || []).forEach(function(a){ if(a.id === id) found = a; });
+    return found;
+  }
+  function companyById(id){
+    var found = null;
+    (state.security.companies || []).forEach(function(c){ if(c.id === id) found = c; });
+    return found;
+  }
+  function statusClass(status){
+    if(status === "합조단 출범" || status === "조사 중") return "warn";
+    if(status === "발표 완료") return "acc";
+    if(status === "과징금·이행 중") return "good";
+    if(status === "인접 대형 건") return "violet";
+    return "";
+  }
+  function hlTagClass(tag){ return tag === "귀감" ? "good" : (tag === "이례" ? "warn" : "bad"); }
+  function highlightsFor(companyId){
+    return (state.security.notable_pr_highlights || []).filter(function(x){ return x.company_id === companyId; });
+  }
+
+  // ---------- header / KPI ----------
+  function renderMeta(){
+    var el = document.getElementById("meta");
+    clear(el);
+    if(!state.policy || !state.security) return;
+    var pm = state.policy.meta, sm = state.security.meta;
+    el.appendChild(h("span", null, "기준일 ", h("b", null, pm.as_of)));
+    el.appendChild(h("span", null, "최종 업데이트 ", h("b", null, fmtTs(pm.last_updated))));
+    el.appendChild(h("span", null, "수록 보도 기준 ", h("b", null, (pm.data_through || "") + "까지")));
+    el.appendChild(h("span", null, "갱신 주기 ", h("b", null, "매일 09:00 KST")));
+    el.appendChild(h("span", null, alink("RULES.md", "./RULES.md")));
+    el.appendChild(h("span", null, alink("1차 소스", "./data/sources.md")));
+    el.appendChild(h("span", null, alink("저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard")));
+  }
+  function renderKpis(){
+    var el = document.getElementById("kpis");
+    clear(el);
+    if(!state.policy || !state.security) return;
+    var pAg = state.policy.agendas || [];
+    var core = pAg.filter(function(a){ return a.group === "core"; }).length;
+    var companies = state.security.companies || [];
+    var hl = state.security.notable_pr_highlights || [];
+    var updates = collectUpdates();
+    var recent = updates.filter(function(u){ return daysAgo(u.date) <= 14; }).length;
+    var kpis = [
+      {lab:"추적 정책 안건", num: pAg.length, note:"핵심 " + core + " + 추가 " + (pAg.length - core)},
+      {lab:"보안 추적 기업", num: companies.length, note:"합조단·대형 건 " + companies.filter(function(c){ return !c.in_matrix; }).length + "개 슬롯 포함"},
+      {lab:"★ 이례적 PR 포착", num: hl.length, note:"귀감 " + hl.filter(function(x){ return x.tag === "귀감"; }).length + " · 이례 " + hl.filter(function(x){ return x.tag === "이례"; }).length + " · 주의 " + hl.filter(function(x){ return x.tag === "주의"; }).length},
+      {lab:"최근 변동 (14일)", num: recent, note:"전체 피드 " + updates.length + "건"}
+    ];
+    kpis.forEach(function(k){
+      el.appendChild(h("div", {class:"kpi"}, h("div", {class:"lab"}, k.lab), h("div", {class:"num"}, String(k.num)), h("div", {class:"note"}, k.note)));
+    });
+  }
+
+  // ---------- updates feed (merged) ----------
+  function collectUpdates(){
+    var out = [];
+    if(state.policy){
+      (state.policy.updates || []).forEach(function(u, idx){
+        out.push({key:"p-" + idx, date:u.date, tab:u.tab, title:u.title, summary:u.summary, agenda_ids:u.agenda_ids || [], company_ids:u.company_ids || [], links:u.links || [], tags:u.tags || []});
+      });
+    }
+    if(state.security){
+      (state.security.companies || []).forEach(function(c){
+        (c.timeline || []).forEach(function(t, i){
+          // 최근 60일 이내 항목만 자동 피드에 반영(누적 이력은 기업 카드에서 확인)
+          if(daysAgo(t.date) <= 60){
+            out.push({key:"s-" + c.id + "-" + i, date:t.date, tab:"security", title:"[" + c.name + "] " + t.title, summary:t.detail,
+              agenda_ids:[], company_ids:[c.id], links:(t.url ? [{label:t.url_label || t.url, url:t.url}] : []), tags:[t.type, t.stage]});
+          }
+        });
+      });
+    }
+    out.sort(function(a, b){ return (a.date < b.date) ? 1 : (a.date > b.date ? -1 : 0); });
+    return out;
+  }
+
+  // ---------- tabs ----------
+  var TABS = [
+    {id:"feed", label:"오늘의 변동"},
+    {id:"policy", label:"정책 PR"},
+    {id:"security", label:"보안 쇄신 이행 PR"},
+    {id:"sources", label:"소스 · 운영 규칙"}
+  ];
+  function renderTabs(){
+    var el = document.getElementById("tabs");
+    clear(el);
+    TABS.forEach(function(t){
+      el.appendChild(h("button", {type:"button", role:"tab", "aria-selected": state.tab === t.id ? "true" : "false", id:"tab-" + t.id,
+        onclick:function(){ state.tab = t.id; renderTabs(); renderView(); }}, t.label));
+    });
+  }
+
+  // ---------- view dispatch ----------
+  function renderView(){
+    var el = document.getElementById("view");
+    clear(el);
+    if(!state.policy || !state.security){
+      el.appendChild(h("div", {class:"empty"}, "데이터를 불러오지 못했습니다."));
+      return;
+    }
+    if(state.q){
+      el.appendChild(h("div", {class:"searchnote"}, "검색어 ‘" + state.q + "’ 적용 중 — 모든 탭에서 일치하는 항목만 표시합니다."));
+    }
+    if(state.tab === "feed") renderFeed(el);
+    else if(state.tab === "policy") renderPolicy(el);
+    else if(state.tab === "security") renderSecurity(el);
+    else renderSources(el);
+  }
+
+  // ---------- feed ----------
+  function renderFeed(root){
+    var updates = collectUpdates();
+    var bar = h("div", {class:"subbar"});
+    bar.appendChild(chip("전체", state.feedType === "all" && state.feedEntity === "all", null, function(){ state.feedType = "all"; state.feedEntity = "all"; renderView(); }));
+    bar.appendChild(chip("정책 PR", state.feedType === "policy" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "policy"; }).length, function(){ state.feedType = "policy"; state.feedEntity = "all"; renderView(); }));
+    bar.appendChild(chip("보안 쇄신 PR", state.feedType === "security" && state.feedEntity === "all", updates.filter(function(u){ return u.tab === "security"; }).length, function(){ state.feedType = "security"; state.feedEntity = "all"; renderView(); }));
+    bar.appendChild(h("span", {class:"grouplab"}, "아젠다·기업으로 좁히기"));
+    (state.policy.agendas || []).forEach(function(a){
+      var on = state.feedEntity === "agenda:" + a.id;
+      bar.appendChild(chip(a.name, on, updates.filter(function(u){ return u.agenda_ids.indexOf(a.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "agenda:" + a.id; state.feedType = "all"; renderView(); }));
+    });
+    (state.security.companies || []).forEach(function(c){
+      var on = state.feedEntity === "company:" + c.id;
+      bar.appendChild(chip(c.name, on, updates.filter(function(u){ return u.company_ids.indexOf(c.id) !== -1; }).length, function(){ state.feedEntity = on ? "all" : "company:" + c.id; state.feedType = "all"; renderView(); }));
+    });
+    root.appendChild(bar);
+
+    var list = updates.filter(function(u){
+      if(state.feedType !== "all" && u.tab !== state.feedType) return false;
+      if(state.feedEntity.indexOf("agenda:") === 0 && u.agenda_ids.indexOf(state.feedEntity.split(":")[1]) === -1) return false;
+      if(state.feedEntity.indexOf("company:") === 0 && u.company_ids.indexOf(state.feedEntity.split(":")[1]) === -1) return false;
+      return hitAny([u.title, u.summary, (u.tags || []).join(" "), (u.agenda_ids || []).map(function(id){ var a = agendaById(id); return a ? a.name : id; }).join(" "), (u.company_ids || []).map(function(id){ var c = companyById(id); return c ? c.name : id; }).join(" ")]);
+    });
+    if(!list.length){ root.appendChild(h("div", {class:"card empty"}, "조건에 맞는 변동이 없습니다.")); return; }
+    var wrap = h("div", {class:"grid"});
+    list.forEach(function(u){
+      var card = h("article", {class:"card"});
+      var row = h("div", {class:"row"});
+      row.appendChild(h("span", {class:"date", style:"font-family:var(--mono); font-size:12px; color:var(--ink2)"}, u.date));
+      row.appendChild(badge(u.tab === "policy" ? "정책 PR" : "보안 쇄신 PR", u.tab === "policy" ? "acc" : "violet"));
+      (u.agenda_ids || []).forEach(function(id){ var a = agendaById(id); if(a) row.appendChild(h("span", {class:"tag"}, a.name)); });
+      (u.company_ids || []).forEach(function(id){ var c = companyById(id); if(c) row.appendChild(h("span", {class:"tag"}, c.name)); });
+      row.appendChild(h("span", {class:"caret"}));
+      card.appendChild(row);
+      card.appendChild(h("div", {class:"tit", style:"margin-top:5px"}, u.title));
+      if(u.summary) card.appendChild(h("div", {class:"small", style:"color:var(--ink2); margin-top:3px"}, u.summary));
+      if(u.tags && u.tags.length){
+        var tr = h("div", {class:"linkrow", style:"margin-top:5px"});
+        u.tags.forEach(function(t){ tr.appendChild(h("span", {class:"tag"}, t)); });
+        card.appendChild(tr);
+      }
+      var lk = links(u.links);
+      if(lk) card.appendChild(lk);
+      wrap.appendChild(card);
+    });
+    root.appendChild(wrap);
+  }
+
+  // ---------- policy ----------
+  function renderPolicy(root){
+    var agendas = state.policy.agendas || [];
+    var groups = state.policy.agenda_groups || [];
+    var bar = h("div", {class:"subbar"});
+    bar.appendChild(chip("전체", state.agendaId === "all", agendas.length, function(){ state.agendaId = "all"; renderView(); }));
+    groups.forEach(function(g){
+      bar.appendChild(h("span", {class:"grouplab"}, g.label));
+      agendas.filter(function(a){ return a.group === g.id; }).forEach(function(a){
+        bar.appendChild(chip(a.name, state.agendaId === a.id, (a.articles || []).length, function(){ state.agendaId = (state.agendaId === a.id) ? "all" : a.id; renderView(); }));
+      });
+    });
+    root.appendChild(bar);
+
+    if(state.agendaId === "all"){
+      var cards = h("div", {class:"grid two"});
+      agendas.forEach(function(a){
+        var arts = (a.articles || []).filter(function(x){ return hitAny([x.title, x.source, x.signal_reason, (x.signal_tags || []).join(" ")]); });
+        if(!hitAny([a.name, a.full_name, a.status_badge, a.stage, a.stage_detail, a.maker_logic, a.ott_view, (a.what_changes || []).join(" "), (a.next_checkpoints || []).map(function(x){ return x.what; }).join(" ")] ) && !arts.length) return;
+        var c = h("article", {class:"card"});
+        var head = h("div", {class:"agenda-head"});
+        head.appendChild(h("div", {class:"grow"}, h("div", {class:"nm", style:"font-size:17px"}, a.name), h("div", {class:"full"}, a.full_name || "")));
+        head.appendChild(badge(a.status_badge, a.group === "core" ? "acc" : "", a.stage));
+        c.appendChild(head);
+        c.appendChild(h("div", {class:"stage-line"}, "단계: ", h("b", null, a.stage || "")));
+        if(a.latest_change) c.appendChild(h("div", {class:"stage-detail"}, "최근 변동(" + a.latest_change.date + "): " + a.latest_change.text));
+        var row = h("div", {class:"row", style:"margin-top:8px"});
+        row.appendChild(h("span", {class:"small muted"}, "누적 기사 " + (a.articles || []).length + "건"));
+        row.appendChild(h("button", {class:"btn", type:"button", onclick:function(){ state.agendaId = a.id; renderView(); window.scrollTo({top:0, behavior:"smooth"}); }}, "스테이지·히스토리 보기 →"));
+        c.appendChild(row);
+        cards.appendChild(c);
+      });
+      if(cards.childNodes.length) root.appendChild(cards);
+      else root.appendChild(h("div", {class:"card empty"}, "검색어와 일치하는 아젠다가 없습니다."));
+      renderPolicySources(root);
+      return;
+    }
+
+    var a = agendaById(state.agendaId);
+    if(!a){ root.appendChild(h("div", {class:"card empty"}, "아젠다를 찾을 수 없습니다.")); return; }
+    renderAgendaDetail(root, a);
+    renderPolicySources(root);
+  }
+
+  function renderAgendaDetail(root, a){
+    var card = h("article", {class:"card"});
+    var head = h("div", {class:"agenda-head"});
+    head.appendChild(h("div", {class:"grow"}, h("div", {class:"nm"}, a.name), h("div", {class:"full"}, a.full_name || "")));
+    head.appendChild(badge(a.status_badge, "acc", a.stage));
+    card.appendChild(head);
+    card.appendChild(h("div", {class:"stage-line"}, "현재 스테이지: ", h("b", null, a.stage || "")));
+    if(a.stage_detail) card.appendChild(h("div", {class:"stage-detail"}, a.stage_detail));
+    if(a.latest_change){
+      card.appendChild(h("div", {class:"reason", style:"margin-top:8px"}, h("b", null, "최근 변동 " + a.latest_change.date + " · "), a.latest_change.text));
+    }
+    var kv = h("div", {class:"kv"});
+    kv.appendChild(h("span", null, h("b", null, "핵심 4대 아젠다 여부: "), a.group === "core" ? "예" : "추가 추적"));
+    kv.appendChild(h("span", null, h("b", null, "누적 핵심 기사: "), (a.articles || []).length + "건"));
+    card.appendChild(kv);
+
+    var grid = h("div", {class:"grid", style:"margin-top:12px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"});
+    var b1 = h("div", {class:"block"}, h("h4", null, "통과 시 바뀌는 점"));
+    var ul1 = h("ul");
+    (a.what_changes || []).forEach(function(x){ ul1.appendChild(h("li", null, x)); });
+    b1.appendChild(ul1);
+    grid.appendChild(b1);
+    var b2 = h("div", {class:"block"}, h("h4", null, "발의자 · 부처 논리"));
+    b2.appendChild(h("div", {class:"small"}, a.maker_logic || ""));
+    grid.appendChild(b2);
+    var b3 = h("div", {class:"block ott"}, h("h4", null, "SO/PP가 아닌 국내 OTT 관점 해석"), h("div", {class:"small"}, a.ott_view || ""));
+    grid.appendChild(b3);
+    card.appendChild(grid);
+
+    if(a.next_checkpoints && a.next_checkpoints.length){
+      var nc = h("div", {class:"block", style:"margin-top:10px"}, h("h4", null, "다음 체크포인트"));
+      var ul = h("ul");
+      a.next_checkpoints.forEach(function(x){ ul.appendChild(h("li", null, h("b", null, (x.when || "") + " — "), x.what)); });
+      nc.appendChild(ul);
+      card.appendChild(nc);
+    }
+    if(a.key_links && a.key_links.length){
+      card.appendChild(h("div", {style:"margin-top:8px"}, h("div", {class:"small muted"}, "핵심 링크"), links(a.key_links)));
+    }
+    root.appendChild(card);
+
+    // cumulative article history
+    var hist = h("section", {class:"card"});
+    hist.appendChild(h("h2", {class:"sec", style:"margin-top:0"}, "누적 핵심 기사 히스토리", badge("최신순", "", "가장 최근 기사부터 표시")));
+    hist.appendChild(h("div", {class:"hint"}, "고신호 기사만 누적 보관합니다. 각 기사에 ‘왜 중요한지(signal_reason)’와 태그를 남겨 두었으니, 필터링 기준을 다듬을 때 이 태그를 기준으로 조정하면 됩니다."));
+    var arts = (a.articles || []).filter(function(x){ return hitAny([x.title, x.source, x.type, x.signal_reason, (x.signal_tags || []).join(" ")]); });
+    if(!arts.length){ hist.appendChild(h("div", {class:"empty"}, "일치하는 기사가 없습니다.")); }
+    arts.forEach(function(x){
+      var art = h("div", {class:"art"});
+      var row = h("div", {class:"row"});
+      row.appendChild(h("span", {class:"date"}, x.date));
+      row.appendChild(badge(x.type || "보도", x.type === "공식" ? "acc" : ""));
+      row.appendChild(h("span", {class:"small muted"}, x.source || ""));
+      (x.signal_tags || []).forEach(function(t){ row.appendChild(h("span", {class:"tag"}, t)); });
+      art.appendChild(row);
+      art.appendChild(h("div", {class:"tit", style:"margin-top:4px"}, alink(x.title, x.url)));
+      if(x.signal_reason) art.appendChild(h("div", {class:"reason"}, h("b", null, "왜 중요 · "), x.signal_reason));
+      hist.appendChild(art);
+    });
+    root.appendChild(hist);
+  }
+
+  function renderPolicySources(root){
+    var src = (state.policy.sources || []).filter(function(s){ return hitAny([s.name, s.org, s.category, s.role, s.note, s.url]); });
+    var disc = (state.policy.discovered_sources || []).filter(function(s){ return hitAny([s.name, s.category, s.why, s.how_to_use, s.url]); });
+    if(state.q && !src.length && !disc.length) return;
+
+    var sec = h("h2", {class:"sec"}, "1차 추적 소스 현황판", badge("검증 " + ((state.policy.meta.as_of) || "") + " 기준"));
+    root.appendChild(sec);
+    root.appendChild(h("div", {class:"hint"}, "국회·정부·연구기관·기업 공식 채널만 1차 소스로 등재합니다. 상태가 바뀐 항목은 RULES.md의 점검 절차에 따라 갱신합니다."));
+    var box = h("div", {class:"scroll-x"});
+    var tbl = h("table", {class:"tbl"});
+    tbl.appendChild(h("thead", null, h("tr", null, h("th", null, "소스"), h("th", null, "분류"), h("th", null, "역할"), h("th", null, "확인 내용"), h("th", null, "상태"))));
+    var tb = h("tbody");
+    src.forEach(function(s){
+      tb.appendChild(h("tr", null,
+        h("td", null, alink(s.name, s.url), h("div", {class:"url"}, s.org || "")),
+        h("td", null, s.category || ""),
+        h("td", null, s.role || ""),
+        h("td", null, s.note || ""),
+        h("td", null, badge(s.status || "", /200/.test(s.status || "") ? "good" : "warn"), h("div", {class:"small muted"}, "점검 " + (s.last_checked || "")))
+      ));
+    });
+    tbl.appendChild(tb); box.appendChild(tbl); root.appendChild(box);
+
+    if(disc.length){
+      root.appendChild(h("h2", {class:"sec"}, "새로 발굴된 추천 소스"));
+      root.appendChild(h("div", {class:"hint"}, "이번 구축에서 실제로 열어 확인한 실무 소스입니다. 다음 갱신 때 이 목록을 우선 조회합니다."));
+      var g = h("div", {class:"grid two"});
+      disc.forEach(function(d){
+        g.appendChild(h("article", {class:"card"},
+          h("div", {class:"row"}, badge(d.category || "소스", "acc"), h("a", {href:safeUrl(d.url), target:"_blank", rel:"noopener noreferrer", class:"tit"}, d.name)),
+          h("div", {class:"small", style:"margin-top:5px"}, d.why || ""),
+          d.how_to_use ? h("div", {class:"small muted", style:"margin-top:4px"}, "활용: " + d.how_to_use) : null,
+          h("div", {class:"linkrow"}, alink(d.url, d.url), badge(d.status || "", /200/.test(d.status || "") ? "good" : "warn"))
+        ));
+      });
+      root.appendChild(g);
+    }
+  }
+
+  // ---------- security ----------
+  function renderSecurity(root){
+    var sec = state.security;
+    var companies = sec.companies || [];
+    var statuses = (sec.meta.joint_team_status_vocab || []).map(function(x){ return x.value; });
+    var bar = h("div", {class:"subbar"});
+    bar.appendChild(chip("전체", state.statusFilter === "all", companies.length, function(){ state.statusFilter = "all"; renderView(); }));
+    statuses.forEach(function(st){
+      var n = companies.filter(function(c){ return c.joint_team_status === st; }).length;
+      bar.appendChild(chip(st, state.statusFilter === st, n, function(){ state.statusFilter = (state.statusFilter === st) ? "all" : st; renderView(); }));
+    });
+    root.appendChild(bar);
+    root.appendChild(h("div", {class:"hint"}, "1차 초점: 민관합동조사단(합조단)이 꾸려진 기업 — 선행 4사 + 2026 신규 합조단(LG CNS·LG에너지솔루션·LG전자, 더존비즈온) + 인접 대형 건(GS건설, NHN클라우드·페이코). 기업 카드를 누르면 최신 이슈와 5단계 누적 이력이 열립니다."));
+
+    // 5-stage matrix
+    var matrixCos = companies.filter(function(c){ return c.in_matrix; });
+    var secM = h("h2", {class:"sec"}, "5단계 매트릭스", badge("통신 3사 공통 틀", "acc"));
+    root.appendChild(secM);
+    var mbox = h("div", {class:"scroll-x"});
+    var mt = h("table", {class:"tbl matrix"});
+    var thead = h("tr", null, h("th", null, "단계"));
+    matrixCos.forEach(function(c){ thead.appendChild(h("th", null, c.name, h("div", {class:"small muted"}, c.joint_team_status))); });
+    mt.appendChild(h("thead", null, thead));
+    var mtb = h("tbody");
+    (sec.five_stages || []).forEach(function(st){
+      var tr = h("tr", null, h("td", null, h("b", null, st.label), h("div", {class:"small muted"}, st.summary || "")));
+      matrixCos.forEach(function(c){
+        var sd = (c.stages || {})[st.id];
+        var td = h("td");
+        if(!sd){ td.appendChild(h("span", {class:"muted"}, "기록 없음")); }
+        else {
+          if(sd.summary) td.appendChild(h("div", {class:"m-sum"}, sd.summary));
+          var items = (sd.items || []).map(function(i){ return c.timeline[i]; }).filter(Boolean);
+          if(items.length){
+            var latest = items[items.length - 1];
+            td.appendChild(h("a", {class:"m-latest", href:safeUrl(latest.url) || "#", target: safeUrl(latest.url) ? "_blank" : null, rel:"noopener noreferrer", onclick:function(ev){ if(!safeUrl(latest.url)) ev.preventDefault(); }}, latest.date + " · " + latest.title));
+          }
+        }
+        tr.appendChild(td);
+      });
+      mtb.appendChild(tr);
+    });
+    mt.appendChild(mtb); mbox.appendChild(mt); root.appendChild(mbox);
+
+    // tracking slots table
+    var slots = companies.filter(function(c){ return !c.in_matrix; });
+    if(slots.length){
+      root.appendChild(h("h2", {class:"sec"}, "2026 신규 합조단 · 인접 대형 건 추적 슬롯", badge("확장 가능", "violet")));
+      root.appendChild(h("div", {class:"hint"}, "새 합조단·대형 건은 security.json의 companies 배열에 같은 구조로 한 항목만 추가하면 자동으로 이 표와 아래 카드에 반영됩니다. joint_team_status 값은 합조단 출범 / 조사 중 / 발표 완료 / 과징금·이행 중 / 인접 대형 건 중에서 고릅니다."));
+      var sbox = h("div", {class:"scroll-x"});
+      var stbl = h("table", {class:"tbl"});
+      stbl.appendChild(h("thead", null, h("tr", null, h("th", null, "기업"), h("th", null, "상태"), h("th", null, "공개 확인 내용"), h("th", null, "최근 항목"))));
+      var stb = h("tbody");
+      slots.forEach(function(c){
+        var ri = (c.recent_issues || [])[0];
+        stb.appendChild(h("tr", null,
+          h("td", null, h("b", null, c.name), h("div", {class:"small muted"}, c.role || "")),
+          h("td", null, badge(c.joint_team_status, statusClass(c.joint_team_status))),
+          h("td", null, c.status_detail || ""),
+          h("td", null, ri ? (h("div", null, ri.date + " · " + ri.title), ri.url ? alink(ri.url_label || "원문", ri.url) : null) : h("span", {class:"muted"}, "—"))
+        ));
+      });
+      stbl.appendChild(stb); sbox.appendChild(stbl); root.appendChild(sbox);
+    }
+
+    // company cards
+    root.appendChild(h("h2", {class:"sec"}, "기업별 누적 이력", badge("카드를 눌러 펼치기")));
+    var filtered = companies.filter(function(c){
+      if(state.statusFilter !== "all" && c.joint_team_status !== state.statusFilter) return false;
+      var texts = [c.name, c.role, c.joint_team_status, c.status_detail, c.joint_team_note,
+        (c.incident || {}).summary, (c.incident || {}).anchor_label, (c.incident || {}).anchor_date,
+        (c.recent_issues || []).map(function(x){ return x.title + " " + x.detail; }).join(" "),
+        (c.timeline || []).map(function(x){ return x.date + " " + x.title + " " + x.detail; }).join(" "),
+        Object.keys(c.stages || {}).map(function(k){ return (c.stages[k].summary || ""); }).join(" ")];
+      return hitAny(texts);
+    });
+    if(!filtered.length){ root.appendChild(h("div", {class:"card empty"}, "조건에 맞는 기업이 없습니다.")); return; }
+    var cg = h("div", {class:"grid"});
+    filtered.forEach(function(c){ cg.appendChild(renderCompanyCard(c)); });
+    root.appendChild(cg);
+
+    // highlights
+    renderHighlights(root);
+
+    // forums
+    renderForums(root);
+  }
+
+  function renderCompanyCard(c){
+    var open = !!state.expanded[c.id];
+    var card = h("article", {class:"card co-card"});
+    var strip = null;
+    if(c.in_matrix){
+      strip = h("div", {class:"stage-strip"});
+      (state.security.five_stages || []).forEach(function(st){
+        var sd = (c.stages || {})[st.id];
+        var has = !!(sd && sd.summary);
+        strip.appendChild(h("span", {class: has ? "on" : "", title: st.label + (has ? " — 기록 있음" : " — 기록 없음")}));
+      });
+    }
+    var hl = highlightsFor(c.id);
+    var latest = (c.recent_issues || [])[0];
+    var sum = h("button", {class:"co-sum", type:"button", "aria-expanded": open ? "true" : "false", onclick:function(){ state.expanded[c.id] = !state.expanded[c.id]; renderView(); }},
+      h("span", {class:"nm"}, c.name),
+      badge(c.role || "", "acc"),
+      badge(c.joint_team_status, statusClass(c.joint_team_status)),
+      hl.length ? badge("★ " + hl.length, "") : null,
+      h("span", {class:"caret"}, open ? "접기 ▲" : "펼치기 ▼"),
+      h("span", {class:"small muted", style:"width:100%"}, (c.incident ? (c.incident.anchor_label + ": " + c.incident.anchor_date) : "") + (latest ? (" · 최신: " + latest.date + " " + latest.title) : "")),
+      strip
+    );
+    card.appendChild(sum);
+    if(!open) return card;
+
+    var body = h("div", {class:"co-body"});
+    if(c.status_detail) body.appendChild(h("div", {class:"stage-detail", style:"margin-top:10px"}, c.status_detail));
+    if(c.joint_team_note) body.appendChild(h("div", {class:"small muted"}, "합조단·진행 메모: " + c.joint_team_note));
+    if(c.incident){
+      var ib = h("div", {class:"block", style:"margin-top:8px"}, h("h4", null, "사고 개요"), h("div", {class:"small"}, c.incident.summary || ""));
+      var il = links(c.incident.links);
+      if(il) ib.appendChild(il);
+      body.appendChild(ib);
+    }
+
+    // latest issues
+    body.appendChild(h("h3", {style:"margin-top:12px"}, "새로 나온 최신 이슈"));
+    var ri = (c.recent_issues || []).filter(function(x){ return hitAny([x.title, x.detail, x.type]); });
+    if(!ri.length) body.appendChild(h("div", {class:"small muted"}, "최근 이슈 없음"));
+    var ril = h("ul", {class:"list"});
+    ri.forEach(function(x){
+      var li = h("li", null);
+      var row = h("div", {class:"row"});
+      row.appendChild(h("span", {class:"date", style:"font-family:var(--mono); font-size:11.5px; color:var(--ink2)"}, x.date));
+      row.appendChild(badge(x.type || "", x.type === "정부·규제" ? "warn" : (x.type === "인터뷰·기고" || x.type === "무대 발표" ? "violet" : "acc")));
+      row.appendChild(h("span", {class:"tit small"}, x.title));
+      li.appendChild(row);
+      if(x.detail) li.appendChild(h("div", {class:"small", style:"color:var(--ink2)"}, x.detail));
+      if(x.url) li.appendChild(h("div", {class:"linkrow"}, alink(x.url_label || "원문", x.url)));
+      ril.appendChild(li);
+    });
+    body.appendChild(ril);
+
+    // stage-by-stage cumulative history
+    if(c.in_matrix){
+      body.appendChild(h("h3", {style:"margin-top:14px"}, "5단계 누적 이력"));
+      if(c.stage_note) body.appendChild(h("div", {class:"small muted"}, c.stage_note));
+      (state.security.five_stages || []).forEach(function(st){
+        var sd = (c.stages || {})[st.id];
+        if(!sd) return;
+        var items = (sd.items || []).map(function(i){ return c.timeline[i]; }).filter(Boolean);
+        var blk = h("div", {class:"block", style:"margin-top:8px"});
+        blk.appendChild(h("h4", null, st.label + " · " + st.summary));
+        if(sd.summary) blk.appendChild(h("div", {class:"small", style:"margin-bottom:6px"}, sd.summary));
+        if(!items.length){ blk.appendChild(h("div", {class:"small muted"}, "기록 없음")); }
+        items.forEach(function(t){ blk.appendChild(timelineItem(t)); });
+        body.appendChild(blk);
+      });
+    }
+
+    // full timeline
+    var tl = (c.timeline || []).filter(function(t){ return hitAny([t.date, t.title, t.detail, t.actor, t.type, t.stage, t.url_label]); });
+    body.appendChild(h("h3", {style:"margin-top:14px"}, "전체 이력 타임라인 (최신순)", h("span", {class:"small muted"}, " · " + tl.length + "건")));
+    if(!tl.length) body.appendChild(h("div", {class:"small muted"}, "일치하는 이력이 없습니다."));
+    var sorted = tl.slice().sort(function(a, b){ return (a.date < b.date) ? 1 : (a.date > b.date ? -1 : 0); });
+    sorted.forEach(function(t){ body.appendChild(timelineItem(t, true)); });
+
+    // highlights for this company
+    var myHl = highlightsFor(c.id).filter(function(x){ return hitAny([x.title, x.what, x.why, x.tag]); });
+    if(myHl.length){
+      body.appendChild(h("h3", {style:"margin-top:14px"}, "★ 틀을 깬 이례적·귀감 PR 행동"));
+      myHl.forEach(function(x){ body.appendChild(renderHlCard(x)); });
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function timelineItem(t, showStage){
+    var div = h("div", {class:"tl-item"});
+    var row = h("div", {class:"row"});
+    row.appendChild(h("span", {class:"d"}, t.date));
+    if(showStage && t.stage){
+      var stObj = (state.security.five_stages || []).filter(function(s){ return s.id === t.stage; })[0];
+      row.appendChild(h("span", {class:"tag"}, stObj ? stObj.label : t.stage));
+    }
+    if(t.type) row.appendChild(h("span", {class:"tag"}, t.type));
+    if(t.actor) row.appendChild(h("span", {class:"small muted"}, t.actor));
+    div.appendChild(row);
+    div.appendChild(h("div", {class:"t"}, t.title));
+    if(t.detail) div.appendChild(h("div", {class:"x"}, t.detail));
+    if(t.url) div.appendChild(h("div", {class:"linkrow"}, alink(t.url_label || "원문", t.url)));
+    return div;
+  }
+
+  function renderHlCard(x){
+    var card = h("article", {class:"card hl-card", style:"margin-top:8px"});
+    var row = h("div", {class:"row"});
+    row.appendChild(h("span", {class:"tag " + (x.tag || "")}, "★ " + (x.tag || "")));
+    row.appendChild(badge(x.company_name || "", "acc"));
+    row.appendChild(h("span", {class:"small muted"}, x.date || ""));
+    if(x.stage) row.appendChild(h("span", {class:"tag"}, x.stage));
+    card.appendChild(row);
+    card.appendChild(h("div", {class:"tit", style:"margin-top:5px"}, x.title));
+    card.appendChild(h("div", {class:"small", style:"margin-top:4px"}, h("b", null, "사실 · "), x.what || ""));
+    card.appendChild(h("div", {class:"why"}, h("b", null, "해석 · "), x.why || ""));
+    if(x.url) card.appendChild(h("div", {class:"linkrow"}, alink(x.url_label || "원문", x.url)));
+    return card;
+  }
+
+  function renderHighlights(root){
+    var all = state.security.notable_pr_highlights || [];
+    var cos = [];
+    all.forEach(function(x){ if(cos.indexOf(x.company_id) === -1) cos.push(x.company_id); });
+    root.appendChild(h("h2", {class:"sec"}, "★ 틀을 깬 이례적·귀감 PR 하이라이트", badge("필터 가능", "violet")));
+    root.appendChild(h("div", {class:"hint"}, "5단계 틀을 벗어난 행동을 귀감 / 이례 / 주의로 표시합니다. ‘주의’는 반면교사·중립성 리스크 관점의 기록입니다."));
+    var bar = h("div", {class:"subbar"});
+    bar.appendChild(chip("전체 유형", state.hlTag === "all", all.length, function(){ state.hlTag = "all"; renderView(); }));
+    ["귀감", "이례", "주의"].forEach(function(t){
+      bar.appendChild(chip(t, state.hlTag === t, all.filter(function(x){ return x.tag === t; }).length, function(){ state.hlTag = (state.hlTag === t) ? "all" : t; renderView(); }));
+    });
+    bar.appendChild(h("span", {class:"grouplab"}, "회사별"));
+    bar.appendChild(chip("전체 회사", state.hlCompany === "all", null, function(){ state.hlCompany = "all"; renderView(); }));
+    cos.forEach(function(cid){
+      var c = companyById(cid);
+      bar.appendChild(chip(c ? c.name : cid, state.hlCompany === cid, all.filter(function(x){ return x.company_id === cid; }).length, function(){ state.hlCompany = (state.hlCompany === cid) ? "all" : cid; renderView(); }));
+    });
+    root.appendChild(bar);
+    var list = all.filter(function(x){
+      if(state.hlTag !== "all" && x.tag !== state.hlTag) return false;
+      if(state.hlCompany !== "all" && x.company_id !== state.hlCompany) return false;
+      return hitAny([x.company_name, x.title, x.what, x.why, x.tag, x.stage, x.date]);
+    });
+    if(!list.length){ root.appendChild(h("div", {class:"card empty"}, "조건에 맞는 하이라이트가 없습니다.")); return; }
+    var sorted = list.slice().sort(function(a, b){ return (a.date < b.date) ? 1 : (a.date > b.date ? -1 : 0); });
+    var g = h("div", {class:"grid two"});
+    sorted.forEach(function(x){ g.appendChild(renderHlCard(x)); });
+    root.appendChild(g);
+  }
+
+  function renderForums(root){
+    var list = (state.security.upcoming_forums || []).filter(function(f){ return hitAny([f.name, f.host, f.venue, f.scale, f.status, f.why, f.date_label, f.stage]); });
+    root.appendChild(h("h2", {class:"sec"}, "2027 보안 포럼 · 컨퍼런스 일정", badge("확정 일정 중심", "acc")));
+    root.appendChild(h("div", {class:"hint"}, "2027년 날짜가 확정된 무대와 법정 기념일만 올립니다. ‘정례·미공고’는 2026년 개최일 기준 예상 시기이며 확정 일정이 아닙니다."));
+    if(!list.length){ root.appendChild(h("div", {class:"card empty"}, "일치하는 행사가 없습니다.")); return; }
+    var box = h("div", {class:"scroll-x"});
+    var tbl = h("table", {class:"tbl"});
+    tbl.appendChild(h("thead", null, h("tr", null, h("th", null, "일자"), h("th", null, "행사"), h("th", null, "상태"), h("th", null, "장소 · 규모"), h("th", null, "왜 추적하나"))));
+    var tb = h("tbody");
+    list.forEach(function(f){
+      tb.appendChild(h("tr", null,
+        h("td", null, h("b", null, f.date_label || f.date), h("div", {class:"small muted"}, f.stage || "")),
+        h("td", null, h("div", {class:"tit"}, f.name), h("div", {class:"small muted"}, f.host || ""), f.url ? alink("공식 일정", f.url) : null),
+        h("td", null, badge(f.status || "", /확정/.test(f.status || "") ? "good" : "warn")),
+        h("td", null, (f.venue || "") + (f.scale ? " · " + f.scale : "")),
+        h("td", null, f.why || "")
+      ));
+    });
+    tbl.appendChild(tb); box.appendChild(tbl); root.appendChild(box);
+  }
+
+  // ---------- sources & rules ----------
+  function renderSources(root){
+    var rules = h("article", {class:"card"});
+    rules.appendChild(h("h2", {class:"sec", style:"margin-top:0"}, "운영 규칙 요약"));
+    rules.appendChild(h("div", {class:"small"}, "전체 매뉴얼은 저장소 루트의 RULES.md에 있습니다. 어떤 AI든 RULES.md → data/*.json → data/sources.md 순서로 읽으면 같은 방식으로 매일 09:00 KST 갱신을 이어갈 수 있습니다."));
+    var ul = h("ul", {class:"list"});
+    [
+      ["공개 경계", "공개된 1차 원문·공식 발표·주요 언론 보도만 수록. 회사 내부 정보·회의록·개인 이메일·내부 문서/드라이브 링크·실명 금지."],
+      ["사실 규칙", "날짜·수치·‘없음/미확인’을 지어내지 않는다. 확인되지 않으면 ‘공개 확인 안 됨’으로 표기하고, 해석은 별도 필드(ott_view / why)에 쓴다."],
+      ["출처 규칙", "모든 항목에 URL 인라인. 공식 발표(정부 보도자료·기업 뉴스룸) / 주요 언론 보도 / 해석을 구분 표기."],
+      ["신호 태그", "정책 기사에는 signal_reason·signal_tags를 남긴다. 태그 어휘는 meta.signal_tag_vocab에 있으며, 사용자 피드백에 따라 조정한다."],
+      ["5단계 루브릭", "① 사과·즉시조치 → ② 자문단·거버넌스 → ③ 투자·과제 숫자 → ④ 이행률·백서 → ⑤ 포럼·CISO. 틀을 벗어난 행동은 notable_pr_highlights에 귀감/이례/주의로 기록."],
+      ["합조단 상태", "companies[].joint_team_status: 합조단 출범 / 조사 중 / 발표 완료 / 과징금·이행 중 / 인접 대형 건. 새 합조단은 companies 배열에 항목만 추가."],
+      ["커밋 규칙", "데이터 갱신 커밋 메시지는 chore(data): daily update YYYY-MM-DD. 화면/규칙 변경은 별도 prefix 사용."],
+      ["갱신 절차", "09:00 KST에 소스 목록 조회 → 신규 항목만 agendas[].articles(상단) / updates(상단) / companies[].timeline·recent_issues에 추가 → meta.as_of·last_updated 갱신 → JSON 검증 후 커밋·푸시."]
+    ].forEach(function(x){
+      ul.appendChild(h("li", null, h("div", {class:"tit"}, x[0]), h("div", {class:"small", style:"color:var(--ink2)"}, x[1])));
+    });
+    rules.appendChild(ul);
+    var lr = h("div", {class:"linkrow"});
+    lr.appendChild(alink("RULES.md 열기", "./RULES.md"));
+    lr.appendChild(alink("data/sources.md 열기", "./data/sources.md"));
+    lr.appendChild(alink("data/policy.json", "./data/policy.json"));
+    lr.appendChild(alink("data/security.json", "./data/security.json"));
+    lr.appendChild(alink("GitHub 저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard"));
+    rules.appendChild(lr);
+    root.appendChild(rules);
+
+    // privacy boundary card
+    root.appendChild(h("article", {class:"card"},
+      h("h3", null, "공개 저장소 경계 안내"),
+      h("div", {class:"small", style:"color:var(--ink2)"}, "이 대시보드는 공개(public) 저장소로 호스팅됩니다. 국회·정부·기업의 공개 발표와 주요 언론 보도만 수록하며, 회사 내부 회의 내용·내부 수치·조직명·팀원 실명·개인/회사 이메일·내부 문서(드라이브 등) 링크·사내 메신저 내용은 포함하지 않습니다. 기업별 현황은 공개된 기사·발표 기준이며, ‘해석’ 문구는 작성자 판단임을 표시합니다.")
+    ));
+
+    // security sources table
+    var ss = (state.security.sources || []).filter(function(s){ return hitAny([s.name, s.org, s.category, s.note, s.url]); });
+    if(ss.length){
+      root.appendChild(h("h2", {class:"sec"}, "보안 쇄신 이행 PR — 1차 소스 (기업 공식·기관·행사)"));
+      var box = h("div", {class:"scroll-x"});
+      var tbl = h("table", {class:"tbl"});
+      tbl.appendChild(h("thead", null, h("tr", null, h("th", null, "소스"), h("th", null, "분류"), h("th", null, "확인 내용"), h("th", null, "상태"))));
+      var tb = h("tbody");
+      ss.forEach(function(s){
+        tb.appendChild(h("tr", null,
+          h("td", null, alink(s.name, s.url), h("div", {class:"url"}, s.org || "")),
+          h("td", null, s.category || ""),
+          h("td", null, s.note || ""),
+          h("td", null, badge(/200/.test(s.status || "") ? "HTTP 200 확인" : (s.status || ""), /200/.test(s.status || "") ? "good" : "warn"), h("div", {class:"small muted"}, "점검 " + (s.last_checked || "")))
+        ));
+      });
+      tbl.appendChild(tb); box.appendChild(tbl); root.appendChild(box);
+    }
+  }
+
+  // ---------- boot ----------
+  function showError(msg){
+    var el = document.getElementById("view");
+    clear(el);
+    el.appendChild(h("div", {class:"card empty"}, msg));
+  }
+  function boot(){
+    var bust = "?t=" + Date.now();
+    Promise.all([
+      fetch("./data/policy.json" + bust, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("policy.json HTTP " + r.status); return r.json(); }),
+      fetch("./data/security.json" + bust, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("security.json HTTP " + r.status); return r.json(); })
+    ]).then(function(arr){
+      state.policy = arr[0];
+      state.security = arr[1];
+      renderMeta(); renderKpis(); renderTabs(); renderView();
+    }).catch(function(err){
+      showError("데이터를 불러오지 못했습니다 (" + (err && err.message ? err.message : err) + "). GitHub Pages로 열었을 때 정상 동작합니다.");
+    });
+    var q = document.getElementById("q");
+    var qc = document.getElementById("qClear");
+    q.addEventListener("input", function(){
+      state.q = q.value.trim().toLowerCase();
+      qc.hidden = !state.q;
+      renderView();
+    });
+    qc.addEventListener("click", function(){ q.value = ""; state.q = ""; qc.hidden = true; renderView(); q.focus(); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
