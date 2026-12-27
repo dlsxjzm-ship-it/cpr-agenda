@@ -174,7 +174,7 @@
   <nav class="tabs" id="tabs" role="tablist" aria-label="대시보드 탭"></nav>
   <div id="view" aria-live="polite"></div>
   <footer class="foot">
-    <div>CPR 아젠다 대시보드 v1 · 공개 저장소(github.com/dlsxjzm-ship-it/cpr-agenda-dashboard) · 갱신 규칙 <a href="./RULES.md">RULES.md</a> · 1차 소스 <a href="./data/sources.md">data/sources.md</a> · 데이터 <a href="./data/policy.json">policy.json</a> · <a href="./data/security.json">security.json</a></div>
+    <div>CPR 아젠다 대시보드 v1 · 공개 저장소(github.com/dlsxjzm-ship-it/cpr-agenda) · 갱신 규칙 <a href="./RULES.md">RULES.md</a> · 1차 소스 <a href="./data/sources.md">data/sources.md</a> · 데이터 <a href="./data/policy.json">policy.json</a> · <a href="./data/security.json">security.json</a></div>
     <div style="margin-top:4px">수록 내용은 국회·정부·기업 공식 채널과 주요 언론 보도의 공개 사실이며, ‘해석’으로 표시한 문구는 작성자 판단입니다. 회사 내부 정보·개인 정보·내부 문서 링크는 포함하지 않습니다.</div>
   </footer>
 </main>
@@ -340,7 +340,7 @@
     el.appendChild(h("span", null, "갱신 주기 ", h("b", null, "매일 09:00 KST")));
     el.appendChild(h("span", null, rlink("RULES.md", "./RULES.md")));
     el.appendChild(h("span", null, rlink("1차 소스", "./data/sources.md")));
-    el.appendChild(h("span", null, alink("저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard")));
+    el.appendChild(h("span", null, alink("저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda")));
   }
   function renderKpis(){
     var el = document.getElementById("kpis");
@@ -900,7 +900,7 @@
     lr.appendChild(rlink("data/sources.md 열기", "./data/sources.md"));
     lr.appendChild(rlink("data/policy.json", "./data/policy.json"));
     lr.appendChild(rlink("data/security.json", "./data/security.json"));
-    lr.appendChild(alink("GitHub 저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard"));
+    lr.appendChild(alink("GitHub 저장소", "https://github.com/dlsxjzm-ship-it/cpr-agenda"));
     rules.appendChild(lr);
     root.appendChild(rules);
 

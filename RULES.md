@@ -3,8 +3,8 @@
 > 이 문서는 **어떤 AI(Pickle, Muse, Claude, ChatGPT 등)**든 이 저장소만 읽고 동일한 방식으로 대시보드를 갱신할 수 있게 쓰인 운영 매뉴얼이다.
 > 사람은 “RULES.md대로 오늘 갱신해줘”라고만 말하면 된다.
 
-- 저장소: `github.com/dlsxjzm-ship-it/cpr-agenda-dashboard` (public, GitHub Pages)
-- 라이브: `https://dlsxjzm-ship-it.github.io/cpr-agenda-dashboard/`
+- 저장소: `github.com/dlsxjzm-ship-it/cpr-agenda` (public, GitHub Pages)
+- 라이브: `https://dlsxjzm-ship-it.github.io/cpr-agenda/`
 - 갱신 주기: **매일 09:00 KST** (신규 변동이 있을 때만 커밋)
 - 데이터 기준: 국회·정부·기업 공식 채널의 **공개 1차 원문**과 주요 언론 보도
 
@@ -327,7 +327,7 @@ grep -rniE "내부 회의|회의록|mj\.lee68|dlsxjzm@|drive\.google|docs\.googl
 curl -sS -L -o /dev/null -m 15 -A "Mozilla/5.0" -w "%{http_code} %{url_effective}\n" "<URL>"
 ```
 
-- GitHub Pages 반영(보통 1~2분) 후 `https://dlsxjzm-ship-it.github.io/cpr-agenda-dashboard/` 와 `./data/policy.json`, `./data/security.json`이 HTTP 200인지 확인한다.
+- GitHub Pages 반영(보통 1~2분) 후 `https://dlsxjzm-ship-it.github.io/cpr-agenda/` 와 `./data/policy.json`, `./data/security.json`이 HTTP 200인지 확인한다.
 - `curl`이 SSL 인증서 체인 문제로 실패하는 한국 사이트(ISEC·SECON·PIS FAIR·CISO KOREA 등)는 `web_fetch`로 내용을 확인하고 `status`에 그렇게 적는다.
 
 ---
@@ -337,7 +337,7 @@ curl -sS -L -o /dev/null -m 15 -A "Mozilla/5.0" -w "%{http_code} %{url_effective
 > 아래 프롬프트를 새 AI에게 그대로 붙여넣으면 된다.
 
 ```
-너는 공개 저장소 github.com/dlsxjzm-ship-it/cpr-agenda-dashboard 의 CPR 아젠다 대시보드를 갱신하는 담당자다.
+너는 공개 저장소 github.com/dlsxjzm-ship-it/cpr-agenda 의 CPR 아젠다 대시보드를 갱신하는 담당자다.
 1) RULES.md → data/policy.json → data/security.json → data/sources.md 순서로 읽어 규칙과 스키마를 파악해라.
 2) 오늘 날짜(Asia/Seoul) 기준으로 data/sources.md의 1차 소스(국회 의안정보시스템·정부 부처 보도자료·기업 공식 뉴스룸·보안 행사·규제기관)를 확인하고, 신규 변동만 RULES.md §6 절차대로 반영해라.
 3) 공개 저장소다. 회사 내부 정보·회의록·조직명·팀원 실명·이메일·내부 문서 링크는 절대 넣지 마라(§1). 날짜·수치·‘없음/미확인’을 지어내지 말고, 모든 항목에 실제로 확인한 URL을 인라인으로 달아라(§2). 해석은 ott_view 또는 why 필드에만 써라.

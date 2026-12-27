@@ -2,8 +2,8 @@
 
 공개 1차 원문(국회·정부·기업 공식 채널·보안 행사)과 주요 언론 보도를 바탕으로 **정책·국회 PR**과 **보안 쇄신 이행 PR**을 한 화면에서 추적하는 무료 정적 대시보드입니다. 휴대폰·회사 노트북 브라우저에서 바로 열 수 있습니다.
 
-- **라이브**: https://dlsxjzm-ship-it.github.io/cpr-agenda-dashboard/
-- **저장소**: https://github.com/dlsxjzm-ship-it/cpr-agenda-dashboard (public)
+- **라이브**: https://dlsxjzm-ship-it.github.io/cpr-agenda/
+- **저장소**: https://github.com/dlsxjzm-ship-it/cpr-agenda (public)
 - **호스팅**: GitHub Pages (main 브랜치 `/` 루트, `.nojekyll`)
 - **서버비**: 0원 — 정적 HTML + JSON, 외부 CDN 없음
 
@@ -42,7 +42,7 @@ RULES.md              갱신·사실검증·이관 운영 규칙 (어떤 AI든 �
 ### 다른 AI(Muse 등)로 바로 이어가기 — 복붙 프롬프트
 
 ```
-너는 공개 저장소 github.com/dlsxjzm-ship-it/cpr-agenda-dashboard 의 CPR 아젠다 대시보드를 갱신하는 담당자다.
+너는 공개 저장소 github.com/dlsxjzm-ship-it/cpr-agenda 의 CPR 아젠다 대시보드를 갱신하는 담당자다.
 1) RULES.md → data/policy.json → data/security.json → data/sources.md 순서로 읽어 규칙과 스키마를 파악해라.
 2) 오늘 날짜(Asia/Seoul) 기준으로 data/sources.md의 1차 소스(국회 의안정보시스템·정부 부처 보도자료·기업 공식 뉴스룸·보안 행사·규제기관)를 확인하고, 신규 변동만 RULES.md §6 절차대로 반영해라.
 3) 공개 저장소다. 회사 내부 정보·회의록·조직명·팀원 실명·이메일·내부 문서 링크는 절대 넣지 마라(§1). 날짜·수치·‘없음/미확인’을 지어내지 말고, 모든 항목에 실제로 확인한 URL을 인라인으로 달아라(§2). 해석은 ott_view 또는 why 필드에만 써라.
