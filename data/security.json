@@ -2,9 +2,9 @@
   "meta": {
     "schema_version": "1.0",
     "title": "CPR 아젠다 대시보드 — 보안 쇄신 이행 PR (security.json)",
-    "as_of": "2026-12-27",
-    "last_updated": "2026-12-27T14:45:00+09:00",
-    "data_through": "2026-12-25",
+    "as_of": "2026-12-28",
+    "last_updated": "2026-12-28T09:18:01+09:00",
+    "data_through": "2026-12-28",
     "timezone": "Asia/Seoul",
     "update_cadence": "매일 09:00 KST (신규 변동이 있을 때만 커밋)",
     "scope": "기업 공식 채널(뉴스룸·블로그·백서)·정부·규제기관 발표·주요 언론 보도의 공개 사실만 수록. '해석' 문구는 같은 항목의 why 필드에 별도 표기.",
@@ -1925,7 +1925,7 @@
       "in_matrix": false,
       "joint_team_status": "합조단 출범",
       "joint_team_note": "과기정통부 민관합동조사단 구성·조사 착수(2026-12-11).",
-      "status_detail": "2026-12-10 과기정통부 침해사고 조사 심의위원회가 '중대한 사고'로 판단 → 12-11 민관합동조사단 구성·조사 착수. 3사 사고 관련성 파악.",
+      "status_detail": "2026-12-10 과기정통부 침해사고 조사 심의위원회가 '중대한 사고'로 판단 → 12-11 민관합동조사단 구성·조사 착수. 3사 사고 관련성 파악. 12-27 투썸플레이스가 인사시스템 위탁 운영사 LG CNS의 지원서비스(G-CSS) 외부 불법 접근으로 전·현직 임직원 개인정보 유출을 안내 — 앞선 3사 사고·LG CNS 공지와의 연관성은 공개 확인 안 됨.",
       "incident": {
         "anchor_date": "2026-12-06",
         "anchor_label": "신고 시작(LG CNS·LG에너지솔루션 12-06, LG전자 12-08)",
@@ -1944,6 +1944,14 @@
       "stages": {},
       "stage_note": "신규 합조단 — 5단계 기록 축적 전(추적 슬롯).",
       "recent_issues": [
+        {
+          "date": "2026-12-28",
+          "title": "LG CNS 위탁 인사시스템 침해 → 투썸플레이스 전·현직 임직원 정보 유출",
+          "detail": "투썸플레이스 12-27 안내: 인사시스템(NextHR) 위탁 운영사 LG CNS 지원서비스(G-CSS) 외부 불법 접근으로 투썸플레이스를 포함한 복수 고객사 임직원 정보 유출. 주민등록번호·급여 지급 내역 포함. LG CNS 12-19 19:14 확인·KISA 신고, 투썸에는 12-25 09:16 통지.",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/view/AKR20261228022700030",
+          "url_label": "연합뉴스"
+        },
         {
           "date": "2026-12-11",
           "title": "과기정통부, 민관합동조사단 구성·조사 착수",
@@ -1996,6 +2004,17 @@
           "detail": "LG는 국가기반산업 생산 차질로 이어진 전산망 침해를 중시한 반면, 같은 날 신고된 NHN클라우드·페이코(약 600만 명)는 합조단 미구성.",
           "url": "https://www.fnnews.com/news/202612111704558013",
           "url_label": "파이낸셜뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-28",
+          "stage": "incident",
+          "type": "보도",
+          "actor": "LG CNS·투썸플레이스",
+          "title": "LG CNS 위탁 인사시스템 침해 → 투썸플레이스 임직원 정보 유출",
+          "detail": "LG CNS가 12-19 19:14 지원서비스(G-CSS) 외부 불법 접근 확인·KISA 신고, 투썸플레이스는 12-25 09:16 통지 받아 인지. 유출 항목에 주민등록번호·급여 지급 내역 포함(인원 미공개). LG CNS는 12-19 별도로 6개 서비스 기술지원 문의응대 시스템 비인가 접근도 공지(사번·이름 등) — 동일 사고 여부는 공개 확인 안 됨.",
+          "url": "https://www.yna.co.kr/view/AKR20261228022700030",
+          "url_label": "연합뉴스",
           "highlight": false
         }
       ]
@@ -2253,9 +2272,344 @@
           "highlight": false
         }
       ]
+    },
+    {
+      "id": "customs",
+      "name": "관세청(여행자 세관신고 웹)",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "합조단 구성 여부는 공개 확인 안 됨(2026-12-25 보도 기준) — 개인정보위 신고, 국정원·KISA 합동 시스템 점검 요청.",
+      "status_detail": "2026-12-22 비정상 접근 확인 → 12-25 유출 공개·개인정보위 신고. 약 86만 명 정보 노출 추정(성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역 등). AI 활용 해킹 정황.",
+      "incident": {
+        "anchor_date": "2026-12-22",
+        "anchor_label": "비정상 접근 확인일",
+        "summary": "여행자 휴대품 세관신고 웹 해킹 — 약 86만 명 정보 노출 추정. 2021년 개설 후 약 5년간 축적된 정보.",
+        "links": [
+          {
+            "label": "연합뉴스",
+            "url": "https://www.yna.co.kr/view/AKR20261225038052002"
+          },
+          {
+            "label": "뉴시스",
+            "url": "https://www.newsis.com/view/NISX20261225_0003924014"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-25",
+          "title": "여행자 세관신고 웹 해킹 공개 — 약 86만 명 정보 노출 추정",
+          "detail": "AI 활용 해킹 정황. 긴급 차단 후 유출 의심자 전원에게 안내문 발송, 개인정보위 신고, 국정원·KISA 합동 시스템 점검 요청.",
+          "type": "정부·규제",
+          "url": "https://www.yna.co.kr/view/AKR20261225038052002",
+          "url_label": "연합뉴스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-22",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "관세청",
+          "title": "여행자 휴대품 세관신고 웹 비정상 접근 — AI 활용 해킹 정황",
+          "detail": "비정상 접근 확인 후 긴급 차단. 웹은 2021년 개설.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-24",
+          "stage": "stage1",
+          "type": "공식",
+          "actor": "관세청",
+          "title": "긴급대책회의 — 긴급대응팀 구성·비상근무체계 가동",
+          "detail": "이종욱 관세청장 주재. 사고 대응 현황·추가 피해 차단 방안 점검.",
+          "url": "",
+          "url_label": "",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-25",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "관세청",
+          "title": "유출 공개·사과 — 약 86만 명 추정, 개인정보위 신고·안내문 발송",
+          "detail": "성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역·동반 가족 수·승무원 여부 등. 국정원·KISA 합동 시스템 점검 요청.",
+          "url": "https://www.yna.co.kr/view/AKR20261225038052002",
+          "url_label": "연합뉴스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "naver-cloud",
+      "name": "네이버클라우드(공공 NKS)",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "합조단 구성 여부는 공개 확인 안 됨(2026-12-27 보도 기준) — 개인정보위·KISA 신고, 침해 경로 조사 중.",
+      "status_detail": "2026-12-22 공공기관용 NKS 비정상 접근 인지 → 12-23 개인정보위·KISA 신고 → 12-25 공개 → 12-27 고객사 200여 곳 관리 계정 영향 확인, 공격자 형사고소 추진·전체 클라우드 예방 조치.",
+      "incident": {
+        "anchor_date": "2026-12-22",
+        "anchor_label": "비정상 접근 인지일",
+        "summary": "공공기관용 관리형 쿠버네티스(NKS) 침해 — 고객사 200여 곳 관리 계정의 이메일·전화번호 일부 유출. 서비스 이용자 피해는 없다고 밝힘.",
+        "links": [
+          {
+            "label": "연합뉴스(12-27)",
+            "url": "https://www.yna.co.kr/view/AKR20261227029200017"
+          },
+          {
+            "label": "연합뉴스(12-25)",
+            "url": "https://www.yna.co.kr/view/AKR20261225061400017"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-27",
+          "title": "공공 200여 곳 관리 계정 영향 — 해커 형사고소 추진·전체 클라우드 예방 조치",
+          "detail": "영향 범위는 공공기관용 NKS 고객사 200여 곳 관리 계정으로 한정. 공공 NKS API 인증키 삭제·비활성화, 민간·금융·공공 전체 클라우드 일부 API 기능 일시 제한.",
+          "type": "공식 발표",
+          "url": "https://www.yna.co.kr/view/AKR20261227029200017",
+          "url_label": "연합뉴스"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "공공기관용 NKS 해킹 — 일부 고객사 관리자 계정 정보 유출",
+          "detail": "12-22 비정상 접근 인지, 12-23 개인정보위·KISA 신고. 외부 접근 차단·관리자 인증 수단 파기 완료.",
+          "type": "공식 발표",
+          "url": "https://www.yna.co.kr/view/AKR20261225061400017",
+          "url_label": "연합뉴스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-22",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "네이버클라우드",
+          "title": "공공기관용 NKS 외부 비정상 접근 인지 — 긴급 차단·관리자 인증 수단 파기",
+          "detail": "공공기관용 관리형 쿠버네티스 서비스(NKS)에서 외부 공격자 비정상 접근 확인.",
+          "url": "https://www.yna.co.kr/view/AKR20261225061400017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-23",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "네이버클라우드",
+          "title": "개인정보보호위원회·KISA에 침해사고 신고",
+          "detail": "신고 후 관계 기관과 원인·침해 경로·피해 규모 조사.",
+          "url": "https://www.yna.co.kr/view/AKR20261225061400017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-25",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "네이버클라우드",
+          "title": "공개 — 일부 고객사 관리자 계정 이메일·전화번호 유출",
+          "detail": "영향은 공공기관용 NKS 이용 일부 고객사 관리자 계정에 한정, 해당 기관 서비스 이용자 피해는 없다고 설명.",
+          "url": "https://www.yna.co.kr/view/AKR20261225061400017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "네이버클라우드",
+          "title": "고객사 200여 곳 영향 확인 — 공격자 형사고소 추진, 전체 클라우드 예방 조치",
+          "detail": "API 인증키 삭제·비활성화, 임시 인증키 일괄 비활성화, 민간·금융·공공 클라우드 일부 API 기능 일시 제한. 수사기관 협조·법적 대응 방침.",
+          "url": "https://www.yna.co.kr/view/AKR20261227029200017",
+          "url_label": "연합뉴스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "삼성전자(DS 협력사 경유)",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "합조단 구성 여부는 공개 확인 안 됨(2026-12-27 보도 기준) — 개인정보위 12-23 조사 착수, 유출 경위·안전조치 의무 준수 여부 확인 중.",
+      "status_detail": "2026-12-06 유출 발생 추정 → 12-09 확인 → 12-11 개인정보위 신고 → 12-23 개인정보위 조사 착수(12-27 국회 자료로 공개). 유출 개인정보 1,600여 건.",
+      "incident": {
+        "anchor_date": "2026-12-06",
+        "anchor_label": "유출 발생 시점(보도 기준)",
+        "summary": "반도체(DS) 협력사 소스코드 저장소 해킹 → 인증서 탈취 → 삼성전자 업무용 클라우드 무단 접속, 개인정보 1,600여 건 유출.",
+        "links": [
+          {
+            "label": "뉴시스",
+            "url": "https://www.newsis.com/view/NISX20261227_0003924981"
+          },
+          {
+            "label": "전자신문",
+            "url": "https://www.etnews.com/20261227000066"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-27",
+          "title": "국회 제출 자료로 공개 — 개인정보 1,600여 건 유출, 개인정보위 23일 조사 착수",
+          "detail": "임직원 이름·휴대전화 번호 145건, 성명 불상 휴대전화 번호 830건, 회사 전화번호 642건, 응대자 이름 7건 등. 12-06 새벽 유출, 12-09 저녁 확인, 12-11 신고. 인증서 교체·비정상 로그인 실시간 탐지 적용.",
+          "type": "정부·규제",
+          "url": "https://www.newsis.com/view/NISX20261227_0003924981",
+          "url_label": "뉴시스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-06",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "삼성전자(DS 협력사 경유)",
+          "title": "협력사 소스코드 저장소 해킹 → 인증서로 업무용 클라우드 접근",
+          "detail": "해커가 협력사 소스코드 저장소에서 인증 수단을 탈취해 삼성전자 업무용 클라우드에 무단 접속, 개인정보 포함 파일 탈취.",
+          "url": "https://www.newsis.com/view/NISX20261227_0003924981",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-11",
+          "stage": "stage1",
+          "type": "공식",
+          "actor": "삼성전자",
+          "title": "개인정보보호위원회에 유출 신고 — 인증서 교체·비인가 접속 차단",
+          "detail": "12-09 저녁 유출 확인 후 12-11 신고. 활용 계정 인증서 교체, 반복 인증·해외 IP 로그인 등 이상 징후 실시간 탐지 서비스 적용.",
+          "url": "https://www.newsis.com/view/NISX20261227_0003924981",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-23",
+          "stage": "regulator",
+          "type": "정부·규제",
+          "actor": "개인정보보호위원회",
+          "title": "조사 착수 — 유출 경위·규모·안전조치 의무 준수 여부 확인",
+          "detail": "자료제출 요구와 현장조사를 통해 확인 중이라고 밝힘.",
+          "url": "https://www.newsis.com/view/NISX20261227_0003924981",
+          "url_label": "뉴시스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "stage1",
+          "type": "보도",
+          "actor": "뉴시스·전자신문",
+          "title": "국회 제출 자료로 유출 규모 공개 — 임직원 등 1,600여 건",
+          "detail": "김형연 의원실이 개인정보위에서 제출받은 자료. 휴대전화 번호 975건(이름 동반 145건)·회사 전화번호 642건 등.",
+          "url": "https://www.newsis.com/view/NISX20261227_0003924981",
+          "url_label": "뉴시스",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "glowpick",
+      "name": "글로우픽(글로우데이즈)",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "합조단 구성 여부는 공개 확인 안 됨(2026-12-24 보도 기준) — 개인정보위·KISA 신고, 침입 경로 조사 중.",
+      "status_detail": "2026-11-09 유출 발생 → 12-23 인지(44일 후) → 12-23~24 유출 안내·사과문, 개인정보위·KISA 신고. 회원 계정 1,176,994개 정보 유출(암호화된 비밀번호 포함).",
+      "incident": {
+        "anchor_date": "2026-11-09",
+        "anchor_label": "유출 발생일",
+        "summary": "글로우픽 관리자 시스템 외부 불법 접근 — 회원 계정 1,176,994개 정보 유출(이름·휴대전화번호·주소·피부 타입·암호화된 비밀번호 등).",
+        "links": [
+          {
+            "label": "글로우픽 공지",
+            "url": "https://www.glowpick.com/notices/1390"
+          },
+          {
+            "label": "이투데이",
+            "url": "https://www.etoday.co.kr/news/view/2665315"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
+      "recent_issues": [
+        {
+          "date": "2026-12-24",
+          "title": "유출 항목에 암호화된 비밀번호 추가 — 전체 로그아웃·비밀번호 재설정",
+          "detail": "전체 회원 기존 비밀번호 무효화, 12-24 19:10부터 전체 로그아웃·재설정 안내.",
+          "type": "공식 발표",
+          "url": "https://www.glowpick.com/notices/1391",
+          "url_label": "글로우픽 공지"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "개인정보 유출 안내·사과문 — 회원 1,176,994명, 사고 44일 만에 인지",
+          "detail": "11-09 관리자 시스템 불법 접근. 공격 IP 차단·접근 통제 강화, 개인정보위·KISA 신고.",
+          "type": "공식 발표",
+          "url": "https://www.glowpick.com/notices/1390",
+          "url_label": "글로우픽 공지"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-09",
+          "stage": "incident",
+          "type": "사고",
+          "actor": "글로우픽(글로우데이즈)",
+          "title": "관리자 시스템 외부 불법 접근 — 회원정보 조회",
+          "detail": "유출 시점 11-09 00:56경. 침입 경로·방법은 조사 중.",
+          "url": "https://www.glowpick.com/notices/1390",
+          "url_label": "글로우픽 공지",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-23",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "글로우픽(글로우데이즈)",
+          "title": "사고 인지(44일 후)·유출 안내문·사과문 — 회원 1,176,994명",
+          "detail": "개인정보위·KISA 신고, 공격 IP 차단·관리자 시스템 접근 통제 강화.",
+          "url": "https://www.glowpick.com/notices/1390",
+          "url_label": "글로우픽 공지",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-24",
+          "stage": "stage1",
+          "type": "공식 발표",
+          "actor": "글로우픽(글로우데이즈)",
+          "title": "추가 안내 — 암호화된 비밀번호 포함 확인, 전체 로그아웃·비밀번호 재설정",
+          "detail": "전체 회원 기존 비밀번호 무효화, 본인 확인 후 새 비밀번호 설정.",
+          "url": "https://www.glowpick.com/notices/1391",
+          "url_label": "글로우픽 공지",
+          "highlight": false
+        }
+      ]
     }
   ],
   "notable_pr_highlights": [
+    {
+      "id": "lgcns-late-notice-twosome",
+      "company_id": "lg-group",
+      "company_name": "LG CNS",
+      "date": "2026-12-28",
+      "tag": "주의",
+      "title": "침해 확인 6일 뒤에야 고객사 통지 — 투썸플레이스 임직원 주민번호·급여 유출",
+      "what": "LG CNS가 12-19 19:14 지원서비스(G-CSS) 외부 불법 접근을 확인하고 KISA에 신고했으나, 투썸플레이스에는 12-25 09:16 통지 메일로 알렸다. 유출 항목에 주민등록번호·급여 지급 내역이 포함됐다(보도 기준, 유출 인원 미공개).",
+      "why": "위탁사가 먼저 사고를 알았지만 고객사 통지가 엿새 늦었고, 대응이 고객사(투썸플레이스)의 사과·안내로 넘어간 점이 위탁·공급망 리스크와 소통 지연을 함께 보여주는 반면교사(해석).",
+      "url": "https://www.yna.co.kr/view/AKR20261228022700030",
+      "url_label": "연합뉴스",
+      "stage": "① 사과·즉시조치"
+    },
     {
       "id": "skt-pre-interview",
       "company_id": "skt",
