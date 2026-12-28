@@ -5,7 +5,7 @@
 
 - 저장소: `github.com/dlsxjzm-ship-it/cpr-agenda` (public, GitHub Pages)
 - 라이브: `https://dlsxjzm-ship-it.github.io/cpr-agenda/`
-- 갱신 주기: **매일 09:00 KST** (신규 변동이 있을 때만 커밋)
+- 갱신 주기: **매일 09:00·15:00 KST** (신규 변동이 있을 때만 커밋)
 - 데이터 기준: 국회·정부·기업 공식 채널의 **공개 1차 원문**과 주요 언론 보도
 
 ---
@@ -69,7 +69,7 @@
     "last_updated": "YYYY-MM-DDTHH:mm:ss+09:00",  // 실제 갱신 시각(KST)
     "data_through": "YYYY-MM-DD",       // 수록 보도 기준일
     "timezone": "Asia/Seoul",
-    "update_cadence": "매일 09:00 KST …",
+    "update_cadence": "매일 09:00·15:00 KST …",
     "scope": "…", "rules_doc": "RULES.md", "sources_doc": "data/sources.md",
     "signal_tag_vocab": ["스테이지 변화", "신규 법안", …]
   },
@@ -277,7 +277,14 @@
 
 ---
 
-## 6. 매일 09:00 KST 갱신 절차
+## 6. 매일 09:00·15:00 KST 갱신 절차
+
+**공동 작업 규칙 (Muse · Pickle · ChatGPT 공통)**
+
+- 한국 시간 매일 09시와 15시에 점검한다. 오전은 전일 오후 이후 변동을, 오후는 오전 이후 추가 발표·정정·일정 변경을 중점 확인한다. 누락 방지를 위해 마지막 실제 반영 시점부터 다시 살핀다.
+- ChatGPT에 두 회차를 예약한다. 다른 도구에서는 별도 중복 예약을 만들지 않는다. 같은 날 오전 갱신 이력이 있어도 오후 점검을 건너뛰지 않는다.
+- 원문 URL·대상·사건·발표 시각을 대조한다. 날짜가 같은 후속 발표는 기존 이력과 구분한다. 푸시 직전에 main을 다시 확인하고 바뀌었으면 최신본에 미반영분만 합친다. 강제 푸시는 하지 않는다.
+- 두 JSON의 update_cadence와 화면의 점검 시간은 동일하게 유지한다. 변동 없는 점검과 실제 데이터 갱신 시각은 구별한다.
 
 0. 저장소 최신 상태 확인(`git pull`), `data/policy.json`·`data/security.json`의 `meta.as_of` 확인.
 1. `data/sources.md`의 순서대로 조회:

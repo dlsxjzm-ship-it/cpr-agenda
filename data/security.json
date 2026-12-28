@@ -6,7 +6,7 @@
     "last_updated": "2026-12-28T09:18:01+09:00",
     "data_through": "2026-12-28",
     "timezone": "Asia/Seoul",
-    "update_cadence": "매일 09:00 KST (신규 변동이 있을 때만 커밋)",
+    "update_cadence": "매일 09:00·15:00 KST (신규 변동이 있을 때만 커밋)",
     "scope": "기업 공식 채널(뉴스룸·블로그·백서)·정부·규제기관 발표·주요 언론 보도의 공개 사실만 수록. '해석' 문구는 같은 항목의 why 필드에 별도 표기.",
     "rules_doc": "RULES.md",
     "sources_doc": "data/sources.md",

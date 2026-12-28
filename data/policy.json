@@ -6,7 +6,7 @@
     "last_updated": "2026-12-28T09:18:01+09:00",
     "data_through": "2026-12-28",
     "timezone": "Asia/Seoul",
-    "update_cadence": "매일 09:00 KST (신규 변동이 있을 때만 커밋)",
+    "update_cadence": "매일 09:00·15:00 KST (신규 변동이 있을 때만 커밋)",
     "scope": "국회·정부·기업 공식 채널의 공개 원문과 주요 언론 보도를 기준으로 정리. '해석/관점' 필드는 작성자의 판단이며 사실과 구분 표기.",
     "rules_doc": "RULES.md",
     "sources_doc": "data/sources.md",
