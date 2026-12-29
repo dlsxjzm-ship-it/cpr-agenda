@@ -2,9 +2,9 @@
   "meta": {
     "schema_version": "1.0",
     "title": "CPR 아젠다 대시보드 — 보안 쇄신 이행 PR (security.json)",
-    "as_of": "2026-12-28",
-    "last_updated": "2026-12-28T15:03:00+09:00",
-    "data_through": "2026-12-28",
+    "as_of": "2026-12-29",
+    "last_updated": "2026-12-29T15:00:57+09:00",
+    "data_through": "2026-12-29",
     "timezone": "Asia/Seoul",
     "update_cadence": "매일 09:00·15:00 KST (신규 변동이 있을 때만 커밋)",
     "scope": "기업 공식 채널(뉴스룸·블로그·백서)·정부·규제기관 발표·주요 언론 보도의 공개 사실만 수록. '해석' 문구는 같은 항목의 why 필드에 별도 표기.",
@@ -921,7 +921,7 @@
       "in_matrix": true,
       "joint_team_status": "과징금·이행 중",
       "joint_team_note": "2023년 사고 제재(2023-07-12) 이후 3년 연속 정보보호백서·투자 공개. 2025-10 계정정보 유출 정황 신고 건은 조사·수사 진행(공개 보도 기준).",
-      "status_detail": "2023년 사고(과징금 68억 원·과태료 2,700만 원) 이후 연례 백서·5년 7,000억 원 '보안퍼스트' 이행 단계. 2025-10 계정정보 유출 정황 신고 건은 조사 중.",
+      "status_detail": "2023년 사고(과징금 68억 원·과태료 2,700만 원) 이후 연례 백서·5년 7,000억 원 '보안퍼스트' 이행 단계. 2025-10 계정정보 유출 정황 신고 건은 조사 중. 12월 29일 과방위 답변 기준 경찰 수사 결과 미통보, 위약금 면제 여부 미결정(이데일리 보도).",
       "incident": {
         "anchor_date": "2023-01",
         "anchor_label": "사고 시점(2023년 1월)",
@@ -976,6 +976,14 @@
       },
       "recent_issues": [
         {
+          "date": "2026-12-29",
+          "title": "과기정통부, LG유플러스 수사 진행 중 확인…위약금 면제 여부 미결정",
+          "detail": "류제명 제2차관은 LG유플러스 관련 경찰 수사가 진행 중이라고 설명했다. 위약금 면제 여부는 종합 검토 후 다시 보고하겠다고 밝혔다.",
+          "type": "보도",
+          "url": "https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03555526645683440",
+          "url_label": "이데일리"
+        },
+        {
           "date": "2026-11-23",
           "title": "협력사 160곳 공급망 보안 점검 완료",
           "detail": "공급망 보안 점검 결과 공개.",
@@ -998,14 +1006,6 @@
           "type": "무대 발표",
           "url": "https://www.dailysecu.com/news/articleView.html?idxno=209421",
           "url_label": "데일리시큐"
-        },
-        {
-          "date": "2026-07-16",
-          "title": "세 번째 정보보호백서 — 2025년 투자 966억 원·전담 351명",
-          "detail": "투자 20%↑, 평균 처리시간 90% 이상 단축, 취약점 신고·공개 제도 시범사업 참여.",
-          "type": "공식 발표",
-          "url": "https://news.lguplus.com/22391",
-          "url_label": "LG유플러스 뉴스룸"
         }
       ],
       "timeline": [
@@ -1172,6 +1172,17 @@
           "detail": "공급망 보안 점검 결과 공개.",
           "url": "https://news.lguplus.com/23387",
           "url_label": "LG유플러스 뉴스룸",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-29",
+          "title": "과기정통부, LG유플러스 수사 진행 중 확인…위약금 면제 여부 미결정",
+          "detail": "류제명 제2차관은 LG유플러스 관련 경찰 수사가 진행 중이라고 설명했다. 위약금 면제 여부는 종합 검토 후 다시 보고하겠다고 밝혔다.",
+          "type": "보도",
+          "url": "https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03555526645683440",
+          "url_label": "이데일리",
+          "stage": "regulator",
+          "actor": "과학기술정보통신부",
           "highlight": false
         }
       ]
@@ -2375,6 +2386,14 @@
       "stage_note": "인접 대형 건 — 5단계 기록 축적 전(추적 슬롯).",
       "recent_issues": [
         {
+          "date": "2026-12-29",
+          "title": "과기정통부, 네이버클라우드 관련 국회 질의에서 업계 긴급 점검 계획 설명",
+          "detail": "류제명 제2차관은 국회 과방위에서 관계 당국과 네이버클라우드가 협의 중이며 29일 오후 클라우드 업계 보안 점검 회의를 계획하고 있다고 밝혔다.",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/amp/view/AKR20261229073300017",
+          "url_label": "연합뉴스"
+        },
+        {
           "date": "2026-12-27",
           "title": "공공 200여 곳 관리 계정 영향 — 해커 형사고소 추진·전체 클라우드 예방 조치",
           "detail": "영향 범위는 공공기관용 NKS 고객사 200여 곳 관리 계정으로 한정. 공공 NKS API 인증키 삭제·비활성화, 민간·금융·공공 전체 클라우드 일부 API 기능 일시 제한.",
@@ -2434,6 +2453,17 @@
           "detail": "API 인증키 삭제·비활성화, 임시 인증키 일괄 비활성화, 민간·금융·공공 클라우드 일부 API 기능 일시 제한. 수사기관 협조·법적 대응 방침.",
           "url": "https://www.yna.co.kr/view/AKR20261227029200017",
           "url_label": "연합뉴스",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-29",
+          "title": "과기정통부, 네이버클라우드 관련 국회 질의에서 업계 긴급 점검 계획 설명",
+          "detail": "류제명 제2차관은 국회 과방위에서 관계 당국과 네이버클라우드가 협의 중이며 29일 오후 클라우드 업계 보안 점검 회의를 계획하고 있다고 밝혔다.",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/amp/view/AKR20261229073300017",
+          "url_label": "연합뉴스",
+          "stage": "regulator",
+          "actor": "과학기술정보통신부",
           "highlight": false
         }
       ]
@@ -2595,6 +2625,77 @@
           "detail": "전체 회원 기존 비밀번호 무효화, 본인 확인 후 새 비밀번호 설정.",
           "url": "https://www.glowpick.com/notices/1391",
           "url_label": "글로우픽 공지",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "kakao-cloud",
+      "name": "카카오클라우드(카카오엔터프라이즈)",
+      "role": "인접 대형 건",
+      "in_matrix": false,
+      "joint_team_status": "인접 대형 건",
+      "joint_team_note": "12월 29일 연합뉴스·데일리시큐 보도 범위에서 민관합동조사단 구성 여부 미확인.",
+      "status_detail": "12월 24일 비정상 접근 정황 포착, 27일 유출 안내. 29일 보도 기준 일부 비밀번호 초기화 및 인증정보 교체 진행.",
+      "incident": {
+        "anchor_date": "2026-12-24",
+        "anchor_label": "비정상 접근 정황 포착일",
+        "summary": "카카오클라우드 고객 개인정보 유출과 접속 인증정보 노출 정황이 보도됐다.",
+        "links": [
+          {
+            "label": "연합뉴스",
+            "url": "https://www.yna.co.kr/view/AKR20261229086500017"
+          },
+          {
+            "label": "데일리시큐",
+            "url": "https://www.dailysecu.com/news/articleView.html?idxno=210575"
+          }
+        ]
+      },
+      "stages": {},
+      "stage_note": "인접 사례로 공개 이력 추적 중.",
+      "recent_issues": [
+        {
+          "date": "2026-12-29",
+          "title": "카카오클라우드 유출 후속 조치 보도…일부 비밀번호 초기화 및 인증정보 교체",
+          "detail": "연합뉴스는 카카오엔터프라이즈가 영향이 확인된 비밀번호를 초기화하고 노출 가능성이 있는 인증정보를 교체 중이라고 보도했다. 유출 공지일은 12월 27일이다.",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/view/AKR20261229086500017",
+          "url_label": "연합뉴스"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-24",
+          "stage": "incident",
+          "type": "보도",
+          "actor": "카카오엔터프라이즈",
+          "title": "비정상 접근 정황 포착",
+          "detail": "카카오엔터프라이즈가 비정상 접근 정황을 포착했다.",
+          "url": "https://www.yna.co.kr/view/AKR20261229086500017",
+          "url_label": "연합뉴스 · 12월 29일 보도",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-27",
+          "stage": "stage1",
+          "type": "보도",
+          "actor": "카카오엔터프라이즈",
+          "title": "침해사고 및 개인정보 유출 안내",
+          "detail": "카카오엔터프라이즈가 홈페이지를 통해 유출 사실을 공지했다.",
+          "url": "https://www.yna.co.kr/view/AKR20261229086500017",
+          "url_label": "연합뉴스 · 12월 29일 보도",
+          "highlight": false
+        },
+        {
+          "date": "2026-12-29",
+          "title": "카카오클라우드 유출 후속 조치 보도…일부 비밀번호 초기화 및 인증정보 교체",
+          "detail": "연합뉴스는 카카오엔터프라이즈가 영향이 확인된 비밀번호를 초기화하고 노출 가능성이 있는 인증정보를 교체 중이라고 보도했다. 유출 공지일은 12월 27일이다.",
+          "type": "보도",
+          "url": "https://www.yna.co.kr/view/AKR20261229086500017",
+          "url_label": "연합뉴스",
+          "stage": "stage1",
+          "actor": "카카오엔터프라이즈",
           "highlight": false
         }
       ]
