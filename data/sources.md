@@ -73,3 +73,10 @@
 3. **기업 공식**: SKT 뉴스룸·KT 블로그·LG유플러스 뉴스룸·쿠팡 뉴스룸·쿠팡 보안 페이지·티빙 공지.
 4. **보안 행사**: 데일리시큐·보안뉴스·ISEC/PIS FAIR/SECON 공식 페이지.
 5. **주요 언론**: 새 사실이 확인된 경우에만 인라인 링크와 함께 기사 추가.
+
+## 4. 정책 원문 보강 (2027-01-01 확인)
+
+- [Google · Google Play 수수료](https://support.google.com/googleplay/android-developer/answer/16954621?hl=ko) — 한국 적용일·정기결제 및 외부 결제 요율
+- [방송미디어통신위원회 · 앱 마켓 시정명령 후속 설명](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792138) — 구글 외부결제 개편 예고
+- [문화체육관광부 · 한중 문화로 가까이 협의체](https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=22935) — 출범 및 첫 회의
+- [산업통상부 · 한중 FTA 서비스·투자 후속 협상](https://www.motir.go.kr/kor/article/ATCL8764a1224/155119262/view) — 협상 타결과 후속 절차
