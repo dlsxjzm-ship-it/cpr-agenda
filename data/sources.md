@@ -80,3 +80,17 @@
 - [방송미디어통신위원회 · 앱 마켓 시정명령 후속 설명](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792138) — 구글 외부결제 개편 예고
 - [문화체육관광부 · 한중 문화로 가까이 협의체](https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=22935) — 출범 및 첫 회의
 - [산업통상부 · 한중 FTA 서비스·투자 후속 협상](https://www.motir.go.kr/kor/article/ATCL8764a1224/155119262/view) — 협상 타결과 후속 절차
+
+## 5. 공시 및 정책 이력 교차 확인 (2027-01-02)
+
+- [KISA · 티빙 2025년 자율 공시(3018번)](https://safe.kisa.or.kr/kr/publish/list.do?pageIndex=88)
+- [Google Play · 결제 선택 프로그램 가입 및 거래 요건](https://support.google.com/googleplay/android-developer/answer/17161464?hl=en)
+- [방미통위 · 해외 OTT 시장·이용행태 조사(12월 24일)](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795312&pWiseMinistry=ministryNews&repCode=C00005&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98)
+- [방미통위 · 미디어 기본사회 추진 방안(12월 23일)](https://www.kmcc.go.kr/user.do?boardId=1113&boardSeq=70071&dc=K00000200&mode=view&page=A05030000)
+- [방미통위 · 2027년 OTT 해외진출 지원 수행기관 공모(444번)](https://www.kmcc.go.kr/user.do?boardId=1043&cp=2&ctx=&dc=K05040000&nop=10&page=A05040000&searchKey=ALL&searchVal=)
+- [방미통위 · 해외진출 지원 업무계획](https://www.kmcc.go.kr/download.do?fileSeq=72691#page=16)
+- [국모 · 의안 2224072 발의·회부(국회 공개데이터 재현)](https://www.kukmo.com/bills/22/2224072)
+- [캣벨 · 의안 2224072 제안이유·조문 재현](https://catbell.org/bills/2224072/text)
+- [방미통위 · 2027년 확정 예산](https://www.kmcc.go.kr/download.do?fileSeq=72888#page=5)
+- [국회예산정책처 · 2026년 예산 이관](https://www.nabo.go.kr/board/file/down.do?fid=33318997#page=75)
+- [방미통위 · 2025년·2026년 방발기금 비교](https://www.kmcc.go.kr/download.do?fileSeq=62204#page=6)

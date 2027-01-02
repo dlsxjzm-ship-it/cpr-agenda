@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": "1.0",
     "title": "CPR 아젠다 대시보드 — 보안 쇄신 이행 PR (security.json)",
-    "as_of": "2026-12-31",
-    "last_updated": "2026-12-31T09:00:44+09:00",
+    "as_of": "2027-01-02",
+    "last_updated": "2027-01-02T09:06:19+09:00",
     "data_through": "2026-12-30",
     "timezone": "Asia/Seoul",
     "update_cadence": "매일 09:00·15:00 KST (신규 변동이 있을 때만 커밋)",
@@ -1746,6 +1746,10 @@
           {
             "label": "티빙 공지(1차 사과문)",
             "url": "https://www.tving.com/help/notice/143772"
+          },
+          {
+            "label": "KISA · 티빙 2025년 자율 공시(3018번)",
+            "url": "https://safe.kisa.or.kr/kr/publish/list.do?pageIndex=88"
           }
         ]
       },
@@ -1769,7 +1773,7 @@
           "items": []
         },
         "stage4": {
-          "summary": "KISA 정보보호 공시만 — 정식 백서·자율 공시 없음. ISMS-P 취득 준비(2026-09-10 보도).",
+          "summary": "KISA 정기 정보보호 공시 이력이 확인된다(2025년 6월 30일 게시, 포털 분류 ‘자율’). 확인한 공개자료에서 별도 사고 이행 백서 공개는 확인되지 않았다. ISMS-P 취득 준비는 2026년 9월 10일 보도 기준이다.",
           "items": [
             5
           ]
@@ -1878,7 +1882,7 @@
           "type": "보도",
           "actor": "티빙",
           "title": "ISMS-P 취득 준비(9-10)",
-          "detail": "KISA 정보보호 공시 외에 정식 백서·자율 공시는 없음.",
+          "detail": "동아일보는 ISMS-P 취득 준비를 보도했다. KISA 정기 정보보호 공시 이력이 확인된다(2025년 6월 30일 게시, 포털 분류 ‘자율’). 확인한 공개자료에서 별도 사고 이행 백서 공개는 확인되지 않았다.",
           "url": "https://www.donga.com/news/Economy/article/all/20260910/134641733/2",
           "url_label": "동아일보",
           "highlight": false
@@ -3427,6 +3431,16 @@
       "note": "CPO 워크숍·PIS FAIR·CISO 인터뷰.",
       "status": "HTTP 200 확인",
       "last_checked": "2026-12-27"
+    },
+    {
+      "id": "kisa-isds-tving",
+      "name": "정보보호 공시 종합 포털",
+      "org": "한국인터넷진흥원",
+      "category": "공시",
+      "url": "https://safe.kisa.or.kr/kr/publish/list.do?pageIndex=88",
+      "note": "목록 3018번 주식회사 티빙. 2025년 자율 공시로, 사고 후 이행 실적이나 2027년 의무 대상 여부를 보여주는 자료는 아니다.",
+      "status": "공시 목록 원문 확인",
+      "last_checked": "2027-01-02"
     }
   ]
 }
